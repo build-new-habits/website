@@ -1,5 +1,11 @@
 /* site.js
- * 18 Nov 2026 v12
+ * 29 Nov 2026 v13
+ *
+ * v13 - The front page is now the Alongside family page; Move's pages moved
+ *   to /move/ (Graeme, 28-29 Nov 2026). Move's header: the name links to
+ *   Move's own home (/move/), and the menu is Alongside (the family front
+ *   page), How it works and About. The family pages have their own header,
+ *   written by tools/build-pages.py.
  *
  * v12 — 18 Nov 2026: the product is named Alongside: Move in full (Graeme,
  *   18 Nov: "that's what it is"), so a family home page can come later
@@ -29,8 +35,8 @@
     : "";
 
   var NAV_LINKS = [
-    { label: "Home", href: BASE_PATH + "/" },
-    { label: "How it works", href: BASE_PATH + "/how-it-works/" },
+    { label: "Alongside", href: BASE_PATH + "/" },
+    { label: "How it works", href: BASE_PATH + "/move/how-it-works/" },
     { label: "About", href: BASE_PATH + "/about/" }
   ];
 
@@ -50,7 +56,7 @@
     mount.innerHTML =
       '<header class="site-header">' +
         '<div class="wrap">' +
-          '<a class="brand" href="' + (BASE_PATH || "") + '/"><img src="' + BASE_PATH + '/assets/logo.png" alt="" width="32" height="32">Alongside: Move</a>' +
+          '<a class="brand" href="' + BASE_PATH + '/move/"><img src="' + BASE_PATH + '/assets/logo.png" alt="" width="32" height="32">Alongside: Move</a>' +
           '<nav aria-label="Main"><ul class="nav-links">' + links + "</ul></nav>" +
         "</div>" +
       "</header>";

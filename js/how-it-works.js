@@ -1,5 +1,8 @@
 /* how-it-works.js
- * 07 Nov 2026 v2
+ * 29 Nov 2026 v3
+ *
+ * v3 - Move's How it works moved to /move/how-it-works/, so its videos are
+ *   two levels up: ../../assets/video/.
  *
  * v2 — Graeme, 07 Nov: the first one opening by itself hid the other
  *   options. Now all six start closed, so the whole list is seen first.
@@ -20,9 +23,9 @@
   function setTier(item, t) {
     item.querySelectorAll(".switch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
     item.querySelectorAll(".steps, .yearly").forEach(function (el) { el.hidden = el.dataset.t !== t; });
-    var v = item.querySelector("video"), name = v.dataset[t], file = "../assets/video/" + name + ".mp4";
+    var v = item.querySelector("video"), name = v.dataset[t], file = "../../assets/video/" + name + ".mp4";
     if (v.querySelector("source").getAttribute("src") !== file) {
-      v.pause(); v.poster = "../assets/video/" + name + "_poster.webp"; v.querySelector("source").src = file; v.load();
+      v.pause(); v.poster = "../../assets/video/" + name + "_poster.webp"; v.querySelector("source").src = file; v.load();
     }
     v.setAttribute("aria-label", (t === "free" ? "Free" : "The Plan") + ": a " + v.dataset[t + "Secs"] + "-second video with captions and no sound");
   }

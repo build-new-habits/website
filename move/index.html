@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!--
+  move/index.html (moved from index.html, 29 Nov 2026: the front page is now
+    the Alongside family page; words unchanged, paths one level deeper)
+  index.html
+  25 Nov 2026 v22
+
+  v22 — 25 Nov 2026: the Free videos recorded again from alongside-v747
+    (P-46): Free Home, the one-screen player, and the six ready-made sessions;
+    their captions below match.
+
+  v21 — 18 Nov 2026: the product is named Alongside: Move in full (Graeme,
+    18 Nov: "that's what it is"), so a family home page can come later
+    without rewording the Move pages.
+
+  v20 — Graeme, 07 Nov: link the app now, for friends to try (chosen over
+    waiting for his phone test; told the developer panel is still on). The
+    first button is Try the app (https://app.buildnewhabits.co.uk/), said to be still being
+    built; a new "Put it on your phone" section gives the Android and
+    iPhone steps (the app installs and opens full screen, with no browser
+    bar). The testers' sign-up stays at the bottom, switched off.
+
+  v19 — Graeme, 07 Nov: "'see everything each one does' doesn't make sense".
+    Both links to How it works now say "Compare Free and the Plan in six
+    situations".
+
+  v18 — WEB-TRIM (master schedule row 9b; Graeme, 07 Nov: "far far far too
+    many words … too busy"; his wife looked for a few seconds and said "too
+    many words"). Rebuilt from the approved Home mock-up v3: what it is, who
+    it is for and one button on the first screen; Sound familiar?; See it
+    work (a Free / Plan switch with a captioned video each, made from real
+    app screens); one coach line; three promises; Free or the Plan with
+    prices and the early bird; who made it; the testers' sign-up (switched
+    off until the mailing list is connected). About 370 words, from about
+    1,090. The old page is archived in BNH-Files
+    (Archive/website_web-trim_07nov2026/live-before-48cf877/).
+  Checked by tools/verify-website.mjs v2 in the app repository: the Free /
+    Plan rows are tools/website-claims.mjs word for word; the coach line is
+    one the app says; prices are js/data/pricing.js.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alongside: Move | Exercise that fits the day you&rsquo;re having</title>
+  <meta name="description" content="A gentle coach for body and mind. Tell it how you are, and today's session fits around you. In testing now. Free to start. No streaks, ever.">
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="../css/main.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-nav"></div>
+
+  <main id="main-content">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Exercise that fits the day you&rsquo;re having.</h1>
+        <p class="lede">Your bad days aren&rsquo;t the problem. Alongside: Move is built around them.</p>
+        <p class="for">For bodies that change day to day, anyone carrying a niggle, and anyone the other apps left behind.</p>
+        <a class="cta" href="https://app.buildnewhabits.co.uk/">Try the app</a>
+        <p class="small">Still being built, so things will change. Free to try.</p>
+        <ul class="facts" aria-label="At a glance">
+          <li>In testing now</li>
+          <li>Free to start</li>
+          <li>No streaks, ever</li>
+        </ul>
+      </div>
+    </div>
+
+    <section aria-labelledby="fam-h">
+      <div class="wrap">
+        <h2 id="fam-h">Sound familiar?</h2>
+        <ul class="familiar">
+          <li>You&rsquo;ve given up on more than one app already.</li>
+          <li>Nobody noticed when you stopped.</li>
+          <li>Coming back felt like starting again from nothing.</li>
+        </ul>
+        <p class="answer">You were never the one who needed fixing.</p>
+      </div>
+    </section>
+
+    <section id="see" aria-labelledby="see-h">
+      <div class="wrap see">
+        <h2 id="see-h">See it work</h2>
+        <div class="switch" role="group" aria-label="Show the app on">
+          <button type="button" aria-pressed="true" data-tier="free"><span>Free</span></button>
+          <button type="button" aria-pressed="false" data-tier="plan"><span>The Plan</span></button>
+        </div>
+        <p class="hint" id="tier-hint" aria-live="polite">Showing the app on Free.</p>
+        <video id="walk" controls muted playsinline preload="none" poster="../assets/video/coach_free_poster.webp"
+          data-free="coach_free" data-plan="arc_plan" data-free-secs="18" data-plan-secs="32"
+          aria-label="Free: a 18-second video with captions and no sound" aria-describedby="walk-steps-h">
+          <source src="../assets/video/coach_free.mp4" type="video/mp4">
+        </video>
+        <details>
+          <summary id="walk-steps-h">What the video shows</summary>
+          <ol id="steps-free"><li>Tell the coach how your energy is.</li><li>Then your mood, and anything sore.</li><li>Low energy? A shorter, gentler session.</li><li>One screen per move.</li><li>Free: one session, shaped to today.</li></ol>
+          <ol id="steps-plan" hidden><li>Tell the coach what you want to be able to do.</li><li>Pick up to three things that feed it.</li><li>Say how you&rsquo;d know, in your own words.</li><li>No dates. Nothing to keep up with.</li><li>It sits at the top of Home, week by week.</li><li>Today&rsquo;s plan is built towards it.</li><li>See when each part last came up.</li><li>Progress reads it back to you.</li><li>The Plan: a coach who knows where you&rsquo;re going.</li></ol>
+        </details>
+        <a class="more" href="how-it-works/">Compare Free and the Plan in six situations</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="coach-h">
+      <div class="wrap">
+        <h2 id="coach-h">A coach that listens</h2>
+        <div class="coach-card">
+          <p class="when">You say you&rsquo;re struggling this morning:</p>
+          <p class="coach-bubble__message">&ldquo;You said you're struggling today. Wellbeing has the quieter things, if that's more like it.&rdquo;</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="never-h">
+      <div class="wrap">
+        <h2 id="never-h">Built to be kind</h2>
+        <ul class="never">
+          <li>No streaks to lose</li>
+          <li>Safety is never behind a paywall</li>
+          <li>Your journal stays on your phone, unread</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-h">
+      <div class="wrap">
+        <h2 id="compare-h">Free, or the Plan</h2>
+        <div class="table-wrap">
+          <table data-claims="home">
+            <caption>What each one includes</caption>
+            <colgroup><col><col id="col-free" class="on"><col id="col-plan"></colgroup>
+            <thead><tr><th scope="col"><span class="visually-hidden">What you get</span></th><th scope="col">Free</th><th scope="col">The Plan</th></tr></thead>
+            <tbody>
+            <tr class="price"><th scope="row">Price</th><td>&pound;0</td><td>&pound;7.99 a month<br>or &pound;59.99 a year</td></tr>
+            <tr><th scope="row">Check in and get a session shaped to how you are</th><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td></tr>
+            <tr><th scope="row">All of Wellbeing: breathing, mindful awareness, the journal, In Step</th><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td></tr>
+            <tr><th scope="row">Everything that keeps you safe</th><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td></tr>
+            <tr><th scope="row">Choose by what you came for: get stronger, keep moving, stretch, or move to feel better</th><td><span class="no" aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></td><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td></tr>
+            <tr><th scope="row">Swap any exercise, and save sessions to start again</th><td><span class="no" aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></td><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td></tr>
+            <tr><th scope="row">Tell the coach where you&rsquo;re heading, and it builds towards it</th><td><span class="no" aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></td><td><span class="yes" aria-hidden="true">&#10003;</span><span class="visually-hidden">Included</span></td></tr>
+            <tr><th scope="row">Your progress</th><td>Last 7, 14 or 30 days</td><td>Up to 90 days, read back to you</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="early">
+          <strong>Early bird for testers: &pound;44.99 a year</strong>
+          <p>For testers who take the Plan in December 2026. The price stays for as long as your yearly subscription does.</p>
+        </div>
+        <p class="small" style="margin-top:.75rem">The Plan goes on sale after testing. Free stays free.</p>
+        <a class="more" href="how-it-works/">Compare Free and the Plan in six situations</a>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-h">
+      <div class="wrap">
+        <h2 id="install-h">Put it on your phone</h2>
+        <p>Alongside: Move installs like an app: its own icon, full screen, no browser bar, and it works offline.</p>
+        <ol class="steps-list">
+          <li><strong>Android:</strong> open <span class="email">app.buildnewhabits.co.uk</span> in Chrome, tap the menu (three dots), then <strong>Install app</strong>.</li>
+          <li><strong>iPhone:</strong> open it in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+        </ol>
+        <p style="margin-top:1rem"><a class="cta" href="https://app.buildnewhabits.co.uk/">Try the app</a></p>
+      </div>
+    </section>
+
+    <section id="me" aria-labelledby="me-h">
+      <div class="wrap">
+        <h2 id="me-h">Who made it</h2>
+        <p>I&rsquo;m Graeme. After an injury, the apps I tried kept telling me to push. I needed something that worked around what I could give, so I built it.</p>
+        <a class="more" href="../about/">Why I built it</a>
+      </div>
+    </section>
+
+    <section id="join" aria-labelledby="join-h">
+      <div class="wrap">
+        <h2 id="join-h">Be one of the first testers</h2>
+        <form aria-label="Join the testers list" onsubmit="return false">
+          <label for="email">Your email address</label>
+          <input id="email" type="email" autocomplete="email" disabled aria-describedby="form-msg">
+          <label class="check" for="agree"><input id="agree" type="checkbox" disabled> I agree to receive emails from Build New Habits. I can unsubscribe at any time.</label>
+          <button class="cta" type="submit" disabled>Join the testers list</button>
+          <p class="small" id="form-msg">Sign-up opens soon. This form is switched off, so nothing you type here is sent.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../js/site.js?v=13"></script>
+  <script src="../js/home.js?v=4"></script>
+</body>
+</html>
