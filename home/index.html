@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  home/index.html
+  29 Nov 2026 v1 (written by tools/build-pages.py; edit the words there)
+  Alongside: Home's overview (website concept v1, section 5).
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alongside: Home | Meals, shopping and the house, planned around your week</title>
+<meta name="description" content="Alongside: Home plans the meals, builds the shopping list from what you don&#x27;t have, and fits the house jobs to your energy. Free to start.">
+<link rel="icon" href="../assets/brand/bnh-mark-teal.svg" type="image/svg+xml">
+<script>
+(function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('alongside-display')||'{}')||{};}catch(e){}
+d.dataset.text=p.text||'standard';d.dataset.look=p.look||'device';d.dataset.font=p.font||'standard';d.dataset.motion=p.motion||'device';
+d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)?'high':'standard');})();
+</script>
+<link rel="preload" href="../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/alongside.css?v=1">
+</head>
+<body data-brand="home">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../"><span class="vh">Alongside, the family of apps: front page</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="9 -782 4421 995" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 0 288 -700H411L691 0H568L499 -172H200L132 0ZM239 -275H460L350 -555ZM751.0 0V-700H863.0V0ZM1207.0 12Q1132.0 12 1073.5 -21.5Q1015.0 -55 982.0 -114.0Q949.0 -173 949.0 -250Q949.0 -327 981.5 -386.0Q1014.0 -445 1072.0 -478.5Q1130.0 -512 1205.0 -512Q1280.0 -512 1338.0 -478.5Q1396.0 -445 1428.5 -386.0Q1461.0 -327 1461.0 -250Q1461.0 -173 1429.0 -114.0Q1397.0 -55 1339.0 -21.5Q1281.0 12 1207.0 12ZM1207.0 -91Q1248.0 -91 1280.0 -111.5Q1312.0 -132 1330.0 -167.5Q1348.0 -203 1348.0 -250Q1348.0 -297 1329.5 -332.5Q1311.0 -368 1279.0 -388.5Q1247.0 -409 1205.0 -409Q1163.0 -409 1131.0 -389.0Q1099.0 -369 1081.0 -333.0Q1063.0 -297 1063.0 -250Q1063.0 -203 1081.5 -167.5Q1100.0 -132 1132.5 -111.5Q1165.0 -91 1207.0 -91ZM1548.0 0V-500H1653.0L1658.0 -429Q1682.0 -469 1720.5 -490.5Q1759.0 -512 1809.0 -512Q1869.0 -512 1911.5 -488.0Q1954.0 -464 1976.5 -413.5Q1999.0 -363 1999.0 -282V0H1887.0V-256Q1887.0 -316 1873.5 -348.5Q1860.0 -381 1835.5 -394.0Q1811.0 -407 1778.0 -407Q1722.0 -408 1691.0 -370.0Q1660.0 -332 1660.0 -261V0ZM2317.0 213Q2264.0 213 2221.5 204.0Q2179.0 195 2150.0 183.0Q2121.0 171 2105.0 160L2148.0 70Q2162.0 77 2185.5 87.5Q2209.0 98 2241.0 106.0Q2273.0 114 2313.0 114Q2356.0 114 2390.0 96.5Q2424.0 79 2443.0 43.0Q2462.0 7 2462.0 -49V-99Q2436.0 -57 2394.5 -33.5Q2353.0 -10 2300.0 -10Q2232.0 -10 2181.5 -41.0Q2131.0 -72 2102.5 -127.5Q2074.0 -183 2074.0 -256Q2074.0 -334 2102.5 -391.0Q2131.0 -448 2181.5 -480.0Q2232.0 -512 2300.0 -512Q2353.0 -512 2394.5 -488.0Q2436.0 -464 2462.0 -419V-500H2574.0V-52Q2574.0 33 2542.0 92.5Q2510.0 152 2452.0 182.5Q2394.0 213 2317.0 213ZM2331.0 -105Q2369.0 -105 2397.5 -125.0Q2426.0 -145 2442.0 -179.5Q2458.0 -214 2458.0 -259Q2458.0 -305 2442.0 -339.5Q2426.0 -374 2397.0 -393.5Q2368.0 -413 2330.0 -413Q2290.0 -413 2259.5 -393.5Q2229.0 -374 2211.5 -339.5Q2194.0 -305 2194.0 -259Q2194.0 -214 2211.5 -179.5Q2229.0 -145 2260.0 -125.0Q2291.0 -105 2331.0 -105ZM2870.0 12Q2820.0 12 2778.0 -3.0Q2736.0 -18 2706.0 -45.5Q2676.0 -73 2660.0 -110L2757.0 -153Q2772.0 -125 2801.5 -106.0Q2831.0 -87 2867.0 -87Q2906.0 -87 2929.5 -100.5Q2953.0 -114 2953.0 -138Q2953.0 -161 2935.0 -173.5Q2917.0 -186 2884.0 -194L2837.0 -207Q2766.0 -225 2726.0 -264.5Q2686.0 -304 2686.0 -355Q2686.0 -430 2734.5 -471.0Q2783.0 -512 2874.0 -512Q2920.0 -512 2958.5 -498.5Q2997.0 -485 3025.0 -460.5Q3053.0 -436 3064.0 -403L2971.0 -361Q2961.0 -386 2933.0 -399.5Q2905.0 -413 2871.0 -413Q2837.0 -413 2818.0 -398.5Q2799.0 -384 2799.0 -358Q2799.0 -343 2816.0 -330.5Q2833.0 -318 2865.0 -310L2924.0 -296Q2973.0 -284 3004.0 -258.5Q3035.0 -233 3050.0 -201.5Q3065.0 -170 3065.0 -138Q3065.0 -93 3039.5 -59.0Q3014.0 -25 2970.0 -6.5Q2926.0 12 2870.0 12ZM3151.0 0V-500H3262.0V0ZM3582.0 12Q3514.0 12 3463.5 -20.5Q3413.0 -53 3384.5 -112.0Q3356.0 -171 3356.0 -250Q3356.0 -330 3384.5 -388.5Q3413.0 -447 3463.5 -479.5Q3514.0 -512 3582.0 -512Q3634.0 -512 3674.0 -489.5Q3714.0 -467 3740.0 -426V-700H3851.0V0H3745.0L3741.0 -76Q3716.0 -34 3675.5 -11.0Q3635.0 12 3582.0 12ZM3610.0 -90Q3647.0 -90 3676.0 -109.5Q3705.0 -129 3721.5 -163.5Q3738.0 -198 3740.0 -243V-257Q3738.0 -302 3721.5 -336.5Q3705.0 -371 3676.0 -390.0Q3647.0 -409 3609.0 -409Q3569.0 -409 3537.5 -389.0Q3506.0 -369 3488.5 -333.0Q3471.0 -297 3471.0 -250Q3471.0 -203 3489.0 -167.0Q3507.0 -131 3538.5 -110.5Q3570.0 -90 3610.0 -90ZM4188.0 12Q4115.0 12 4058.5 -21.5Q4002.0 -55 3969.5 -114.0Q3937.0 -173 3937.0 -250Q3937.0 -327 3970.0 -386.0Q4003.0 -445 4060.5 -478.5Q4118.0 -512 4192.0 -512Q4259.0 -512 4313.0 -477.5Q4367.0 -443 4398.5 -378.0Q4430.0 -313 4430.0 -223H4053.0Q4058.0 -160 4099.5 -124.0Q4141.0 -88 4198.0 -88Q4244.0 -88 4274.0 -108.5Q4304.0 -129 4321.0 -162L4420.0 -120Q4399.0 -80 4366.5 -50.0Q4334.0 -20 4289.5 -4.0Q4245.0 12 4188.0 12ZM4060.0 -309H4309.0Q4306.0 -345 4288.0 -368.5Q4270.0 -392 4244.0 -404.0Q4218.0 -416 4189.0 -416Q4161.0 -416 4132.5 -404.5Q4104.0 -393 4084.0 -369.0Q4064.0 -345 4060.0 -309Z"/><circle fill="var(--wordmark-dot, #0F766E)" cx="3206.5" cy="-691.1" r="91.0"/></svg></a>
+    <nav class="main" aria-label="Main"><a href="../move/" class="lock move">Alongside: <b>Move</b></a><a href="../home/" class="lock home" aria-current="page">Alongside: <b>Home</b></a><a href="../about/" class="">About</a></nav>
+    <button class="dbtn" type="button" data-open-display hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Display</button>
+  </div>
+  <nav class="appbar" aria-label="Alongside: Home"><div class="wrap"><span class="name">Alongside: Home</span><a href="../home/" aria-current="page">Overview</a><a href="../home/how-it-works/">How it works</a><a href="../home/free-and-hearth/">Free and Hearth</a><a class="btn primary pill try" href="https://build-new-habits.github.io/Home-OS/">Try the app</a></div></nav>
+</header>
+<main id="main">
+
+<section class="wrap hero">
+  <div class="stack rise">
+    <h1 class="display xl" tabindex="-1">Meals, shopping and the house, planned around your week.</h1>
+    <p class="lead">You don’t have to keep up with it. Home keeps up with you.</p>
+    <p class="small">For busy households, people cooking for one, and anyone the other apps nagged.</p>
+    <div class="row"><a class="btn primary" href="https://build-new-habits.github.io/Home-OS/">Try the app</a><span class="small">Still being built, so things will change. Free to try.</span></div>
+    <ul class="chips" aria-label="At a glance"><li>In testing now</li><li>Free to start</li><li>Built to be kind</li></ul>
+  </div>
+  <div class="duo rise" role="group" aria-label="Alongside: Home screens">
+    <span class="disc" aria-hidden="true"></span>
+    <figure class="phone"><img src="../assets/screens/home/recipe.webp" alt="A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list." width="600" height="1298" loading="lazy" decoding="async"></figure>
+    <figure class="phone"><img src="../assets/screens/home/shop.webp" alt="The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils." width="600" height="1298" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="sf-h">
+  <div class="wrap">
+    <div class="head rise"><h2 id="sf-h" class="display l">Sound familiar?</h2></div>
+    <div class="grid3 rise">
+      <p class="familiar">Three rows of “1 lemon” on the shopping list.</p>
+      <p class="familiar">Bought it again, and it was already in the cupboard.</p>
+      <p class="familiar">A cleaning app that scores you for a bad week.</p>
+    </div>
+    <p class="display m rise" style="margin-top:40px;color:var(--accent)">The app should do the remembering, not you.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="see-h">
+  <div class="wrap see" data-tier-scope>
+    <div class="stack">
+      <h2 id="see-h" class="display l">See it work</h2>
+      <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
+      <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
+      <details class="steps" open><summary>What the screen shows</summary>
+        <ol data-for="free"><li>Say how your energy is, and how long you have.</li><li>Hygiene first: the kitchen and bathroom come to the top.</li><li>Dusting can wait a few days.</li><li>Do it with me: one step at a time.</li><li>Stop when you need to. That still counts.</li></ol>
+        <ol data-for="hearth"><li>See the whole week, evened out.</li><li>Make any day lighter.</li><li>Share the jobs out in the house.</li><li>Roast on Sunday? The oven clean follows.</li><li>Running low on bin bags? They go on the list.</li></ol>
+      </details>
+      <a href="how-it-works/">Compare Free and Hearth in six situations</a>
+    </div>
+    <figure class="screen" data-for="free"><figure class="phone"><img src="../assets/screens/home/upkeep.webp" alt="Upkeep on Free: low energy, 20 minutes, three jobs, hygiene first." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Low energy, 20 minutes: hygiene comes first.</figcaption></figure>
+    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../assets/screens/home/upkeep-week.webp" alt="Upkeep on Hearth: the week evened out, so no day gets heavy." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>The same jobs, spread so no day gets heavy.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="notice-h">
+  <div class="wrap grid2" style="align-items:center">
+    <div class="head rise" style="margin:0"><h2 id="notice-h" class="display l">A helper that notices</h2><p class="lead">Low on energy, with 20 minutes? Home says what matters today, and what can wait.</p></div>
+    <div class="stack rise" style="gap:12px">
+      <p class="line-said">Hygiene first: this one keeps the house healthy.</p>
+      <p class="line-said">These can wait.</p>
+      <p class="small">Lines the app really says.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
+    <div class="grid2 rise" style="margin-bottom:28px">
+      <div class="price"><h3 class="h">Free</h3><p class="amt">£0</p><p class="small">Always. No ads.</p></div>
+      <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year, for the whole household, every phone. 14 days to try it first.</p></div>
+    </div>
+    <div class="scroll rise" tabindex="0" role="region" aria-label="What each one includes: scrolls sideways on a small screen">
+<table><caption>What each one includes</caption>
+<thead><tr><th scope="col">Part of the app</th><th scope="col">Free</th><th scope="col">Hearth</th></tr></thead>
+<tbody><tr><th scope="row">Plan</th><td>Dinners, this week</td><td>Every meal, any week, Shape my week</td></tr><tr><th scope="row">Shopping list</th><td>One list from the plan, minus the cupboard</td><td>Three lists, regulars, built for you, shared live</td></tr><tr><th scope="row">Pantry</th><td>Up to 30 things</td><td>Everything, with dates, filled from shopping</td></tr><tr><th scope="row">Recipes and import</th><td>10 recipes, 3 imports a month</td><td>As many as you like, plus photos and Instagram</td></tr><tr><th scope="row">Upkeep</th><td>Today’s jobs, fitted to your energy and time</td><td>Seasonal jobs, an even week, jobs shared out, cleaning supplies to your list</td></tr><tr><th scope="row">Household</th><td>One phone</td><td>The whole family, synced</td></tr><tr><th scope="row">Cook mode, text size, contrast, export</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr></tbody></table></div>
+    <p class="small" style="margin-top:16px">Hearth goes on sale after testing. Free stays free. <a href="free-and-hearth/">See everything in Free and Hearth</a></p>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="phone-h">
+  <div class="wrap grid2">
+    <div class="head rise" style="margin:0"><h2 id="phone-h" class="display l">Put it on your phone</h2><p class="lead">No app store needed while it’s in testing.</p></div>
+    <div class="grid2 rise" style="gap:24px">
+      <div><h3 class="h">Android</h3><ol class="plain"><li>Open the app in Chrome.</li><li>Tap the menu (three dots).</li><li>Tap Install app, or Add to home screen.</li></ol></div>
+      <div><h3 class="h">iPhone</h3><ol class="plain"><li>Open the app in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" style="padding-block:64px 96px">
+<div class="signup rise">
+  <div class="stack" style="gap:8px"><h2 class="display m">Be one of the first testers</h2><p class="small">Made for one family first. Sign-up opens soon.</p></div>
+  <form aria-label="Be one of the first testers" onsubmit="return false"><div class="field"><label for="em-home">Email</label><input id="em-home" type="email" autocomplete="email" disabled></div><button class="btn" type="submit" disabled>Not open yet</button><p class="small">This form is switched off, so nothing you type here is sent.</p></form>
+</div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span class="c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 288" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M158.69 277.86C157.86 277.80 156.51 277.67 155.68 277.57C154.85 277.46 153.56 277.38 152.81 277.38C152.05 277.38 150.71 277.29 149.81 277.18C148.92 277.08 147.71 276.93 147.12 276.87C146.54 276.80 145.36 276.64 144.50 276.50C143.64 276.37 142.07 276.14 141.00 275.99C139.93 275.85 138.46 275.62 137.72 275.49C136.99 275.35 135.71 275.16 134.88 275.06C134.05 274.96 132.55 274.73 131.53 274.55C130.52 274.38 129.01 274.13 128.19 274.00C126.28 273.71 120.00 272.64 119.75 272.56C119.54 272.50 114.97 271.93 113.75 271.82C113.30 271.77 112.23 271.63 111.38 271.50C110.52 271.37 108.92 271.20 107.82 271.12C106.73 271.05 105.79 270.96 105.73 270.92C105.67 270.89 104.56 270.80 103.28 270.74C101.99 270.68 100.63 270.57 100.25 270.50C98.86 270.25 91.35 270.20 89.54 270.42C88.63 270.53 87.51 270.62 87.05 270.62C83.84 270.62 76.66 271.64 70.76 272.94C65.82 274.02 64.70 274.09 64.08 273.40C63.92 273.22 63.25 272.47 62.61 271.75C61.96 271.03 61.13 270.06 60.76 269.60C59.82 268.43 58.64 267.40 57.29 266.57C56.12 265.86 53.09 262.71 51.51 260.56C51.20 260.15 50.92 259.78 50.88 259.75C50.84 259.72 50.49 259.26 50.09 258.73C49.70 258.21 49.09 257.54 48.72 257.25C47.88 256.56 47.42 256.06 46.44 254.74C46.00 254.16 44.47 252.51 43.04 251.09C41.61 249.67 39.51 247.54 38.38 246.35C37.24 245.16 36.01 243.93 35.64 243.62C35.28 243.32 34.56 242.54 34.05 241.91C33.54 241.28 33.07 240.73 33.00 240.69C32.94 240.65 32.57 240.10 32.19 239.47C30.93 237.39 30.45 236.66 29.78 235.79C29.01 234.79 27.39 232.39 26.31 230.65C25.01 228.56 24.91 228.43 24.19 227.74C21.00 224.70 21.08 224.08 25.06 221.13C26.02 220.41 27.23 219.49 27.75 219.08C28.27 218.67 29.32 217.93 30.09 217.43C30.86 216.92 32.19 215.97 33.06 215.30C37.33 211.97 41.77 208.87 44.69 207.18C45.86 206.51 47.49 205.56 48.31 205.08C49.14 204.60 50.49 203.89 51.31 203.49C58.99 199.82 59.73 199.53 66.27 197.57C68.79 196.82 72.08 196.11 75.81 195.51C80.81 194.71 92.89 194.52 97.38 195.17C103.54 196.07 106.95 196.76 110.88 197.90C112.28 198.31 113.89 198.78 114.44 198.93C116.55 199.54 119.30 200.43 122.12 201.43C126.21 202.88 131.21 204.52 133.44 205.14C137.10 206.16 138.25 206.41 143.50 207.37C145.16 207.67 148.05 208.09 149.19 208.19C149.67 208.23 150.51 208.36 151.06 208.47C152.57 208.80 166.90 208.79 168.50 208.47C169.08 208.35 170.24 208.20 171.06 208.13C171.89 208.06 173.10 207.92 173.75 207.81C174.40 207.71 175.20 207.63 175.51 207.63C175.83 207.63 176.58 207.54 177.17 207.44C178.48 207.21 181.52 206.79 183.56 206.56C184.39 206.47 185.54 206.31 186.12 206.21C186.71 206.10 187.80 205.99 188.54 205.95C189.28 205.91 190.56 205.76 191.38 205.62C193.18 205.31 206.00 205.30 206.88 205.60C207.12 205.69 208.13 205.84 209.12 205.94C226.10 207.61 231.86 218.94 220.44 228.19C213.58 233.74 197.97 239.41 186.50 240.51C185.78 240.58 184.60 240.72 183.87 240.82C179.80 241.40 167.42 241.40 164.38 240.83C163.86 240.73 162.79 240.61 162.00 240.57C161.21 240.52 160.13 240.41 159.59 240.31C159.06 240.21 157.56 240.04 156.27 239.94C154.97 239.83 153.61 239.69 153.24 239.63C152.87 239.56 151.80 239.45 150.88 239.38C149.95 239.31 148.96 239.19 148.69 239.12C148.41 239.05 146.95 238.94 145.44 238.88C143.93 238.81 141.78 238.70 140.67 238.63C139.29 238.54 138.04 238.54 136.67 238.63C135.58 238.70 133.51 238.81 132.06 238.87C130.32 238.94 129.00 239.06 128.12 239.23C127.40 239.38 125.80 239.66 124.56 239.87C120.09 240.61 115.12 242.34 115.12 243.15C115.12 243.44 117.37 243.40 120.06 243.06C123.83 242.59 137.15 242.58 140.18 243.05C140.80 243.15 141.79 243.27 142.38 243.31C142.96 243.36 144.03 243.50 144.75 243.63C145.47 243.75 146.71 243.95 147.50 244.06C149.46 244.33 150.81 244.55 153.31 244.99C161.38 246.41 162.45 246.59 164.00 246.75C164.65 246.82 165.55 246.95 166.00 247.03C167.19 247.26 181.77 247.25 182.81 247.03C183.22 246.94 184.32 246.81 185.25 246.75C190.54 246.39 200.53 244.05 206.67 241.73C216.44 238.04 223.85 233.16 227.81 227.81C229.01 226.20 229.32 225.94 231.06 225.13C233.55 223.96 238.94 220.75 241.62 218.82C242.42 218.25 243.68 217.38 244.44 216.87C247.22 215.02 250.55 212.57 253.96 209.85C255.89 208.32 258.50 206.24 259.76 205.24C261.03 204.23 262.96 202.69 264.06 201.80C281.33 187.82 296.38 180.88 305.31 182.78C305.86 182.89 306.76 183.05 307.31 183.13C309.50 183.44 314.39 185.45 315.16 186.37C315.91 187.26 315.61 187.71 313.14 189.37C310.24 191.32 308.03 193.10 305.52 195.54C304.24 196.79 302.66 198.29 302.01 198.88C301.36 199.46 300.44 200.39 299.96 200.94C299.48 201.49 298.60 202.44 298.01 203.06C296.22 204.92 293.61 207.75 292.75 208.75C292.30 209.27 291.11 210.56 290.11 211.62C289.10 212.69 287.90 214.01 287.44 214.56C286.12 216.15 277.94 224.31 276.56 225.42C275.88 225.97 274.61 227.11 273.75 227.94C272.89 228.77 271.68 229.87 271.06 230.38C270.44 230.89 269.46 231.73 268.88 232.26C268.29 232.78 266.94 233.88 265.88 234.69C264.81 235.51 263.52 236.52 263.00 236.94C257.91 241.10 245.28 249.63 240.06 252.43C239.44 252.76 238.09 253.53 237.06 254.13C232.51 256.77 225.51 260.37 221.39 262.18C220.20 262.71 218.88 263.31 218.46 263.52C214.00 265.77 201.44 270.60 195.44 272.38C194.47 272.66 193.01 273.11 192.19 273.37C188.68 274.50 180.29 276.39 176.62 276.89C169.17 277.90 163.60 278.20 158.69 277.86ZM231.92 218.11C231.58 217.72 231.53 217.56 231.37 216.28C231.13 214.30 230.22 212.28 228.70 210.35C226.64 207.74 226.64 207.40 228.67 206.23C232.78 203.85 236.37 201.56 245.10 195.77C263.90 183.30 272.64 180.06 282.88 181.76C287.96 182.60 287.84 182.81 280.02 186.51C275.17 188.81 265.41 195.41 257.38 201.82C253.97 204.54 245.64 210.57 242.19 212.83C234.21 218.04 232.60 218.86 231.92 218.11ZM222.38 204.54C222.27 204.50 221.43 204.15 220.50 203.75C217.55 202.49 213.44 201.39 210.01 200.93C206.65 200.49 206.86 200.29 214.50 196.49C217.83 194.83 221.07 193.18 221.69 192.82C223.82 191.57 228.44 189.06 232.25 187.09C236.96 184.65 242.29 182.52 244.83 182.06C245.44 181.95 246.51 181.75 247.21 181.61C249.12 181.23 256.42 181.32 257.93 181.74C260.76 182.53 260.56 182.83 255.44 185.44C250.55 187.94 247.66 189.70 237.78 196.21C234.93 198.08 233.18 199.19 230.44 200.84C229.41 201.46 228.01 202.31 227.34 202.74C224.62 204.46 223.40 204.90 222.38 204.54ZM154.94 202.54C154.73 202.51 154.14 202.41 153.62 202.31C153.11 202.21 151.56 202.10 150.19 202.05C144.01 201.86 143.97 201.82 143.86 196.19C143.82 193.86 143.73 192.01 143.65 191.77C143.57 191.55 143.42 190.76 143.31 190.02C141.15 175.81 134.72 162.97 126.84 157.14C122.86 154.19 115.80 151.31 109.32 150.00C94.75 147.04 79.36 139.58 70.49 131.17C69.56 130.29 68.12 128.96 67.30 128.23C55.16 117.40 43.40 96.29 38.56 76.62C37.98 74.24 38.08 73.67 39.16 73.26C39.86 72.99 47.89 73.09 49.12 73.38C49.88 73.56 50.84 73.65 52.44 73.70C54.57 73.76 55.55 73.87 58.19 74.32C59.36 74.52 60.76 74.74 63.00 75.07C66.30 75.56 78.01 78.35 83.62 79.98C92.69 82.61 104.28 87.45 110.76 91.31C119.38 96.45 124.90 101.01 130.64 107.76C135.09 112.97 138.98 122.22 139.32 128.34C139.36 129.01 139.51 130.12 139.65 130.81C140.33 134.10 138.58 143.64 136.97 145.34C136.23 146.13 135.77 145.70 133.94 142.60C131.79 138.95 131.29 138.16 130.03 136.38C127.73 133.13 124.02 128.39 122.63 126.94C122.18 126.46 121.38 125.56 120.87 124.94C115.17 118.02 103.72 110.24 90.75 104.44C89.68 103.97 88.20 103.30 87.45 102.96C86.23 102.42 85.10 101.97 80.25 100.11C70.23 96.26 71.75 97.96 83.92 104.21C86.24 105.41 88.78 106.74 89.54 107.18C90.31 107.61 91.70 108.39 92.62 108.90C98.86 112.35 105.82 117.24 110.38 121.37C111.03 121.96 112.01 122.81 112.56 123.25C113.96 124.37 119.78 130.16 121.16 131.80C121.80 132.56 122.79 133.70 123.38 134.35C127.61 139.06 131.26 143.84 136.44 151.44C138.90 155.03 142.55 161.40 144.69 165.81C146.62 169.78 147.34 170.14 147.99 167.44C148.26 166.33 149.99 160.24 150.59 158.31C151.84 154.25 154.71 146.91 158.46 138.19C160.15 134.26 166.33 122.65 169.32 117.79C172.62 112.44 178.69 104.15 182.00 100.50C182.65 99.78 183.69 98.60 184.31 97.88C185.97 95.93 192.11 89.77 193.69 88.46C194.44 87.83 195.60 86.81 196.25 86.19C197.95 84.59 200.10 82.83 205.31 78.80C206.69 77.74 208.43 76.39 209.18 75.79C210.39 74.83 213.74 72.45 217.56 69.82C219.29 68.63 226.84 62.98 228.81 61.39C234.08 57.17 233.72 56.54 228.02 59.99C227.00 60.60 225.05 61.75 223.68 62.54C222.31 63.33 220.51 64.37 219.69 64.85C217.52 66.11 214.73 67.70 213.46 68.40C205.51 72.76 194.56 80.15 189.62 84.48C189.18 84.88 188.17 85.74 187.38 86.40C185.51 87.96 178.65 94.87 176.98 96.88C172.27 102.52 168.12 108.49 165.71 113.06C162.61 118.94 161.40 121.43 160.25 124.30C159.92 125.13 159.23 126.80 158.72 128.00C158.21 129.20 157.46 131.09 157.06 132.19C155.37 136.88 154.89 136.92 152.67 132.56C150.27 127.85 148.25 121.94 147.82 118.38C147.77 118.00 147.61 117.10 147.46 116.38C146.71 112.75 147.11 103.38 148.25 98.12C150.41 88.10 157.73 76.00 166.06 68.65C166.89 67.92 168.35 66.58 169.32 65.67C171.46 63.64 174.99 60.90 179.62 57.65C181.20 56.53 185.04 54.12 187.81 52.50C190.12 51.14 191.56 50.32 195.38 48.19C196.25 47.70 209.29 41.02 211.38 39.99C211.89 39.74 214.03 38.70 216.12 37.69C223.85 33.95 229.87 30.94 231.86 29.79C232.98 29.15 234.19 28.47 234.54 28.29C238.12 26.48 246.77 20.63 250.31 17.63C250.93 17.11 251.69 16.49 252.00 16.25C253.06 15.45 259.15 9.31 260.38 7.79C263.85 3.52 264.17 3.52 265.24 7.75C265.81 9.99 266.31 12.33 266.44 13.31C266.49 13.66 266.61 14.32 266.70 14.79C266.80 15.25 266.93 16.15 267.00 16.79C267.08 17.42 267.24 18.48 267.38 19.14C267.54 19.96 267.63 20.86 267.63 21.89C267.63 22.85 267.72 24.01 267.88 24.94C268.21 26.94 268.24 36.03 267.92 37.69C267.82 38.24 267.69 39.62 267.63 40.75C267.57 41.90 267.41 43.45 267.26 44.25C267.11 45.04 266.84 46.45 266.67 47.38C265.80 52.07 265.01 55.28 263.36 60.88C260.48 70.64 254.03 83.65 247.81 92.25C247.39 92.83 246.55 94.02 245.94 94.88C244.57 96.81 242.51 99.43 241.18 100.93C240.63 101.55 239.78 102.57 239.29 103.19C238.22 104.53 232.10 110.63 230.69 111.76C230.14 112.19 229.21 112.99 228.62 113.51C225.40 116.43 217.77 121.83 213.38 124.31C212.38 124.87 210.94 125.69 210.19 126.13C207.10 127.92 198.21 131.96 190.99 134.85C176.06 140.84 168.44 147.03 163.27 157.33C160.96 161.94 158.65 170.56 157.80 177.75C157.70 178.61 157.53 179.79 157.43 180.38C156.94 183.12 156.95 196.61 157.44 199.31C157.89 201.79 157.10 202.81 154.94 202.54Z"/></svg>&copy; Build New Habits</span>
+    <a href="../about/">About</a><a href="../accessibility/">Accessibility</a>
+    <span class="small email">hello@buildnewhabits.co.uk</span>
+  </div>
+</footer>
+<script src="../js/alongside.js?v=1"></script>
+</body>
+</html>

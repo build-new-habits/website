@@ -1,5 +1,8 @@
 /* home.js
- * 07 Nov 2026 v3
+ * 29 Nov 2026 v4
+ *
+ * v4 - Move's home page moved to /move/ (the front page is now the Alongside
+ *   family page), so its videos are one level up: ../assets/video/.
  *
  * v3 — WEB-TRIM (master schedule row 9b). The rotating lines and their pause
  *   button are gone. Home's See it work has one switch, Free or the Plan:
@@ -22,8 +25,8 @@
     });
     var name = vid.dataset[tier];
     vid.pause();
-    vid.poster = "assets/video/" + name + "_poster.webp";
-    src.src = "assets/video/" + name + ".mp4";
+    vid.poster = "../assets/video/" + name + "_poster.webp";
+    src.src = "../assets/video/" + name + ".mp4";
     vid.load();
     vid.setAttribute("aria-label", (tier === "free" ? "Free" : "The Plan") + ": a " + vid.dataset[tier + "Secs"] + "-second video with captions and no sound");
     document.getElementById("steps-free").hidden = tier !== "free";

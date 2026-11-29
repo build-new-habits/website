@@ -1,37 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   sitemap.xml
-  07 Nov 2026 v8
+  29 Nov 2026 v9
 
-  v8 — WEB-TRIM (master schedule row 9b): Home, How it works, About and
-    Accessibility. Who it's for, Upgrade, Philosophy, Products, Community
-    and Impact are retired and send you on, so they are no longer listed.
-
-  v7 — Live at buildnewhabits.co.uk: every address moved from the
-    github.io one (GitHub redirects the old addresses).
-
-  v6 — Accessibility statement added.
-  v5 — About added.
-  v4 — Philosophy added. Also fixes a real gap found while checking this
-    file: /upgrade/ and /who-its-for/ both shipped on 03 Aug and were
-    never added here, so the sitemap has been under-listing the live site
-    by two pages for a week. Both added now with their real ship date.
-  v3 — Impact added, Website Build 2.
-  v2 — 14 Jul 2026. Home added, brought into scope mid-session.
-  v1 — Products, Community only.
-
-  Alongside — website sitemap.
-  Only lists pages that are actually live. Add a <url> entry as each new
-  page ships — do not pre-list pages still blocked or unbuilt. (Currently
-  unbuilt and correctly absent: /safety/, which is additionally blocked on
-  BIZ-6 safeguarding sign-off and must not be listed here until reviewed.)
-  URLs point at the GitHub Pages hosting URL for this session. Update to
-  the real domain once it's connected (post-Home-launch, per website
-  planning doc — not this session).
+  v9 — The Alongside family site (Graeme, 28-29 Nov 2026): the front page is
+    the family page; Move's pages are under /move/; Alongside: Home's pages
+    under /home/. Retired pages and /edit-plan/ stay unlisted.
+  v8 — WEB-TRIM: Home, How it works, About and Accessibility.
+  Earlier history: see v8's header in git.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://buildnewhabits.co.uk/</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/how-it-works/</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/about/</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/accessibility/</loc><lastmod>2026-11-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/move/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/move/how-it-works/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/tea/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/recipes/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/shop/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/cupboards/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/house/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/seasons/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/free-and-hearth/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/about/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/accessibility/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
