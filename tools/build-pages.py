@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 29 Nov 2026 v1
+# 29 Nov 2026 v2
 #
+# v2 - The Home pages show their videos (tools/home-videos/): each
+#   situation and Home's See it work, Free and Hearth; the written steps are
+#   the videos' captions, word for word.
 # v1 - Writes the Alongside family pages from one place, so the header,
 #   footer, Display button and page parts are the same everywhere:
 #   the family front page, About, Accessibility, and Alongside: Home's pages
@@ -14,7 +17,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "29 Nov 2026"
-CSS_V = "2"
+CSS_V = "3"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -87,6 +90,21 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
 def phone(src, alt, extra="", lazy=True):
     load = ' loading="lazy"' if lazy else ''
     return f'<figure class="phone"{extra}><img src="{src}" alt="{esc(alt)}" width="600" height="1298"{load} decoding="async"></figure>'
+
+VSPEC = {v["name"]: v for v in __import__("json").loads((ROOT / "tools/home-videos/video_spec.json").read_text())}
+VLEN = __import__("json").loads((ROOT / "tools/home-videos/lengths.json").read_text())
+
+def steps_of(name):
+    return [cap for _, cap in VSPEC[name]["slides"]]
+
+def video(up, name, tier, sid):
+    label = "Free" if tier == "free" else "Hearth"
+    secs = VLEN[name]
+    art = "an" if str(secs).startswith(("8", "11", "18")) else "a"
+    return (f'<figure class="screen" data-for="{tier}"><div class="vid"><video controls muted playsinline preload="none" '
+            f'poster="{up}assets/video/home/{name}_poster.webp" width="720" height="1280" '
+            f'aria-label="{label}: {art} {secs}-second video with captions and no sound" aria-describedby="{sid}">'
+            f'<source src="{up}assets/video/home/{name}.mp4" type="video/mp4"></video></div></figure>')
 
 def signup(heading, line, fid):
     return f"""<div class="signup rise">
@@ -200,14 +218,14 @@ HOME = f"""
       <h2 id="see-h" class="display l">See it work</h2>
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps"><summary>What the screen shows</summary>
-        <ol data-for="free"><li>Say how your energy is, and how long you have.</li><li>Hygiene first: the kitchen and bathroom come to the top.</li><li>Dusting can wait a few days.</li><li>Do it with me: one step at a time.</li><li>Stop when you need to. That still counts.</li></ol>
-        <ol data-for="hearth"><li>See the whole week, evened out.</li><li>Make any day lighter.</li><li>Share the jobs out in the house.</li><li>Roast on Sunday? The oven clean follows.</li><li>Running low on bin bags? They go on the list.</li></ol>
+      <details class="steps"><summary id="see-steps">What the video shows</summary>
+        <ol data-for="free">{"".join(f"<li>{x}</li>" for x in steps_of("house_free"))}</ol>
+        <ol data-for="hearth">{"".join(f"<li>{x}</li>" for x in steps_of("house_hearth"))}</ol>
       </details>
       <a href="how-it-works/">Compare Free and Hearth in six situations</a>
     </div>
-    <figure class="screen" data-for="free">{phone("../" + H + "upkeep.webp", "Upkeep on Free: low energy, 20 minutes, three jobs, hygiene first.")}<figcaption>Low energy, 20 minutes: hygiene comes first.</figcaption></figure>
-    <figure class="screen" data-for="hearth">{phone("../" + H + "upkeep-week.webp", "Upkeep on Hearth: the week evened out, so no day gets heavy.")}<figcaption>The same jobs, spread so no day gets heavy.</figcaption></figure>
+    {video("../", "house_free", "free", "see-steps")}
+    {video("../", "house_hearth", "hearth", "see-steps")}
   </div>
 </section>
 
@@ -328,19 +346,19 @@ for i, s in enumerate(SITS):
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
     </div>
-    <figure class="screen" data-for="free">{phone("../../../" + H + fs[0] + ".webp", fs[1])}<figcaption>{fs[2]}</figcaption></figure>
-    <figure class="screen" data-for="hearth">{phone("../../../" + H + hs[0] + ".webp", hs[1])}<figcaption>{hs[2]}</figcaption></figure>
+    {video("../../../", s["slug"] + "_free", "free", "steps-" + s["slug"])}
+    {video("../../../", s["slug"] + "_hearth", "hearth", "steps-" + s["slug"])}
     <div class="more">
-      <details class="steps"><summary>What the screen shows</summary>
-        <ol data-for="free">{li(fs[3])}</ol>
-        <ol data-for="hearth">{li(hs[3])}</ol>
+      <details class="steps"><summary id="steps-{s['slug']}">What the video shows</summary>
+        <ol data-for="free">{li(steps_of(s["slug"] + "_free"))}</ol>
+        <ol data-for="hearth">{li(steps_of(s["slug"] + "_hearth"))}</ol>
       </details>
       {table("What each one does", s["rows"], narrow=True, first="What it does")}
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
   </div>
   {pager}
-  <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
+  <p class="small" style="margin-top:24px">All screens are from the app, with example data. The videos have no sound and never play by themselves. Hearth goes on sale after testing. Free stays free.</p>
 </div>
 """
     write(f"home/how-it-works/{s['slug']}", page(f"home/how-it-works/{s['slug']}/index.html", title=f"{s['title']} | Alongside: Home",
@@ -466,7 +484,6 @@ A11Y = """
       <ul>
         <li>Neither the website nor the apps have had an independent accessibility audit, or been tested by disabled people. Both are planned before the apps are offered more widely.</li>
         <li>The mailing list sign-up is switched off until it is connected, so it cannot be used by anyone yet.</li>
-        <li>Alongside: Home’s pages show still screens for now; their videos will follow.</li>
         <li>Some exercise pictures in Alongside: Move are being redrawn because they don’t show the position clearly.</li>
       </ul>
     </section>

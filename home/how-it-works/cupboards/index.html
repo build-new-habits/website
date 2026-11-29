@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=2">
+<link rel="stylesheet" href="../../../css/alongside.css?v=3">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -40,12 +40,12 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
     </div>
-    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/tonight.webp" alt="What can I make? Recipes that need the fewest things to buy." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>What can I make with what we have?</figcaption></figure>
-    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/pantry.webp" alt="The pantry: quick start, find something, and what’s worth using up." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>The whole pantry, and what to use first.</figcaption></figure>
+    <figure class="screen" data-for="free"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/cupboards_free_poster.webp" width="720" height="1280" aria-label="Free: an 11-second video with captions and no sound" aria-describedby="steps-cupboards"><source src="../../../assets/video/home/cupboards_free.mp4" type="video/mp4"></video></div></figure>
+    <figure class="screen" data-for="hearth"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/cupboards_hearth_poster.webp" width="720" height="1280" aria-label="Hearth: an 11-second video with captions and no sound" aria-describedby="steps-cupboards"><source src="../../../assets/video/home/cupboards_hearth.mp4" type="video/mp4"></video></div></figure>
     <div class="more">
-      <details class="steps"><summary>What the screen shows</summary>
-        <ol data-for="free"><li>Tick what you have.</li><li>Ask What can I make?</li><li>See what needs the fewest things to buy.</li><li>Plan it, or add the missing bits to the list.</li></ol>
-        <ol data-for="hearth"><li>What you buy goes into the pantry.</li><li>Use-by dates are kept for you.</li><li>Worth using up shows what to cook first.</li><li>What’s in comes off the shopping list.</li></ol>
+      <details class="steps"><summary id="steps-cupboards">What the video shows</summary>
+        <ol data-for="free"><li>Tick what you already have.</li><li>What can I make? The fewest things to buy.</li><li>Free: up to 30 things in the cupboard.</li></ol>
+        <ol data-for="hearth"><li>Tick the whole cupboard in one go.</li><li>Worth using up shows what to cook first.</li><li>Hearth: everything, with dates, filled from your shopping.</li></ol>
       </details>
       <div class="scroll rise" tabindex="0" role="region" aria-label="What each one does: scrolls sideways on a small screen">
 <table class="narrow"><caption>What each one does</caption>
@@ -55,7 +55,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     </div>
   </div>
   <nav class="pager" aria-label="More situations"><a href="../shop/"><small>Previous</small><strong>When I’m doing the big shop</strong></a><a class="next" href="../house/"><small>Next</small><strong>When the house needs doing</strong></a></nav>
-  <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
+  <p class="small" style="margin-top:24px">All screens are from the app, with example data. The videos have no sound and never play by themselves. Hearth goes on sale after testing. Free stays free.</p>
 </div>
 
 </main>
@@ -66,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=2"></script>
+<script src="../../../js/alongside.js?v=3"></script>
 </body>
 </html>

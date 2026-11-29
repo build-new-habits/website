@@ -1,0 +1,153 @@
+[
+ {
+  "out": "cup_f1",
+  "route": "/pantry-start"
+ },
+ {
+  "out": "cup_f2",
+  "route": "/tonight"
+ },
+ {
+  "out": "cup_h1",
+  "hearth": true,
+  "route": "/pantry"
+ },
+ {
+  "out": "cup_h2",
+  "hearth": true,
+  "route": "/pantry-start",
+  "clicks": [
+   "Tick all of these",
+   "Add to the pantry"
+  ]
+ },
+ {
+  "out": "house_f1",
+  "route": "/upkeep"
+ },
+ {
+  "out": "house_f2",
+  "route": "/upkeep",
+  "scroll": "Your 20 minutes"
+ },
+ {
+  "out": "house_f3",
+  "route": "/upkeep",
+  "clicks": [
+   "Do it with me"
+  ]
+ },
+ {
+  "out": "house_h1",
+  "hearth": true,
+  "route": "/upkeep-week"
+ },
+ {
+  "out": "house_h2",
+  "hearth": true,
+  "route": "/upkeep-week",
+  "scroll": "Tuesday"
+ },
+ {
+  "out": "house_h3",
+  "hearth": true,
+  "route": "/upkeep-rooms"
+ },
+ {
+  "out": "rec_f1",
+  "route": "/recipe-import"
+ },
+ {
+  "out": "rec_f2",
+  "route": "/recipe?r=aut-mushroom-lentil-cottage-pie"
+ },
+ {
+  "out": "rec_f3",
+  "route": "/recipe?r=aut-mushroom-lentil-cottage-pie",
+  "scroll": "You have"
+ },
+ {
+  "out": "rec_h1",
+  "hearth": true,
+  "route": "/recipe-import",
+  "scroll": "From a photo of a cookbook page"
+ },
+ {
+  "out": "rec_h2",
+  "hearth": true,
+  "route": "/recipe?r=aut-mushroom-lentil-cottage-pie",
+  "scroll": "Nutrition per serving"
+ },
+ {
+  "out": "sea_f1",
+  "route": "/occasions"
+ },
+ {
+  "out": "sea_f2",
+  "route": "/occasions",
+  "clicks": [
+   "Autumn menus"
+  ]
+ },
+ {
+  "out": "sea_h1",
+  "hearth": true,
+  "route": "/upkeep-seasons"
+ },
+ {
+  "out": "sea_h2",
+  "hearth": true,
+  "route": "/upkeep-seasons",
+  "scroll": "Put garden furniture"
+ },
+ {
+  "out": "shop_f1",
+  "route": "/recipe?r=aut-mushroom-lentil-cottage-pie",
+  "scroll": "You have"
+ },
+ {
+  "out": "shop_f3",
+  "route": "/shopping"
+ },
+ {
+  "out": "shop_f4",
+  "route": "/shopping",
+  "scroll": "Veg"
+ },
+ {
+  "out": "shop_h2",
+  "hearth": true,
+  "route": "/shopping"
+ },
+ {
+  "out": "shop_h3",
+  "hearth": true,
+  "route": "/shop-favourites"
+ },
+ {
+  "out": "tea_f1",
+  "route": "/meal-coach"
+ },
+ {
+  "out": "tea_f2",
+  "route": "/meal-coach",
+  "scroll": "How long have you got"
+ },
+ {
+  "out": "tea_h1",
+  "hearth": true,
+  "route": "/week-shaper"
+ },
+ {
+  "out": "tea_h2",
+  "hearth": true,
+  "route": "/week-shaper",
+  "scroll": "What is on today"
+ },
+ {
+  "out": "tea_h3",
+  "hearth": true,
+  "route": "/week-shaper",
+  "scroll": "Ideas for today"
+ }
+]

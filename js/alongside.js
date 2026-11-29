@@ -1,6 +1,7 @@
 /* js/alongside.js
- * 29 Nov 2026 v1
+ * 29 Nov 2026 v2
  *
+ * v2 - The switch pauses the video it hides (Home's videos).
  * v1 - The Alongside family site. Three jobs, nothing else:
  *   1. Display: the apps' settings (text size, theme, contrast, font,
  *      movement) in a panel behind the header's Display button. Kept in this
@@ -73,7 +74,10 @@
         var tier = btn.dataset.tier;
         buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
         scope.querySelector('[data-tier-note]').textContent = 'Showing the app on ' + btn.textContent + '.';
-        scope.querySelectorAll('[data-for]').forEach(function (el) { el.hidden = el.dataset.for !== tier; });
+        scope.querySelectorAll('[data-for]').forEach(function (el) {
+          el.hidden = el.dataset.for !== tier;
+          if (el.hidden) el.querySelectorAll('video').forEach(function (v) { v.pause(); });
+        });
       });
     });
     scope.querySelectorAll('[data-for="hearth"]').forEach(function (el) { el.hidden = true; });
