@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=2">
+<link rel="stylesheet" href="../../../css/alongside.css?v=3">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -40,12 +40,12 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
     </div>
-    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/shop.webp" alt="The list, by where things go, with Have it on every row." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>One list, by where things go.</figcaption></figure>
-    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/shop-lists.webp" alt="Groceries, Household and Toiletries, each its own list." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Groceries, Household and Toiletries, kept apart.</figcaption></figure>
+    <figure class="screen" data-for="free"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/shop_free_poster.webp" width="720" height="1280" aria-label="Free: a 14-second video with captions and no sound" aria-describedby="steps-shop"><source src="../../../assets/video/home/shop_free.mp4" type="video/mp4"></video></div></figure>
+    <figure class="screen" data-for="hearth"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/shop_hearth_poster.webp" width="720" height="1280" aria-label="Hearth: an 11-second video with captions and no sound" aria-describedby="steps-shop"><source src="../../../assets/video/home/shop_hearth.mp4" type="video/mp4"></video></div></figure>
     <div class="more">
-      <details class="steps"><summary>What the screen shows</summary>
-        <ol data-for="free"><li>Build the list from this week’s plan.</li><li>What’s already in the cupboard comes off.</li><li>The same thing twice becomes one row.</li><li>Tick it into the basket as you go.</li></ol>
-        <ol data-for="hearth"><li>Groceries, Household and Toiletries, kept apart.</li><li>Your regulars come back each week.</li><li>The list is built for you from the plan.</li><li>A tick on one phone shows on the others.</li></ol>
+      <details class="steps"><summary id="steps-shop">What the video shows</summary>
+        <ol data-for="free"><li>Missing something? Add it to the list.</li><li>One list, by where things go.</li><li>Already have it? One tap takes it off.</li><li>Free: the list from the plan, minus the cupboard.</li></ol>
+        <ol data-for="hearth"><li>Groceries, Household and Toiletries.</li><li>Your regulars: add them once, back each week.</li><li>Hearth: three lists, shared live.</li></ol>
       </details>
       <div class="scroll rise" tabindex="0" role="region" aria-label="What each one does: scrolls sideways on a small screen">
 <table class="narrow"><caption>What each one does</caption>
@@ -55,7 +55,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     </div>
   </div>
   <nav class="pager" aria-label="More situations"><a href="../recipes/"><small>Previous</small><strong>When I’ve found a recipe I like</strong></a><a class="next" href="../cupboards/"><small>Next</small><strong>When I want to use what we have</strong></a></nav>
-  <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
+  <p class="small" style="margin-top:24px">All screens are from the app, with example data. The videos have no sound and never play by themselves. Hearth goes on sale after testing. Free stays free.</p>
 </div>
 
 </main>
@@ -66,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=2"></script>
+<script src="../../../js/alongside.js?v=3"></script>
 </body>
 </html>

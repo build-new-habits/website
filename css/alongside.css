@@ -1,6 +1,7 @@
 /* css/alongside.css
- * 29 Nov 2026 v2
+ * 29 Nov 2026 v3
  *
+ * v3 - Home's videos: .vid frames them like the phones.
  * v2 - Shorter pages on a phone (Graeme, 29 Nov: "very long pages. Too
  *   long"): tighter bands, a cropped hero, the situation screen straight
  *   under its switch, smaller cards.
@@ -290,3 +291,8 @@ button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);
   .promises span{font-size:.9375rem}
 }
 @media (max-width:380px){.promises{grid-template-columns:1fr}}
+
+/* ---- v3: Home's videos (29 Nov 2026) ---- */
+.vid{width:min(300px,70vw);aspect-ratio:720/1280;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(15,23,42,.35)}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+@media (max-width:700px){.vid{width:min(260px,68vw)}}

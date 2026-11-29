@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=2">
+<link rel="stylesheet" href="../../../css/alongside.css?v=3">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -40,12 +40,12 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
     </div>
-    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/upkeep.webp" alt="Upkeep on Free: low energy, 20 minutes, three jobs, hygiene first." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Low energy, 20 minutes: hygiene comes first.</figcaption></figure>
-    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/upkeep-week.webp" alt="Upkeep on Hearth: the week evened out, so no day gets heavy." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>The same jobs, spread so no day gets heavy.</figcaption></figure>
+    <figure class="screen" data-for="free"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/house_free_poster.webp" width="720" height="1280" aria-label="Free: a 14-second video with captions and no sound" aria-describedby="steps-house"><source src="../../../assets/video/home/house_free.mp4" type="video/mp4"></video></div></figure>
+    <figure class="screen" data-for="hearth"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/house_hearth_poster.webp" width="720" height="1280" aria-label="Hearth: a 14-second video with captions and no sound" aria-describedby="steps-house"><source src="../../../assets/video/home/house_hearth.mp4" type="video/mp4"></video></div></figure>
     <div class="more">
-      <details class="steps"><summary>What the screen shows</summary>
-        <ol data-for="free"><li>Say how your energy is, and how long you have.</li><li>Hygiene first: the bathroom comes to the top.</li><li>Dusting can wait a few days.</li><li>Do it with me: one step at a time.</li><li>Stop when you need to. That still counts.</li></ol>
-        <ol data-for="hearth"><li>See the whole week, evened out.</li><li>Make any day lighter.</li><li>Share the jobs out in the house.</li><li>Roast on Sunday? The oven clean follows.</li><li>Running low on bin bags? They go on the list.</li></ol>
+      <details class="steps"><summary id="steps-house">What the video shows</summary>
+        <ol data-for="free"><li>Say how your energy is, and your time.</li><li>Your 20 minutes: hygiene first.</li><li>Do it with me: one step at a time.</li><li>Free: today’s jobs, fitted to you.</li></ol>
+        <ol data-for="hearth"><li>The whole week, evened out.</li><li>Any day can be made lighter.</li><li>Every room, at a glance.</li><li>Hearth: no day gets heavy.</li></ol>
       </details>
       <div class="scroll rise" tabindex="0" role="region" aria-label="What each one does: scrolls sideways on a small screen">
 <table class="narrow"><caption>What each one does</caption>
@@ -55,7 +55,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     </div>
   </div>
   <nav class="pager" aria-label="More situations"><a href="../cupboards/"><small>Previous</small><strong>When I want to use what we have</strong></a><a class="next" href="../seasons/"><small>Next</small><strong>When the seasons change</strong></a></nav>
-  <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
+  <p class="small" style="margin-top:24px">All screens are from the app, with example data. The videos have no sound and never play by themselves. Hearth goes on sale after testing. Free stays free.</p>
 </div>
 
 </main>
@@ -66,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=2"></script>
+<script src="../../../js/alongside.js?v=3"></script>
 </body>
 </html>
