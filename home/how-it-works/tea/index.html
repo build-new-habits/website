@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=1">
+<link rel="stylesheet" href="../../../css/alongside.css?v=2">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -34,12 +34,16 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 
 <div class="wrap" style="padding-block:40px 96px">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">How it works</a> / <span aria-current="page">1 of 6</span></nav>
-  <div class="head rise"><h1 class="display xl" tabindex="-1">When I want to know what’s for tea</h1><p class="lead">Free plans this week’s dinners and helps you choose. Hearth plans every meal, any week ahead, shaped around what’s on.</p></div>
-  <div class="see" data-tier-scope>
-    <div class="stack" style="gap:18px">
+  <div class="head rise"><h1 class="display l" tabindex="-1">When I want to know what’s for tea</h1><p class="lead">Free plans this week’s dinners and helps you choose. Hearth plans every meal, any week ahead, shaped around what’s on.</p></div>
+  <div class="sitlay" data-tier-scope>
+    <div class="ctrl">
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps" open><summary>What the screen shows</summary>
+    </div>
+    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/meal-coach.webp" alt="Help me choose: what it’s for, how long you have, what you feel like." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Help me choose narrows the recipes in a few taps.</figcaption></figure>
+    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/week-shaper.webp" alt="Shape my week: the week so far, what’s on today, and ideas for dinner." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Shape my week: the rules you set, and what’s on.</figcaption></figure>
+    <div class="more">
+      <details class="steps"><summary>What the screen shows</summary>
         <ol data-for="free"><li>Tap Help me choose.</li><li>Say what it’s for and how long you have.</li><li>Say what you feel like, or skip it.</li><li>Pick one and plan it for tonight.</li></ol>
         <ol data-for="hearth"><li>Set your rules once: fish twice, meat once, veggie otherwise.</li><li>Add what’s on: a match, the gym, guests.</li><li>Get ideas each day from your recipes and the whole library.</li><li>Or let Home choose from what’s in the pantry.</li></ol>
       </details>
@@ -49,8 +53,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 <tbody><tr><th scope="row">Help me choose</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Plan dinners this week</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Breakfasts, lunches, snacks and drinks</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Any week ahead, and repeat a week</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Shape my week from your rules</th><td>No</td><td><span class="yes">Yes</span></td></tr></tbody></table></div>
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
-    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/meal-coach.webp" alt="Help me choose: what it’s for, how long you have, what you feel like." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Help me choose narrows the recipes in a few taps.</figcaption></figure>
-    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/week-shaper.webp" alt="Shape my week: the week so far, what’s on today, and ideas for dinner." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Shape my week: the rules you set, and what’s on.</figcaption></figure>
   </div>
   <nav class="pager" aria-label="More situations"><a class="next" href="../recipes/"><small>Next</small><strong>When I’ve found a recipe I like</strong></a></nav>
   <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
@@ -64,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=1"></script>
+<script src="../../../js/alongside.js?v=2"></script>
 </body>
 </html>

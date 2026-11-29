@@ -1,6 +1,9 @@
 /* css/alongside.css
- * 29 Nov 2026 v1
+ * 29 Nov 2026 v2
  *
+ * v2 - Shorter pages on a phone (Graeme, 29 Nov: "very long pages. Too
+ *   long"): tighter bands, a cropped hero, the situation screen straight
+ *   under its switch, smaller cards.
  * v1 - The Alongside family site (Graeme, 29 Nov 2026: "Let's build the
  *   website. Great mock up."). Built from the Build New Habits brand guide
  *   v1 and the website concept v1 (BNH-Files, Business/Brand/): one
@@ -242,3 +245,48 @@ footer.site .email{overflow-wrap:anywhere}
 :root.anim .appcard:hover,:root.anim .sit:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 :root[data-motion=reduce] *{transition:none!important;animation:none!important}
+
+/* ---- v2: shorter pages (Graeme, 29 Nov: "very long pages. Too long") ---- */
+.sitlay{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ctrl screen" "more screen";gap:20px 56px;align-items:start}
+.sitlay .ctrl{grid-area:ctrl;display:grid;gap:10px}
+.sitlay .screen{grid-area:screen}
+.sitlay .more{grid-area:more;display:grid;gap:18px}
+.familiar-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.familiar-list li{font-family:Newsreader,serif;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.3;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+:root[data-font=easy] .familiar-list li{font-family:Atkinson,sans-serif}
+button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:24px}
+@media (max-width:700px){
+  .band{padding-block:44px}
+  .hero{gap:24px;padding-block:28px 40px}
+  .xl{font-size:clamp(2.25rem,10vw,2.75rem)}
+  .lead{font-size:1.125rem}
+  .duo{min-height:0;height:330px;overflow:hidden;align-items:flex-start;padding-top:8px}
+  .duo .phone{width:46vw}
+  .appcard .shot{height:170px;padding-top:24px}
+  .appcard .shot .phone{width:180px}
+  .appcard .body{padding:20px;gap:6px}
+  .promises{gap:18px}
+  .promises li{padding-top:12px}
+  .head{margin-bottom:24px}
+  .sitlay{grid-template-columns:1fr;grid-template-areas:"ctrl" "screen" "more";gap:16px}
+  .appbar .name{display:none}
+  .sitlay .phone{width:min(240px,64vw)}
+  .sit{grid-template-columns:minmax(0,1fr) 72px;min-height:0;padding:18px 18px 0}
+  .sit .t{padding-bottom:18px}
+  .sit h3{font-size:1.25rem}
+  .sit img{width:72px;height:116px;border-width:4px}
+  .price{padding:20px}.price .amt{font-size:2.25rem}
+  .page-top{padding-block:28px 56px}
+  .pager{margin-top:32px}
+}
+@media (max-width:700px){
+  .see .phone,.sitlay .phone{width:min(210px,56vw)}
+  .see{gap:24px}
+  .scroll table.narrow{min-width:0}
+  .scroll table.narrow th,.scroll table.narrow td{padding:10px 12px}
+  .scroll table.narrow tbody th{width:auto}
+  .promises{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promises strong{font-size:1.25rem}
+  .promises span{font-size:.9375rem}
+}
+@media (max-width:380px){.promises{grid-template-columns:1fr}}

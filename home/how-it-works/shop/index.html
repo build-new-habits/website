@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=1">
+<link rel="stylesheet" href="../../../css/alongside.css?v=2">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -34,12 +34,16 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 
 <div class="wrap" style="padding-block:40px 96px">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">How it works</a> / <span aria-current="page">3 of 6</span></nav>
-  <div class="head rise"><h1 class="display xl" tabindex="-1">When I’m doing the big shop</h1><p class="lead">Both build the list from the plan and take off what’s already in. Hearth splits it into three lists, remembers your regulars and shares it live.</p></div>
-  <div class="see" data-tier-scope>
-    <div class="stack" style="gap:18px">
+  <div class="head rise"><h1 class="display l" tabindex="-1">When I’m doing the big shop</h1><p class="lead">Both build the list from the plan and take off what’s already in. Hearth splits it into three lists, remembers your regulars and shares it live.</p></div>
+  <div class="sitlay" data-tier-scope>
+    <div class="ctrl">
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps" open><summary>What the screen shows</summary>
+    </div>
+    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/shop.webp" alt="The list, by where things go, with Have it on every row." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>One list, by where things go.</figcaption></figure>
+    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/shop-lists.webp" alt="Groceries, Household and Toiletries, each its own list." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Groceries, Household and Toiletries, kept apart.</figcaption></figure>
+    <div class="more">
+      <details class="steps"><summary>What the screen shows</summary>
         <ol data-for="free"><li>Build the list from this week’s plan.</li><li>What’s already in the cupboard comes off.</li><li>The same thing twice becomes one row.</li><li>Tick it into the basket as you go.</li></ol>
         <ol data-for="hearth"><li>Groceries, Household and Toiletries, kept apart.</li><li>Your regulars come back each week.</li><li>The list is built for you from the plan.</li><li>A tick on one phone shows on the others.</li></ol>
       </details>
@@ -49,8 +53,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 <tbody><tr><th scope="row">Built from the plan, minus what’s in</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Groceries, Household and Toiletries lists</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Favourites and regulars</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Shared live with the household</th><td>No</td><td><span class="yes">Yes</span></td></tr></tbody></table></div>
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
-    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/shop.webp" alt="The list, by where things go, with Have it on every row." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>One list, by where things go.</figcaption></figure>
-    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/shop-lists.webp" alt="Groceries, Household and Toiletries, each its own list." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Groceries, Household and Toiletries, kept apart.</figcaption></figure>
   </div>
   <nav class="pager" aria-label="More situations"><a href="../recipes/"><small>Previous</small><strong>When I’ve found a recipe I like</strong></a><a class="next" href="../cupboards/"><small>Next</small><strong>When I want to use what we have</strong></a></nav>
   <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
@@ -64,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=1"></script>
+<script src="../../../js/alongside.js?v=2"></script>
 </body>
 </html>

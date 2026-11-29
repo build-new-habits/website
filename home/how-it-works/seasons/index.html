@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=1">
+<link rel="stylesheet" href="../../../css/alongside.css?v=2">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -34,12 +34,16 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 
 <div class="wrap" style="padding-block:40px 96px">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">How it works</a> / <span aria-current="page">6 of 6</span></nav>
-  <div class="head rise"><h1 class="display xl" tabindex="-1">When the seasons change</h1><p class="lead">Free shows what’s in season to cook. Hearth adds a season’s house jobs in one tap, spread over Saturdays, and a whole menu to your meals.</p></div>
-  <div class="see" data-tier-scope>
-    <div class="stack" style="gap:18px">
+  <div class="head rise"><h1 class="display l" tabindex="-1">When the seasons change</h1><p class="lead">Free shows what’s in season to cook. Hearth adds a season’s house jobs in one tap, spread over Saturdays, and a whole menu to your meals.</p></div>
+  <div class="sitlay" data-tier-scope>
+    <div class="ctrl">
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps" open><summary>What the screen shows</summary>
+    </div>
+    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/occasions.webp" alt="Seasons and occasions: menus for autumn, Halloween, Christmas and birthdays." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Menus for the time of year.</figcaption></figure>
+    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/seasons.webp" alt="Ready for winter: tick the jobs, and see the time they take." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Ready for winter, ticked and spread out.</figcaption></figure>
+    <div class="more">
+      <details class="steps"><summary>What the screen shows</summary>
         <ol data-for="free"><li>Open Seasons and occasions.</li><li>See what’s in season now.</li><li>Open a menu, starter to pudding.</li></ol>
         <ol data-for="hearth"><li>See the season’s jobs: radiators, alarms, the outside tap.</li><li>Tick the ones you want.</li><li>They are spread over Saturdays, so no weekend gets heavy.</li><li>Add a whole menu to your meals in one tap.</li></ol>
       </details>
@@ -49,8 +53,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 <tbody><tr><th scope="row">Seasons and occasions menus</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">A whole menu into your meals in one tap</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Seasonal house jobs</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Spread over Saturdays</th><td>No</td><td><span class="yes">Yes</span></td></tr></tbody></table></div>
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
-    <figure class="screen" data-for="free"><figure class="phone"><img src="../../../assets/screens/home/occasions.webp" alt="Seasons and occasions: menus for autumn, Halloween, Christmas and birthdays." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Menus for the time of year.</figcaption></figure>
-    <figure class="screen" data-for="hearth"><figure class="phone"><img src="../../../assets/screens/home/seasons.webp" alt="Ready for winter: tick the jobs, and see the time they take." width="600" height="1298" loading="lazy" decoding="async"></figure><figcaption>Ready for winter, ticked and spread out.</figcaption></figure>
   </div>
   <nav class="pager" aria-label="More situations"><a href="../house/"><small>Previous</small><strong>When the house needs doing</strong></a><a class="next" href="../../free-and-hearth/"><small>Next</small><strong>Free and Hearth, side by side</strong></a></nav>
   <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>
@@ -64,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=1"></script>
+<script src="../../../js/alongside.js?v=2"></script>
 </body>
 </html>

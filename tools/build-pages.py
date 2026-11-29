@@ -14,7 +14,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "29 Nov 2026"
-CSS_V = "1"
+CSS_V = "2"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -84,8 +84,9 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
 </html>
 """
 
-def phone(src, alt, extra=""):
-    return f'<figure class="phone"{extra}><img src="{src}" alt="{esc(alt)}" width="600" height="1298" loading="lazy" decoding="async"></figure>'
+def phone(src, alt, extra="", lazy=True):
+    load = ' loading="lazy"' if lazy else ''
+    return f'<figure class="phone"{extra}><img src="{src}" alt="{esc(alt)}" width="600" height="1298"{load} decoding="async"></figure>'
 
 def signup(heading, line, fid):
     return f"""<div class="signup rise">
@@ -120,8 +121,8 @@ FAMILY = f"""
   </div>
   <div class="duo rise" role="group" aria-label="Alongside: Move and Alongside: Home, side by side">
     <span class="disc" aria-hidden="true"></span>
-    {phone("assets/screens/move/today.webp", "Alongside: Move’s Today screen: How are you today? Check in, or something gentler.")}
-    {phone("assets/screens/home/upkeep.webp", "Alongside: Home’s Upkeep screen: How’s today looking? Energy and time, then your 20 minutes, hygiene first.")}
+    {phone("assets/screens/move/today.webp", "Alongside: Move’s Today screen: How are you today? Check in, or something gentler.", lazy=False)}
+    {phone("assets/screens/home/upkeep.webp", "Alongside: Home’s Upkeep screen: How’s today looking? Energy and time, then your 20 minutes, hygiene first.", lazy=False)}
   </div>
 </section>
 
@@ -147,41 +148,21 @@ FAMILY = f"""
     <ul class="promises rise">
       <li><strong>No shame</strong><span>A missed day is a fact, never a failure. No streaks to lose.</span></li>
       <li><strong>It says why</strong><span>Every suggestion shows its reason. Unknown is never shown as zero.</span></li>
-      <li><strong>Accessibility is free</strong><span>Text size, contrast, themes and a reading font. Always.</span></li>
+      <li><strong>Accessibility is free</strong><span>Text size, contrast, themes and a reading font, here too. <button class="link" type="button" data-open-display hidden>Open Display</button></span></li>
       <li><strong>Your data is yours</strong><span>Take all of it with you, whenever you like. No ads, ever.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band" aria-labelledby="yours-h">
-  <div class="wrap showcase">
-    <div class="stack rise">
-      <h2 id="yours-h" class="display l">Make it yours, here too.</h2>
-      <p class="lead">The same display settings as the apps: text size, light or dark, high contrast, an easier-to-read font, and less movement. Set them once; they stay on this device.</p>
-      <div class="row"><button class="btn primary" type="button" data-open-display hidden>Open Display</button></div>
-    </div>
-    <div class="swatches rise" aria-hidden="true">
-      <div class="sw a"><span class="aa">Aa</span><small>Standard, light</small></div>
-      <div class="sw b"><span class="aa">Aa</span><small>Large, dark</small></div>
-      <div class="sw c"><span class="aa">Aa</span><small>Largest, high contrast, easier to read</small></div>
-    </div>
-  </div>
-</section>
-
-<section class="band ruled" aria-labelledby="who-h">
+<section class="band" aria-labelledby="who-h">
   <div class="wrap founder rise">
     <span class="mark">{MARK}</span>
-    <div class="stack" style="gap:10px;max-width:40rem">
-      <h2 id="who-h" class="display l">Who makes them</h2>
-      <p class="lead" style="max-width:none">I’m Graeme. I taught in classrooms for nearly twenty years, and I build the apps I needed and couldn’t find. Build New Habits is my company; Alongside is what it makes.</p>
-      <a href="about/">Read why I built them</a>
+    <div class="stack" style="gap:8px;max-width:40rem">
+      <h2 id="who-h" class="display m">Made by Graeme, a teacher for nearly twenty years, building the apps he needed.</h2>
+      <a href="about/">Why I built them</a>
     </div>
   </div>
 </section>
-
-<div class="wrap" style="padding-bottom:96px">
-{signup("Hear about new apps", "Sign-up opens soon.", "em-family")}
-</div>
 """
 write("", page("index.html", title="Alongside: everyday apps that fit the day you’re having",
     description="Alongside makes everyday apps for real life: Alongside: Move for exercise, Alongside: Home for meals, shopping and the house. No streaks, no shame.",
@@ -196,25 +177,20 @@ HOME = f"""
     <h1 class="display xl" tabindex="-1">Meals, shopping and the house, planned around your week.</h1>
     <p class="lead">You don’t have to keep up with it. Home keeps up with you.</p>
     <p class="small">For busy households, people cooking for one, and anyone the other apps nagged.</p>
-    <div class="row"><a class="btn primary" href="{HOME_APP}">Try the app</a><span class="small">Still being built, so things will change. Free to try.</span></div>
-    <ul class="chips" aria-label="At a glance"><li>In testing now</li><li>Free to start</li><li>Built to be kind</li></ul>
+    <div class="row"><a class="btn primary" href="{HOME_APP}">Try the app</a><span class="small">In testing, free to try. Things will change.</span></div>
   </div>
   <div class="duo rise" role="group" aria-label="Alongside: Home screens">
     <span class="disc" aria-hidden="true"></span>
-    {phone("../" + H + "recipe.webp", "A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list.")}
-    {phone("../" + H + "shop.webp", "The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils.")}
+    {phone("../" + H + "recipe.webp", "A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list.", lazy=False)}
+    {phone("../" + H + "shop.webp", "The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils.", lazy=False)}
   </div>
 </section>
 
 <section class="band tint" aria-labelledby="sf-h">
-  <div class="wrap">
-    <div class="head rise"><h2 id="sf-h" class="display l">Sound familiar?</h2></div>
-    <div class="grid3 rise">
-      <p class="familiar">Three rows of “1 lemon” on the shopping list.</p>
-      <p class="familiar">Bought it again, and it was already in the cupboard.</p>
-      <p class="familiar">A cleaning app that scores you for a bad week.</p>
-    </div>
-    <p class="display m rise" style="margin-top:40px;color:var(--accent)">The app should do the remembering, not you.</p>
+  <div class="wrap grid2" style="align-items:center">
+    <div class="rise"><h2 id="sf-h" class="display l">Sound familiar?</h2>
+      <ul class="familiar-list"><li>Three rows of “1 lemon” on the shopping list.</li><li>Bought it again, and it was already in the cupboard.</li><li>A cleaning app that scores you for a bad week.</li></ul></div>
+    <p class="display m rise" style="color:var(--accent)">The app should do the remembering, not you.</p>
   </div>
 </section>
 
@@ -224,7 +200,7 @@ HOME = f"""
       <h2 id="see-h" class="display l">See it work</h2>
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps" open><summary>What the screen shows</summary>
+      <details class="steps"><summary>What the screen shows</summary>
         <ol data-for="free"><li>Say how your energy is, and how long you have.</li><li>Hygiene first: the kitchen and bathroom come to the top.</li><li>Dusting can wait a few days.</li><li>Do it with me: one step at a time.</li><li>Stop when you need to. That still counts.</li></ol>
         <ol data-for="hearth"><li>See the whole week, evened out.</li><li>Make any day lighter.</li><li>Share the jobs out in the house.</li><li>Roast on Sunday? The oven clean follows.</li><li>Running low on bin bags? They go on the list.</li></ol>
       </details>
@@ -235,49 +211,30 @@ HOME = f"""
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="notice-h">
-  <div class="wrap grid2" style="align-items:center">
-    <div class="head rise" style="margin:0"><h2 id="notice-h" class="display l">A helper that notices</h2><p class="lead">Low on energy, with 20 minutes? Home says what matters today, and what can wait.</p></div>
-    <div class="stack rise" style="gap:12px">
-      <p class="line-said">Hygiene first: this one keeps the house healthy.</p>
-      <p class="line-said">These can wait.</p>
-      <p class="small">Lines the app really says.</p>
-    </div>
-  </div>
-</section>
-
 <section class="band" aria-labelledby="price-h">
   <div class="wrap">
     <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
-    <div class="grid2 rise" style="margin-bottom:28px">
+    <div class="grid2 rise">
       <div class="price"><h3 class="h">Free</h3><p class="amt">£0</p><p class="small">Always. No ads.</p></div>
       <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year, for the whole household, every phone. 14 days to try it first.</p></div>
     </div>
-    {table("What each one includes", [
-      ("Plan", "Dinners, this week", "Every meal, any week, Shape my week"),
-      ("Shopping list", "One list from the plan, minus the cupboard", "Three lists, regulars, built for you, shared live"),
-      ("Pantry", "Up to 30 things", "Everything, with dates, filled from shopping"),
-      ("Recipes and import", "10 recipes, 3 imports a month", "As many as you like, plus photos and Instagram"),
-      ("Upkeep", "Today’s jobs, fitted to your energy and time", "Seasonal jobs, an even week, jobs shared out, cleaning supplies to your list"),
-      ("Household", "One phone", "The whole family, synced"),
-      ("Cook mode, text size, contrast, export", True, True)])}
-    <p class="small" style="margin-top:16px">Hearth goes on sale after testing. Free stays free. <a href="free-and-hearth/">See everything in Free and Hearth</a></p>
+    <p style="margin-top:20px"><a href="free-and-hearth/">See everything in Free and Hearth</a></p><p class="small" style="margin-top:6px">Hearth goes on sale after testing. Free stays free.</p>
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="phone-h">
+<section class="band tint" aria-labelledby="try-h">
   <div class="wrap grid2">
-    <div class="head rise" style="margin:0"><h2 id="phone-h" class="display l">Put it on your phone</h2><p class="lead">No app store needed while it’s in testing.</p></div>
-    <div class="grid2 rise" style="gap:24px">
-      <div><h3 class="h">Android</h3><ol class="plain"><li>Open the app in Chrome.</li><li>Tap the menu (three dots).</li><li>Tap Install app, or Add to home screen.</li></ol></div>
-      <div><h3 class="h">iPhone</h3><ol class="plain"><li>Open the app in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li></ol></div>
+    <div class="stack rise">
+      <h2 id="try-h" class="display l">Try it on your phone</h2>
+      <div class="row"><a class="btn primary" href="{HOME_APP}">Try the app</a></div>
+      <details class="steps"><summary>How to put it on your home screen</summary><ol class="plain" style="margin-top:12px"><li>Android: open the app in Chrome, tap the menu (three dots), then Install app, or Add to home screen.</li><li>iPhone: open it in Safari, tap Share, then Add to Home Screen.</li></ol></details>
+    </div>
+    <div class="stack rise" style="gap:8px;align-content:center">
+      <h3 class="h">Want to help test it?</h3>
+      <p class="small">Tester sign-up opens soon, on this page. Until then, the app is free to try.</p>
     </div>
   </div>
 </section>
-
-<div class="wrap" style="padding-block:64px 96px">
-{signup("Be one of the first testers", "Made for one family first. Sign-up opens soon.", "em-home")}
-</div>
 """
 write("home", page("home/index.html", title="Alongside: Home | Meals, shopping and the house, planned around your week",
     description="Alongside: Home plans the meals, builds the shopping list from what you don't have, and fits the house jobs to your energy. Free to start.",
@@ -365,20 +322,22 @@ for i, s in enumerate(SITS):
     body = f"""
 <div class="wrap" style="padding-block:40px 96px">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">How it works</a> / <span aria-current="page">{i + 1} of {len(SITS)}</span></nav>
-  <div class="head rise"><h1 class="display xl" tabindex="-1">{s["title"]}</h1><p class="lead">{s["intro"]}</p></div>
-  <div class="see" data-tier-scope>
-    <div class="stack" style="gap:18px">
+  <div class="head rise"><h1 class="display l" tabindex="-1">{s["title"]}</h1><p class="lead">{s["intro"]}</p></div>
+  <div class="sitlay" data-tier-scope>
+    <div class="ctrl">
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps" open><summary>What the screen shows</summary>
+    </div>
+    <figure class="screen" data-for="free">{phone("../../../" + H + fs[0] + ".webp", fs[1])}<figcaption>{fs[2]}</figcaption></figure>
+    <figure class="screen" data-for="hearth">{phone("../../../" + H + hs[0] + ".webp", hs[1])}<figcaption>{hs[2]}</figcaption></figure>
+    <div class="more">
+      <details class="steps"><summary>What the screen shows</summary>
         <ol data-for="free">{li(fs[3])}</ol>
         <ol data-for="hearth">{li(hs[3])}</ol>
       </details>
       {table("What each one does", s["rows"], narrow=True, first="What it does")}
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
-    <figure class="screen" data-for="free">{phone("../../../" + H + fs[0] + ".webp", fs[1])}<figcaption>{fs[2]}</figcaption></figure>
-    <figure class="screen" data-for="hearth">{phone("../../../" + H + hs[0] + ".webp", hs[1])}<figcaption>{hs[2]}</figcaption></figure>
   </div>
   {pager}
   <p class="small" style="margin-top:24px">All screens are from the app, with example data. Videos of each will follow. Hearth goes on sale after testing. Free stays free.</p>

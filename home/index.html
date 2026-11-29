@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/alongside.css?v=1">
+<link rel="stylesheet" href="../css/alongside.css?v=2">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -37,25 +37,20 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <h1 class="display xl" tabindex="-1">Meals, shopping and the house, planned around your week.</h1>
     <p class="lead">You don’t have to keep up with it. Home keeps up with you.</p>
     <p class="small">For busy households, people cooking for one, and anyone the other apps nagged.</p>
-    <div class="row"><a class="btn primary" href="https://build-new-habits.github.io/Home-OS/">Try the app</a><span class="small">Still being built, so things will change. Free to try.</span></div>
-    <ul class="chips" aria-label="At a glance"><li>In testing now</li><li>Free to start</li><li>Built to be kind</li></ul>
+    <div class="row"><a class="btn primary" href="https://build-new-habits.github.io/Home-OS/">Try the app</a><span class="small">In testing, free to try. Things will change.</span></div>
   </div>
   <div class="duo rise" role="group" aria-label="Alongside: Home screens">
     <span class="disc" aria-hidden="true"></span>
-    <figure class="phone"><img src="../assets/screens/home/recipe.webp" alt="A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list." width="600" height="1298" loading="lazy" decoding="async"></figure>
-    <figure class="phone"><img src="../assets/screens/home/shop.webp" alt="The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils." width="600" height="1298" loading="lazy" decoding="async"></figure>
+    <figure class="phone"><img src="../assets/screens/home/recipe.webp" alt="A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list." width="600" height="1298" decoding="async"></figure>
+    <figure class="phone"><img src="../assets/screens/home/shop.webp" alt="The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils." width="600" height="1298" decoding="async"></figure>
   </div>
 </section>
 
 <section class="band tint" aria-labelledby="sf-h">
-  <div class="wrap">
-    <div class="head rise"><h2 id="sf-h" class="display l">Sound familiar?</h2></div>
-    <div class="grid3 rise">
-      <p class="familiar">Three rows of “1 lemon” on the shopping list.</p>
-      <p class="familiar">Bought it again, and it was already in the cupboard.</p>
-      <p class="familiar">A cleaning app that scores you for a bad week.</p>
-    </div>
-    <p class="display m rise" style="margin-top:40px;color:var(--accent)">The app should do the remembering, not you.</p>
+  <div class="wrap grid2" style="align-items:center">
+    <div class="rise"><h2 id="sf-h" class="display l">Sound familiar?</h2>
+      <ul class="familiar-list"><li>Three rows of “1 lemon” on the shopping list.</li><li>Bought it again, and it was already in the cupboard.</li><li>A cleaning app that scores you for a bad week.</li></ul></div>
+    <p class="display m rise" style="color:var(--accent)">The app should do the remembering, not you.</p>
   </div>
 </section>
 
@@ -65,7 +60,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
       <h2 id="see-h" class="display l">See it work</h2>
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps" open><summary>What the screen shows</summary>
+      <details class="steps"><summary>What the screen shows</summary>
         <ol data-for="free"><li>Say how your energy is, and how long you have.</li><li>Hygiene first: the kitchen and bathroom come to the top.</li><li>Dusting can wait a few days.</li><li>Do it with me: one step at a time.</li><li>Stop when you need to. That still counts.</li></ol>
         <ol data-for="hearth"><li>See the whole week, evened out.</li><li>Make any day lighter.</li><li>Share the jobs out in the house.</li><li>Roast on Sunday? The oven clean follows.</li><li>Running low on bin bags? They go on the list.</li></ol>
       </details>
@@ -76,48 +71,30 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="notice-h">
-  <div class="wrap grid2" style="align-items:center">
-    <div class="head rise" style="margin:0"><h2 id="notice-h" class="display l">A helper that notices</h2><p class="lead">Low on energy, with 20 minutes? Home says what matters today, and what can wait.</p></div>
-    <div class="stack rise" style="gap:12px">
-      <p class="line-said">Hygiene first: this one keeps the house healthy.</p>
-      <p class="line-said">These can wait.</p>
-      <p class="small">Lines the app really says.</p>
-    </div>
-  </div>
-</section>
-
 <section class="band" aria-labelledby="price-h">
   <div class="wrap">
     <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
-    <div class="grid2 rise" style="margin-bottom:28px">
+    <div class="grid2 rise">
       <div class="price"><h3 class="h">Free</h3><p class="amt">£0</p><p class="small">Always. No ads.</p></div>
       <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year, for the whole household, every phone. 14 days to try it first.</p></div>
     </div>
-    <div class="scroll rise" tabindex="0" role="region" aria-label="What each one includes: scrolls sideways on a small screen">
-<table><caption>What each one includes</caption>
-<thead><tr><th scope="col">Part of the app</th><th scope="col">Free</th><th scope="col">Hearth</th></tr></thead>
-<tbody><tr><th scope="row">Plan</th><td>Dinners, this week</td><td>Every meal, any week, Shape my week</td></tr><tr><th scope="row">Shopping list</th><td>One list from the plan, minus the cupboard</td><td>Three lists, regulars, built for you, shared live</td></tr><tr><th scope="row">Pantry</th><td>Up to 30 things</td><td>Everything, with dates, filled from shopping</td></tr><tr><th scope="row">Recipes and import</th><td>10 recipes, 3 imports a month</td><td>As many as you like, plus photos and Instagram</td></tr><tr><th scope="row">Upkeep</th><td>Today’s jobs, fitted to your energy and time</td><td>Seasonal jobs, an even week, jobs shared out, cleaning supplies to your list</td></tr><tr><th scope="row">Household</th><td>One phone</td><td>The whole family, synced</td></tr><tr><th scope="row">Cook mode, text size, contrast, export</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr></tbody></table></div>
-    <p class="small" style="margin-top:16px">Hearth goes on sale after testing. Free stays free. <a href="free-and-hearth/">See everything in Free and Hearth</a></p>
+    <p style="margin-top:20px"><a href="free-and-hearth/">See everything in Free and Hearth</a></p><p class="small" style="margin-top:6px">Hearth goes on sale after testing. Free stays free.</p>
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="phone-h">
+<section class="band tint" aria-labelledby="try-h">
   <div class="wrap grid2">
-    <div class="head rise" style="margin:0"><h2 id="phone-h" class="display l">Put it on your phone</h2><p class="lead">No app store needed while it’s in testing.</p></div>
-    <div class="grid2 rise" style="gap:24px">
-      <div><h3 class="h">Android</h3><ol class="plain"><li>Open the app in Chrome.</li><li>Tap the menu (three dots).</li><li>Tap Install app, or Add to home screen.</li></ol></div>
-      <div><h3 class="h">iPhone</h3><ol class="plain"><li>Open the app in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li></ol></div>
+    <div class="stack rise">
+      <h2 id="try-h" class="display l">Try it on your phone</h2>
+      <div class="row"><a class="btn primary" href="https://build-new-habits.github.io/Home-OS/">Try the app</a></div>
+      <details class="steps"><summary>How to put it on your home screen</summary><ol class="plain" style="margin-top:12px"><li>Android: open the app in Chrome, tap the menu (three dots), then Install app, or Add to home screen.</li><li>iPhone: open it in Safari, tap Share, then Add to Home Screen.</li></ol></details>
+    </div>
+    <div class="stack rise" style="gap:8px;align-content:center">
+      <h3 class="h">Want to help test it?</h3>
+      <p class="small">Tester sign-up opens soon, on this page. Until then, the app is free to try.</p>
     </div>
   </div>
 </section>
-
-<div class="wrap" style="padding-block:64px 96px">
-<div class="signup rise">
-  <div class="stack" style="gap:8px"><h2 class="display m">Be one of the first testers</h2><p class="small">Made for one family first. Sign-up opens soon.</p></div>
-  <form aria-label="Be one of the first testers" onsubmit="return false"><div class="field"><label for="em-home">Email</label><input id="em-home" type="email" autocomplete="email" disabled></div><button class="btn" type="submit" disabled>Not open yet</button><p class="small">This form is switched off, so nothing you type here is sent.</p></form>
-</div>
-</div>
 
 </main>
 <footer class="site">
@@ -127,6 +104,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../js/alongside.js?v=1"></script>
+<script src="../js/alongside.js?v=2"></script>
 </body>
 </html>
