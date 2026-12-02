@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/alongside.css?v=4">
+<link rel="stylesheet" href="../css/alongside.css?v=5">
 </head>
 <body data-brand="family">
 <a class="skip" href="#main">Skip to main content</a>
@@ -33,9 +33,10 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 <main id="main">
 
 <div class="wrap page-top">
-  <article class="prose">
-    <h1 class="display xl" tabindex="-1">Accessibility</h1>
-    <p class="lead" style="max-width:none">Alongside is built for people other apps have let down, and that has to include people who use a screen reader, a keyboard, larger text or less motion.</p>
+  <article>
+    <div class="head"><h1 class="display xl" tabindex="-1">Accessibility</h1>
+    <p class="lead">Alongside is built for people other apps have let down, and that has to include people who use a screen reader, a keyboard, larger text or less motion.</p></div>
+    <div class="cols2">
     <section aria-labelledby="a11y-target" class="prose">
       <h2 id="a11y-target">What we aim for</h2>
       <p>This website, Alongside: Move and Alongside: Home aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
@@ -74,7 +75,8 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
       <h2 id="a11y-tell">Tell us</h2>
       <p>If something on the website or in an app is hard to use, or you need anything in a different format, email <span class="email">hello@buildnewhabits.co.uk</span>. Say what you were trying to do and, if you can, what you were using (a screen reader, a keyboard, a larger text size). We aim to reply within 5 working days.</p>
     </section>
-    <p class="small">Prepared 18 October 2026. Last reviewed 29 November 2026.</p>
+    </div>
+    <p class="small" style="margin-top:40px">Prepared 18 October 2026. Last reviewed 29 November 2026.</p>
   </article>
 </div>
 
@@ -86,6 +88,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../js/alongside.js?v=4"></script>
+<script src="../js/alongside.js?v=5"></script>
 </body>
 </html>
