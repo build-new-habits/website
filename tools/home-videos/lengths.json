@@ -1,14 +1,50 @@
 {
- "tea_free": 14,
- "tea_hearth": 11,
- "recipes_free": 14,
- "recipes_hearth": 11,
- "shop_free": 14,
- "shop_hearth": 11,
- "cupboards_free": 14,
- "cupboards_hearth": 11,
- "house_free": 14,
- "house_hearth": 11,
- "seasons_free": 11,
- "seasons_hearth": 14
+ "tea_free": {
+  "secs": 40,
+  "sound": false
+ },
+ "tea_hearth": {
+  "secs": 27,
+  "sound": false
+ },
+ "recipes_free": {
+  "secs": 40,
+  "sound": false
+ },
+ "recipes_hearth": {
+  "secs": 19,
+  "sound": false
+ },
+ "shop_free": {
+  "secs": 37,
+  "sound": false
+ },
+ "shop_hearth": {
+  "secs": 22,
+  "sound": false
+ },
+ "cupboards_free": {
+  "secs": 31,
+  "sound": false
+ },
+ "cupboards_hearth": {
+  "secs": 27,
+  "sound": false
+ },
+ "house_free": {
+  "secs": 34,
+  "sound": false
+ },
+ "house_hearth": {
+  "secs": 22,
+  "sound": false
+ },
+ "seasons_free": {
+  "secs": 21,
+  "sound": false
+ },
+ "seasons_hearth": {
+  "secs": 31,
+  "sound": false
+ }
 }

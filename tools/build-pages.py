@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 2 Dec 2026 v4
+# 2 Dec 2026 v5
 #
+# v5 - The videos speak (Graeme, 2 Dec): each has the coach's words as
+#   burned-in captions, a caption track and a transcript to download, and
+#   "What the coach says" lists those words. Home's See it work shows meal
+#   planning (What's for tea), where Free and Hearth differ most.
 # v4 - Use the width on a laptop (Graeme, 2 Dec): About and Accessibility
 #   sit in two columns on a wide screen (.cols2 in css/alongside.css v5).
 #   Words unchanged.
@@ -104,16 +108,25 @@ VSPEC = {v["name"]: v for v in __import__("json").loads((ROOT / "tools/home-vide
 VLEN = __import__("json").loads((ROOT / "tools/home-videos/lengths.json").read_text())
 
 def steps_of(name):
-    return [cap for _, cap in VSPEC[name]["slides"]]
+    return [sl["say"] for sl in VSPEC[name]["slides"]]
+
+def said(up, name, tier):
+    """What the coach says in one video, and its transcript to download."""
+    label = "Free" if tier == "free" else "Hearth"
+    items = "".join(f"<li>{esc(x)}</li>" for x in steps_of(name))
+    return (f'<div data-for="{tier}"><ol>{items}</ol>'
+            f'<p class="small"><a href="{up}assets/video/home/{name}.txt" download>Download the transcript ({label}, text)</a></p></div>')
 
 def video(up, name, tier, sid):
     label = "Free" if tier == "free" else "Hearth"
-    secs = VLEN[name]
+    secs, sound = VLEN[name]["secs"], VLEN[name]["sound"]
     art = "an" if str(secs).startswith(("8", "11", "18")) else "a"
-    return (f'<figure class="screen" data-for="{tier}"><div class="vid"><video controls muted playsinline preload="none" '
+    what = "the coach speaking, with captions" if sound else "captions and no sound"
+    return (f'<figure class="screen" data-for="{tier}"><div class="vid"><video controls{"" if sound else " muted"} playsinline preload="none" '
             f'poster="{up}assets/video/home/{name}_poster.webp" width="720" height="1280" '
-            f'aria-label="{label}: {art} {secs}-second video with captions and no sound" aria-describedby="{sid}">'
-            f'<source src="{up}assets/video/home/{name}.mp4" type="video/mp4"></video></div></figure>')
+            f'aria-label="{label}: {art} {secs}-second video with {what}" aria-describedby="{sid}">'
+            f'<source src="{up}assets/video/home/{name}.mp4" type="video/mp4">'
+            f'<track kind="captions" src="{up}assets/video/home/{name}.vtt" srclang="en" label="English"></video></div></figure>')
 
 def signup(heading, line, fid):
     return f"""<div class="signup rise">
@@ -227,14 +240,14 @@ HOME = f"""
       <h2 id="see-h" class="display l">See it work</h2>
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
-      <details class="steps"><summary id="see-steps">What the video shows</summary>
-        <ol data-for="free">{"".join(f"<li>{x}</li>" for x in steps_of("house_free"))}</ol>
-        <ol data-for="hearth">{"".join(f"<li>{x}</li>" for x in steps_of("house_hearth"))}</ol>
+      <details class="steps"><summary id="see-steps">What the coach says</summary>
+        {said("../", "tea_free", "free")}
+        {said("../", "tea_hearth", "hearth")}
       </details>
       <a href="how-it-works/">Compare Free and Hearth in six situations</a>
     </div>
-    {video("../", "house_free", "free", "see-steps")}
-    {video("../", "house_hearth", "hearth", "see-steps")}
+    {video("../", "tea_free", "free", "see-steps")}
+    {video("../", "tea_hearth", "hearth", "see-steps")}
   </div>
 </section>
 
@@ -333,9 +346,9 @@ for i, s in enumerate(SITS):
     {video("../../../", s["slug"] + "_free", "free", "steps-" + s["slug"])}
     {video("../../../", s["slug"] + "_hearth", "hearth", "steps-" + s["slug"])}
     <div class="more">
-      <details class="steps"><summary id="steps-{s['slug']}">What the video shows</summary>
-        <ol data-for="free">{li(steps_of(s["slug"] + "_free"))}</ol>
-        <ol data-for="hearth">{li(steps_of(s["slug"] + "_hearth"))}</ol>
+      <details class="steps"><summary id="steps-{s['slug']}">What the coach says</summary>
+        {said("../../../", s["slug"] + "_free", "free")}
+        {said("../../../", s["slug"] + "_hearth", "hearth")}
       </details>
       {table("What each one does", s["rows"], narrow=True, first="What it does")}
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
@@ -457,7 +470,7 @@ A11Y = """
         <li>The Display button on every page sets the text size, light or dark, high contrast, an easier-to-read font, and less movement. Your choices are kept on your device only, and match the settings in the apps. Without JavaScript the pages follow your device’s own settings.</li>
         <li>Every page can be used with a keyboard alone, starts with a link to skip to the main content, and shows where the keyboard is.</li>
         <li>The Free and paid switches say which one is chosen, and the steps of every screen are written out underneath.</li>
-        <li>The videos have no sound and never play by themselves. Their captions are part of the picture, and every video has its steps written out underneath.</li>
+        <li>The videos have no sound and never play by themselves. Their captions are part of the picture, and every video has its words written out underneath. Home’s videos also have a caption track you can switch on, and a transcript to download.</li>
         <li>Text and background colours were checked for contrast in every theme, including high contrast.</li>
         <li>Tables have proper row and column headings.</li>
       </ul>
