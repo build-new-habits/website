@@ -1,0 +1,85 @@
+/* css/move.css
+ * 2 Dec 2026 v1
+ *
+ * v1 - Alongside: Move's pages in the family look (Graeme, 2 Dec 2026: on a
+ *   laptop Move "looks like I'm looking at it through a phone"). Loaded after
+ *   css/alongside.css, which gives the foundation and the Move layer (light,
+ *   dark, high contrast). This file is only Move's own parts: the header
+ *   lockup, the coach line, the kind list, the Free / Plan table, the early
+ *   bird, the testers' form, and How it works' six situations. Every colour
+ *   is a layer token, so Display's theme and contrast work here too.
+ */
+
+/* ---- Header lockup and footer mark ---- */
+.brand.mlock{font-family:Newsreader,Georgia,serif;font-size:1.5rem;font-weight:500;text-decoration:none;letter-spacing:-.01em}
+.brand.mlock b{font-weight:500;color:var(--accent)}
+:root[data-font=easy] .brand.mlock{font-family:Atkinson,Inter,sans-serif}
+footer.site .bnh{display:inline-block;width:40px;height:40px;background:var(--dot);-webkit-mask:url(../assets/brand/bnh-mark.svg) center/contain no-repeat;mask:url(../assets/brand/bnh-mark.svg) center/contain no-repeat}
+
+/* ---- Overview ---- */
+.mid{align-items:center}
+.answer{color:var(--accent)}
+.coach-card{display:grid;gap:12px}
+.never{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.never li{display:flex;gap:12px;align-items:baseline;font-weight:600;font-size:1.125rem}
+.never li::before{content:"\2713";color:var(--accent);font-weight:700}
+.split{display:grid;gap:24px;align-items:start}
+@media (min-width:960px){.split{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.early{border:2px solid var(--accent);border-radius:20px;padding:22px 24px;display:grid;gap:6px;background:var(--surface)}
+.early strong{font-size:1.125rem}
+.early p{color:var(--ink-2)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- Free / Plan tables (Move's markup: the tick is in the cell) ---- */
+body[data-brand=move] .yes::before{content:none}
+body[data-brand=move] .yes{color:var(--accent);font-weight:700;font-size:1.1rem}
+body[data-brand=move] .no{color:var(--ink-2)}
+body[data-brand=move] .scroll table{min-width:0}
+body[data-brand=move] thead th+th,body[data-brand=move] tbody td{text-align:center;width:24%}
+body[data-brand=move] tbody th{width:auto;font-weight:500}
+body[data-brand=move] tr.price{display:table-row;border:0;padding:0;background:none;border-radius:0}
+body[data-brand=move] tr.price th,body[data-brand=move] tr.price td{font-weight:700}
+col.on{background:var(--tint)}
+
+/* ---- Testers' form ---- */
+.signup form{display:grid;gap:14px;align-items:start}
+.signup form .btn{justify-self:start}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink-2)}
+.check input{width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--accent);flex:none}
+
+/* ---- How it works ---- */
+.coach-type p{color:var(--ink-2)}
+.pick{padding-bottom:24px}
+.pick h2{margin-bottom:24px}
+.items{display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.item:has(.opener[aria-expanded=true]){border:2px solid var(--accent)}
+.item h3{font-size:1.125rem}
+.opener{width:100%;font:600 1.125rem Inter,sans-serif;text-align:left;background:none;border:0;color:var(--ink);padding:18px 22px;min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;border-radius:20px;scroll-margin-top:12px}
+.opener::after{content:"+";font-size:1.75rem;line-height:1;color:var(--accent)}
+.opener[aria-expanded=true]::after{content:"\2212"}
+.panel{padding:0 22px 24px;display:grid;gap:16px}
+.intro{color:var(--ink-2);max-width:62ch}
+.switch button{display:inline-grid;justify-items:center;align-content:center;gap:2px}
+.switch .p{font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.yearly{margin-top:-8px;color:var(--ink-2);font-size:.9375rem}
+.panel video{width:min(300px,70vw);aspect-ratio:9/16;border-radius:28px;background:var(--bg);border:1px solid var(--line);display:block;justify-self:center}
+details.fold{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 18px}
+details.fold summary{font-weight:600;cursor:pointer;min-height:28px}
+details.fold ol{margin:12px 0 0;padding-left:22px;display:grid;gap:4px}
+.end{padding-block:24px 96px;display:grid;gap:16px;align-items:start}
+@media (min-width:900px){
+  .panel{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:repeat(4,auto) 1fr;column-gap:48px;align-items:start}
+  .panel>*{grid-column:1}
+  .panel>video{grid-column:2;grid-row:1/-1}
+  .end{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
+  .end .early{grid-row:span 2}
+}
+@media (max-width:700px){
+  .brand.mlock{font-size:1.25rem}
+  .opener{padding:14px 16px}
+  .panel{padding:0 16px 20px}
+  .panel video{width:min(240px,64vw)}
+  .end{padding-bottom:56px}
+}
+.signup{align-items:center}

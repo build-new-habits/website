@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 2 Dec 2026 v3
+# 2 Dec 2026 v4
 #
+# v4 - Use the width on a laptop (Graeme, 2 Dec): About and Accessibility
+#   sit in two columns on a wide screen (.cols2 in css/alongside.css v5).
+#   Words unchanged.
 # v3 - Home as it is on 2 Dec 2026 (Home-OS main 89c7452; where the app and
 #   the old words disagreed, the app wins): planning by day from lists and
 #   the pool, Simple / Full detail, two trips, Upkeep's rooms and pace. New
@@ -23,7 +26,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "2 Dec 2026"
-CSS_V = "4"
+CSS_V = "5"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -384,6 +387,7 @@ write("home/free-and-hearth", page("home/free-and-hearth/index.html", title="Fre
 ABOUT = """
 <div class="wrap page-top">
   <div class="head rise"><h1 class="display xl" tabindex="-1">Why I built them</h1><p class="lead">I’m Graeme. I was playing football, running and tennis. Then I got injured, and I couldn’t.</p></div>
+  <div class="cols2">
   <section class="listen rise" aria-labelledby="listen-h">
     <h2 id="listen-h" class="display m">Hear it from me</h2>
     <p class="small" id="listen-note">About 1 minute 30 seconds. Read in my own voice, recreated with ElevenLabs.</p>
@@ -402,13 +406,14 @@ ABOUT = """
       <p>I hope you find it useful.</p>
     </div></details>
   </section>
-  <section class="prose rise" aria-labelledby="story-h" style="margin-top:48px">
+  <section class="prose rise" aria-labelledby="story-h">
     <h2 id="story-h">My story</h2>
     <p>Apps told me to push. I couldn’t afford a physio. Walking into a gym took energy I didn’t have.</p>
     <p>I needed something that worked around what I could give that day. It didn’t exist, so I built it. That was Alongside: Move.</p>
     <p>Then I looked at the rest of the week: the meals, the shopping, the house. The apps for those wanted the same discipline, and scored the same bad weeks. So I built Alongside: Home, for my own family first.</p>
     <p class="display m">No streaks. No guilt when you’ve been away. Help that asks how you are first.</p>
   </section>
+  </div>
   <section class="band" aria-labelledby="believe-h" style="padding-bottom:0">
     <h2 id="believe-h" class="display l rise" style="margin-bottom:32px">What I believe</h2>
     <ul class="promises rise">
@@ -417,12 +422,16 @@ ABOUT = """
       <li><strong>We are not separate</strong><span>Looking after ourselves is one way we reconnect, with ourselves and with each other.</span></li>
     </ul>
   </section>
-  <section class="prose rise" aria-labelledby="hope-h" style="margin-top:64px">
+  <section class="cols2 rise" aria-labelledby="hope-h" style="margin-top:64px">
+    <div class="prose">
     <h2 id="hope-h">What I hope they do</h2>
     <p>Feeling understood changes how you meet a hard day. You come back more easily.</p>
     <p>And you might find a little more room for the people around you. They’re having a day too.</p>
+    </div>
+    <div class="stack">
     <p class="display m">Graeme</p>
     <div class="row"><a class="btn primary" href="../move/">Alongside: Move</a><a class="btn quiet" href="../home/">Alongside: Home</a></div>
+    </div>
   </section>
 </div>
 """
@@ -433,9 +442,10 @@ write("about", page("about/index.html", title="Why I built them | Alongside",
 # ============================================================= Accessibility
 A11Y = """
 <div class="wrap page-top">
-  <article class="prose">
-    <h1 class="display xl" tabindex="-1">Accessibility</h1>
-    <p class="lead" style="max-width:none">Alongside is built for people other apps have let down, and that has to include people who use a screen reader, a keyboard, larger text or less motion.</p>
+  <article>
+    <div class="head"><h1 class="display xl" tabindex="-1">Accessibility</h1>
+    <p class="lead">Alongside is built for people other apps have let down, and that has to include people who use a screen reader, a keyboard, larger text or less motion.</p></div>
+    <div class="cols2">
     <section aria-labelledby="a11y-target" class="prose">
       <h2 id="a11y-target">What we aim for</h2>
       <p>This website, Alongside: Move and Alongside: Home aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
@@ -474,7 +484,8 @@ A11Y = """
       <h2 id="a11y-tell">Tell us</h2>
       <p>If something on the website or in an app is hard to use, or you need anything in a different format, email <span class="email">hello@buildnewhabits.co.uk</span>. Say what you were trying to do and, if you can, what you were using (a screen reader, a keyboard, a larger text size). We aim to reply within 5 working days.</p>
     </section>
-    <p class="small">Prepared 18 October 2026. Last reviewed 29 November 2026.</p>
+    </div>
+    <p class="small" style="margin-top:40px">Prepared 18 October 2026. Last reviewed 29 November 2026.</p>
   </article>
 </div>
 """

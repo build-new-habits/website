@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <!--
-  move/index.html (moved from index.html, 29 Nov 2026: the front page is now
+  move/index.html
+  2 Dec 2026 v23
+
+  v23 - The family look (Graeme, 2 Dec: on a laptop Move "looks like I'm
+    looking at it through a phone"). Built on css/alongside.css (the Move
+    layer, light and dark) with css/move.css; the Display button, header and
+    footer match the family pages. On a wide screen the bands sit in two
+    columns. Words unchanged; two real Move screens in the hero.
+
+  (moved from index.html, 29 Nov 2026: the front page is now
     the Alongside family page; words unchanged, paths one level deeper)
   index.html
   25 Nov 2026 v22
@@ -44,88 +53,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Alongside: Move | Exercise that fits the day you&rsquo;re having</title>
   <meta name="description" content="A gentle coach for body and mind. Tell it how you are, and today's session fits around you. In testing now. Free to start. No streaks, ever.">
-  <link rel="icon" href="../assets/logo.png">
-  <link rel="stylesheet" href="../css/main.css?v=2">
+  <link rel="icon" href="../assets/brand/bnh-mark-teal.svg" type="image/svg+xml">
+  <script>
+(function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('alongside-display')||'{}')||{};}catch(e){}
+d.dataset.text=p.text||'standard';d.dataset.look=p.look||'device';d.dataset.font=p.font||'standard';d.dataset.motion=p.motion||'device';
+d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)?'high':'standard');})();
+</script>
+  <link rel="preload" href="../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/alongside.css?v=5">
+  <link rel="stylesheet" href="../css/move.css?v=1">
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body data-brand="move">
+  <a class="skip" href="#main-content">Skip to main content</a>
   <div id="site-nav"></div>
 
   <main id="main-content">
-    <div class="hero">
-      <div class="wrap">
-        <h1>Exercise that fits the day you&rsquo;re having.</h1>
-        <p class="lede">Your bad days aren&rsquo;t the problem. Alongside: Move is built around them.</p>
-        <p class="for">For bodies that change day to day, anyone whose body feels different some days, and anyone the other apps left behind.</p>
-        <a class="cta" href="https://app.buildnewhabits.co.uk/">Try the app</a>
-        <p class="small">Still being built, so things will change. Free to try.</p>
-        <ul class="facts" aria-label="At a glance">
+    <section class="wrap hero">
+      <div class="stack rise">
+        <h1 class="display xl" tabindex="-1">Exercise that fits the day you&rsquo;re having.</h1>
+        <p class="lead">Your bad days aren&rsquo;t the problem. Alongside: Move is built around them.</p>
+        <p class="small">For bodies that change day to day, anyone whose body feels different some days, and anyone the other apps left behind.</p>
+        <div class="row"><a class="btn primary" href="https://app.buildnewhabits.co.uk/">Try the app</a><span class="small">Still being built, so things will change. Free to try.</span></div>
+        <ul class="chips" aria-label="At a glance">
           <li>In testing now</li>
           <li>Free to start</li>
           <li>No streaks, ever</li>
         </ul>
       </div>
-    </div>
-
-    <section aria-labelledby="fam-h">
-      <div class="wrap">
-        <h2 id="fam-h">Sound familiar?</h2>
-        <ul class="familiar">
-          <li>You&rsquo;ve given up on more than one app already.</li>
-          <li>Nobody noticed when you stopped.</li>
-          <li>Coming back felt like starting again from nothing.</li>
-        </ul>
-        <p class="answer">You were never the one who needed fixing.</p>
+      <div class="duo rise" role="group" aria-label="Alongside: Move screens">
+        <span class="disc" aria-hidden="true"></span>
+        <figure class="phone"><img src="../assets/screens/move/today.webp" alt="Alongside: Move&rsquo;s Today screen: How are you today? Check in, or something gentler." width="600" height="1298" decoding="async"></figure>
+        <figure class="phone"><img src="../assets/screens/move/checkin.webp" alt="The check-in: How&rsquo;s your energy today? Running on empty, Low, Okay, Good or Full of it." width="600" height="1298" decoding="async"></figure>
       </div>
     </section>
 
-    <section id="see" aria-labelledby="see-h">
-      <div class="wrap see">
-        <h2 id="see-h">See it work</h2>
-        <div class="switch" role="group" aria-label="Show the app on">
-          <button type="button" aria-pressed="true" data-tier="free"><span>Free</span></button>
-          <button type="button" aria-pressed="false" data-tier="plan"><span>The Plan</span></button>
+    <section class="band tint" aria-labelledby="fam-h">
+      <div class="wrap grid2 mid">
+        <div class="rise">
+          <h2 id="fam-h" class="display l">Sound familiar?</h2>
+          <ul class="familiar-list">
+            <li>You&rsquo;ve given up on more than one app already.</li>
+            <li>Nobody noticed when you stopped.</li>
+            <li>Coming back felt like starting again from nothing.</li>
+          </ul>
         </div>
-        <p class="hint" id="tier-hint" aria-live="polite">Showing the app on Free.</p>
-        <video id="walk" controls muted playsinline preload="none" poster="../assets/video/coach_free_poster.webp"
+        <p class="display m answer rise">You were never the one who needed fixing.</p>
+      </div>
+    </section>
+
+    <section class="band" id="see" aria-labelledby="see-h">
+      <div class="wrap see">
+        <div class="stack">
+          <h2 id="see-h" class="display l">See it work</h2>
+          <div class="switch" role="group" aria-label="Show the app on">
+            <button type="button" aria-pressed="true" data-tier="free"><span>Free</span></button>
+            <button type="button" aria-pressed="false" data-tier="plan"><span>The Plan</span></button>
+          </div>
+          <p class="small" id="tier-hint" aria-live="polite">Showing the app on Free.</p>
+          <details class="steps">
+            <summary id="walk-steps-h">What the video shows</summary>
+            <ol id="steps-free"><li>Tell the coach how your energy is.</li><li>Then your mood, and anything sore.</li><li>Low energy? A shorter, gentler session.</li><li>One screen per move.</li><li>Free: one session, shaped to today.</li></ol>
+            <ol id="steps-plan" hidden><li>Tell the coach what you want to be able to do.</li><li>Pick up to three things that feed it.</li><li>Say how you&rsquo;d know, in your own words.</li><li>No dates. Nothing to keep up with.</li><li>It sits at the top of Home, week by week.</li><li>Today&rsquo;s plan is built towards it.</li><li>See when each part last came up.</li><li>Progress reads it back to you.</li><li>The Plan: a coach who knows where you&rsquo;re going.</li></ol>
+          </details>
+          <a href="how-it-works/">Compare Free and the Plan in six situations</a>
+        </div>
+        <figure class="screen"><div class="vid"><video id="walk" controls muted playsinline preload="none" poster="../assets/video/coach_free_poster.webp"
           data-free="coach_free" data-plan="arc_plan" data-free-secs="18" data-plan-secs="32"
           aria-label="Free: a 18-second video with captions and no sound" aria-describedby="walk-steps-h">
           <source src="../assets/video/coach_free.mp4" type="video/mp4">
-        </video>
-        <details>
-          <summary id="walk-steps-h">What the video shows</summary>
-          <ol id="steps-free"><li>Tell the coach how your energy is.</li><li>Then your mood, and anything sore.</li><li>Low energy? A shorter, gentler session.</li><li>One screen per move.</li><li>Free: one session, shaped to today.</li></ol>
-          <ol id="steps-plan" hidden><li>Tell the coach what you want to be able to do.</li><li>Pick up to three things that feed it.</li><li>Say how you&rsquo;d know, in your own words.</li><li>No dates. Nothing to keep up with.</li><li>It sits at the top of Home, week by week.</li><li>Today&rsquo;s plan is built towards it.</li><li>See when each part last came up.</li><li>Progress reads it back to you.</li><li>The Plan: a coach who knows where you&rsquo;re going.</li></ol>
-        </details>
-        <a class="more" href="how-it-works/">Compare Free and the Plan in six situations</a>
+        </video></div></figure>
       </div>
     </section>
 
-    <section aria-labelledby="coach-h">
-      <div class="wrap">
-        <h2 id="coach-h">A coach that listens</h2>
-        <div class="coach-card">
-          <p class="when">You say you&rsquo;re struggling this morning:</p>
-          <p class="coach-bubble__message">&ldquo;You said you're struggling today. Wellbeing has the quieter things, if that's more like it.&rdquo;</p>
+    <section class="band ruled" aria-label="A coach that listens, and built to be kind">
+      <div class="wrap grid2">
+        <div class="stack rise">
+          <h2 id="coach-h" class="display l">A coach that listens</h2>
+          <div class="coach-card">
+            <p class="small when">You say you&rsquo;re struggling this morning:</p>
+            <p class="coach-bubble__message line-said">&ldquo;You said you're struggling today. Wellbeing has the quieter things, if that's more like it.&rdquo;</p>
+          </div>
+        </div>
+        <div class="stack rise">
+          <h2 id="never-h" class="display l">Built to be kind</h2>
+          <ul class="never">
+            <li>No streaks to lose</li>
+            <li>Safety is never behind a paywall</li>
+            <li>Your journal stays on your phone, unread</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="never-h">
+    <section class="band tint" id="compare" aria-labelledby="compare-h">
       <div class="wrap">
-        <h2 id="never-h">Built to be kind</h2>
-        <ul class="never">
-          <li>No streaks to lose</li>
-          <li>Safety is never behind a paywall</li>
-          <li>Your journal stays on your phone, unread</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="compare" aria-labelledby="compare-h">
-      <div class="wrap">
-        <h2 id="compare-h">Free, or the Plan</h2>
-        <div class="table-wrap">
+        <div class="head rise"><h2 id="compare-h" class="display l">Free, or the Plan</h2></div>
+        <div class="split rise">
+          <div class="scroll" tabindex="0" role="region" aria-label="What each one includes: scrolls sideways on a small screen">
           <table data-claims="home">
             <caption>What each one includes</caption>
             <colgroup><col><col id="col-free" class="on"><col id="col-plan"></colgroup>
@@ -141,52 +166,57 @@
             <tr><th scope="row">Your progress</th><td>Last 7, 14 or 30 days</td><td>Up to 90 days, read back to you</td></tr>
             </tbody>
           </table>
+          </div>
+          <div class="stack">
+            <div class="early">
+              <strong>Early bird for testers: &pound;44.99 a year</strong>
+              <p>For testers who take the Plan in December 2026. The price stays for as long as your yearly subscription does.</p>
+            </div>
+            <p class="small">The Plan goes on sale after testing. Free stays free.</p>
+            <a href="how-it-works/">Compare Free and the Plan in six situations</a>
+          </div>
         </div>
-        <div class="early">
-          <strong>Early bird for testers: &pound;44.99 a year</strong>
-          <p>For testers who take the Plan in December 2026. The price stays for as long as your yearly subscription does.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Put it on your phone, and who made it">
+      <div class="wrap grid2">
+        <div class="stack rise" id="install">
+          <h2 id="install-h" class="display l">Put it on your phone</h2>
+          <p>Alongside: Move installs like an app: its own icon, full screen, no browser bar, and it works offline.</p>
+          <ol class="plain">
+            <li><strong>Android:</strong> open <span class="email">app.buildnewhabits.co.uk</span> in Chrome, tap the menu (three dots), then <strong>Install app</strong>.</li>
+            <li><strong>iPhone:</strong> open it in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+          </ol>
+          <div class="row"><a class="btn primary" href="https://app.buildnewhabits.co.uk/">Try the app</a></div>
         </div>
-        <p class="small" style="margin-top:.75rem">The Plan goes on sale after testing. Free stays free.</p>
-        <a class="more" href="how-it-works/">Compare Free and the Plan in six situations</a>
+        <div class="stack rise" id="me">
+          <h2 id="me-h" class="display l">Who made it</h2>
+          <p>I&rsquo;m Graeme. On my bad days, the apps I tried kept telling me to push. I needed something that worked around what I could give, so I built it.</p>
+          <a href="../about/">Why I built it</a>
+        </div>
       </div>
     </section>
 
-    <section id="install" aria-labelledby="install-h">
+    <section class="band tint" id="join" aria-labelledby="join-h">
       <div class="wrap">
-        <h2 id="install-h">Put it on your phone</h2>
-        <p>Alongside: Move installs like an app: its own icon, full screen, no browser bar, and it works offline.</p>
-        <ol class="steps-list">
-          <li><strong>Android:</strong> open <span class="email">app.buildnewhabits.co.uk</span> in Chrome, tap the menu (three dots), then <strong>Install app</strong>.</li>
-          <li><strong>iPhone:</strong> open it in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
-        </ol>
-        <p style="margin-top:1rem"><a class="cta" href="https://app.buildnewhabits.co.uk/">Try the app</a></p>
-      </div>
-    </section>
-
-    <section id="me" aria-labelledby="me-h">
-      <div class="wrap">
-        <h2 id="me-h">Who made it</h2>
-        <p>I&rsquo;m Graeme. On my bad days, the apps I tried kept telling me to push. I needed something that worked around what I could give, so I built it.</p>
-        <a class="more" href="../about/">Why I built it</a>
-      </div>
-    </section>
-
-    <section id="join" aria-labelledby="join-h">
-      <div class="wrap">
-        <h2 id="join-h">Be one of the first testers</h2>
-        <form aria-label="Join the testers list" onsubmit="return false">
-          <label for="email">Your email address</label>
-          <input id="email" type="email" autocomplete="email" disabled aria-describedby="form-msg">
-          <label class="check" for="agree"><input id="agree" type="checkbox" disabled> I agree to receive emails from Build New Habits. I can unsubscribe at any time.</label>
-          <button class="cta" type="submit" disabled>Join the testers list</button>
-          <p class="small" id="form-msg">Sign-up opens soon. This form is switched off, so nothing you type here is sent.</p>
-        </form>
+        <div class="signup rise">
+          <h2 id="join-h" class="display m">Be one of the first testers</h2>
+          <form aria-label="Join the testers list" onsubmit="return false">
+            <div class="field"><label for="email">Your email address</label>
+            <input id="email" type="email" autocomplete="email" disabled aria-describedby="form-msg"></div>
+            <label class="check" for="agree"><input id="agree" type="checkbox" disabled> I agree to receive emails from Build New Habits. I can unsubscribe at any time.</label>
+            <button class="btn" type="submit" disabled>Join the testers list</button>
+            <p class="small" id="form-msg">Sign-up opens soon. This form is switched off, so nothing you type here is sent.</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
-  <script src="../js/site.js?v=13"></script>
+  <script src="../js/site.js?v=14"></script>
+  <script src="../js/alongside.js?v=5"></script>
   <script src="../js/home.js?v=4"></script>
 </body>
 </html>

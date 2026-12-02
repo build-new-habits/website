@@ -1,6 +1,10 @@
 /* css/alongside.css
- * 2 Dec 2026 v4
+ * 2 Dec 2026 v5
  *
+ * v5 - Use the width on a laptop (Graeme, 2 Dec: "a hell of a lot of gaps
+ *   on the right-hand side"): leads and headings take a full reading
+ *   measure (60 characters, not 38), and About and Accessibility sit in two
+ *   columns from 960 px. Move's pages now use this file too (css/move.css).
  * v4 - The founder price card no longer picks up .founder's two-column grid
  *   (it made Free and Hearth 8 px too wide at 1280).
  * v3 - Home's videos: .vid frames them like the phones.
@@ -55,7 +59,7 @@ p{margin:0}
 .l{font-size:clamp(2rem,4.5vw,3rem);line-height:1.08}
 .m{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
 .h{font-size:1.375rem;font-weight:650;line-height:1.25}
-.lead{font-size:1.25rem;line-height:1.5;color:var(--ink-2);max-width:38ch}
+.lead{font-size:1.25rem;line-height:1.5;color:var(--ink-2);max-width:60ch}
 .small{font-size:.9375rem;color:var(--ink-2)}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
 .band{padding-block:clamp(56px,9vw,112px)}
@@ -111,7 +115,10 @@ nav.main a[aria-current=page]{text-decoration:underline;text-decoration-thicknes
 .stack{display:grid;gap:22px;align-content:start}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.head{display:grid;gap:14px;margin-bottom:40px;max-width:46rem}
+.head{display:grid;gap:14px;margin-bottom:40px;max-width:58rem}
+.cols2{display:grid;gap:40px 64px;align-items:start}
+@media (min-width:960px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols2 .prose,.cols2 .listen{max-width:none}}
+.cols2>.prose>h2:first-child,.cols2>section>h2:first-child{margin-top:0}
 .prose{max-width:42rem;display:grid;gap:16px}
 .prose h2{font-family:Newsreader,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);margin-top:24px}
 .prose ul{margin:0;padding-left:22px;display:grid;gap:8px}
