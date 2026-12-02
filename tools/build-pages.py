@@ -156,7 +156,7 @@ FAMILY = f"""
 <section class="wrap hero">
   <div class="stack rise">
     <h1 class="display xl" tabindex="-1">Everyday apps that fit the day you’re having.</h1>
-    <p class="lead">Built for real life: the good days, and the ones where everything feels like too much.</p>
+    <p class="lead">Move fits exercise to your energy and anything sore. Home fits the house jobs to how today feels and the minutes you have.</p>
     <div class="row"><a class="btn primary" href="move/">Meet Alongside: Move</a><a class="btn quiet" href="home/">Meet Alongside: Home</a></div>
   </div>
   <div class="duo rise" role="group" aria-label="Alongside: Move and Alongside: Home, side by side">
@@ -168,7 +168,7 @@ FAMILY = f"""
 
 <section class="band ruled" aria-labelledby="apps-h">
   <div class="wrap">
-    <div class="head rise"><h2 id="apps-h" class="display l">Two apps, one way of doing things.</h2><p class="lead">Each does one part of life well, and neither ever makes you feel behind.</p></div>
+    <div class="head rise"><h2 id="apps-h" class="display l">Two apps, one way of doing things.</h2><p class="lead">Neither keeps streaks, and neither scores you for a bad week.</p></div>
     <div class="grid2">
       <a class="appcard move rise" href="move/">
         <div class="shot">{phone("assets/screens/move/checkin.webp", "")}</div>
@@ -215,7 +215,7 @@ HOME = f"""
 <section class="wrap hero">
   <div class="stack rise">
     <h1 class="display xl" tabindex="-1">Meals, shopping and the house, planned around your week.</h1>
-    <p class="lead">You don’t have to keep up with it. Home keeps up with you.</p>
+    <p class="lead">Plan the week’s meals. Home builds the shopping list from them and fits the house jobs to the time you have.</p>
     <p class="small">For busy households, people cooking for one, and anyone the other apps nagged.</p>
     <div class="row"><a class="btn primary" href="{HOME_APP}">Try the app</a><span class="small">In testing, free to try. Things will change.</span></div>
   </div>
@@ -230,7 +230,7 @@ HOME = f"""
   <div class="wrap grid2" style="align-items:center">
     <div class="rise"><h2 id="sf-h" class="display l">Sound familiar?</h2>
       <ul class="familiar-list"><li>Three rows of “1 lemon” on the shopping list.</li><li>Bought it again, and it was already in the cupboard.</li><li>A cleaning app that scores you for a bad week.</li></ul></div>
-    <p class="display m rise" style="color:var(--accent)">You decide. Home keeps track.</p>
+    <p class="display m rise" style="color:var(--accent)">Home makes one list from your plan, and leaves off what’s already in the cupboard.</p>
   </div>
 </section>
 
@@ -254,10 +254,19 @@ HOME = f"""
 <section class="band" aria-labelledby="price-h">
   <div class="wrap">
     <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
-    <div class="grid2 rise">
-      <div class="price"><h3 class="h">Free</h3><p class="amt">£0</p><p class="small">Always. No ads.</p></div>
-      <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year: one price for the whole household. 14 days to try it first.</p></div>
-    </div>
+    {table("What each one includes", [
+      ("Price", "£0, always. No ads.", "£3.99 a month or £34.99 a year, for the whole household. Try it free for 14 days."),
+      ("Plan dinners for the next seven days", True, True),
+      ("Plan every meal, weeks ahead", False, True),
+      ("A shopping list built from your plan, minus what you have", True, True),
+      ("Groceries, Household and Toiletries lists, and your usuals each week", False, True),
+      ("Pantry", "Up to 30 things", "Everything, with use-by dates"),
+      ("Your own recipes", "Up to 10", "As many as you like"),
+      ("Import a recipe from a link", "3 a month", "As many as you like, plus photos of cookbook pages"),
+      ("Today’s house jobs, fitted to how today feels", True, True),
+      ("The whole week of jobs, evened out to fit your time", False, True),
+      ("Shared with everyone in the house", True, True),
+      ("Text size, contrast, cook mode, and getting your data out", True, True)], narrow=True, first="What you get")}
     <p style="margin-top:20px"><a href="free-and-hearth/">See everything in Free and Hearth</a></p><p class="small" style="margin-top:6px">Hearth goes on sale after testing. Free stays free.</p>
   </div>
 </section>
