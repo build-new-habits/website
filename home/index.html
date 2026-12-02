@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   home/index.html
-  29 Nov 2026 v1 (written by tools/build-pages.py; edit the words there)
+  2 Dec 2026 v1 (written by tools/build-pages.py; edit the words there)
   Alongside: Home's overview (website concept v1, section 5).
 -->
 <html lang="en-GB">
@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alongside: Home | Meals, shopping and the house, planned around your week</title>
-<meta name="description" content="Alongside: Home plans the meals, builds the shopping list from what you don&#x27;t have, and fits the house jobs to your energy. Free to start.">
+<meta name="description" content="Alongside: Home helps you plan the meals, builds the shopping list from what you don&#x27;t have, and fits the house jobs to how today feels. Free to start.">
 <link rel="icon" href="../assets/brand/bnh-mark-teal.svg" type="image/svg+xml">
 <script>
 (function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('alongside-display')||'{}')||{};}catch(e){}
@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/alongside.css?v=3">
+<link rel="stylesheet" href="../css/alongside.css?v=4">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -41,8 +41,8 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
   </div>
   <div class="duo rise" role="group" aria-label="Alongside: Home screens">
     <span class="disc" aria-hidden="true"></span>
-    <figure class="phone"><img src="../assets/screens/home/recipe.webp" alt="A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list." width="600" height="1298" decoding="async"></figure>
-    <figure class="phone"><img src="../assets/screens/home/shop.webp" alt="The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils." width="600" height="1298" decoding="async"></figure>
+    <figure class="phone"><img src="../assets/screens/home/recipe.webp" alt="A recipe: Roast turkey crown with lemon and thyme. Serves 8, about 3 hours 5 minutes in all, with Add to plan and Add to a list." width="600" height="1298" decoding="async"></figure>
+    <figure class="phone"><img src="../assets/screens/home/shop.webp" alt="The shopping list from the plan, by where things go: chicken breasts, anchovy fillets and cod fillets, each with Have it." width="600" height="1298" decoding="async"></figure>
   </div>
 </section>
 
@@ -50,7 +50,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
   <div class="wrap grid2" style="align-items:center">
     <div class="rise"><h2 id="sf-h" class="display l">Sound familiar?</h2>
       <ul class="familiar-list"><li>Three rows of “1 lemon” on the shopping list.</li><li>Bought it again, and it was already in the cupboard.</li><li>A cleaning app that scores you for a bad week.</li></ul></div>
-    <p class="display m rise" style="color:var(--accent)">The app should do the remembering, not you.</p>
+    <p class="display m rise" style="color:var(--accent)">You decide. Home keeps track.</p>
   </div>
 </section>
 
@@ -61,13 +61,13 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
       <p class="small" aria-live="polite" data-tier-note>Showing the app on Free.</p>
       <details class="steps"><summary id="see-steps">What the video shows</summary>
-        <ol data-for="free"><li>Say how your energy is, and your time.</li><li>Your 20 minutes: hygiene first.</li><li>Do it with me: one step at a time.</li><li>Free: today’s jobs, fitted to you.</li></ol>
-        <ol data-for="hearth"><li>The whole week, evened out.</li><li>Any day can be made lighter.</li><li>Every room, at a glance.</li><li>Hearth: no day gets heavy.</li></ol>
+        <ol data-for="free"><li>How does today feel, and how long have you got?</li><li>How tidy you like each room.</li><li>How often each job comes round.</li><li>Free: today’s jobs, fitted to you.</li></ol>
+        <ol data-for="hearth"><li>The whole week, evened out.</li><li>Give each day the time you have.</li><li>Hearth: no day gets heavy.</li></ol>
       </details>
       <a href="how-it-works/">Compare Free and Hearth in six situations</a>
     </div>
     <figure class="screen" data-for="free"><div class="vid"><video controls muted playsinline preload="none" poster="../assets/video/home/house_free_poster.webp" width="720" height="1280" aria-label="Free: a 14-second video with captions and no sound" aria-describedby="see-steps"><source src="../assets/video/home/house_free.mp4" type="video/mp4"></video></div></figure>
-    <figure class="screen" data-for="hearth"><div class="vid"><video controls muted playsinline preload="none" poster="../assets/video/home/house_hearth_poster.webp" width="720" height="1280" aria-label="Hearth: a 14-second video with captions and no sound" aria-describedby="see-steps"><source src="../assets/video/home/house_hearth.mp4" type="video/mp4"></video></div></figure>
+    <figure class="screen" data-for="hearth"><div class="vid"><video controls muted playsinline preload="none" poster="../assets/video/home/house_hearth_poster.webp" width="720" height="1280" aria-label="Hearth: an 11-second video with captions and no sound" aria-describedby="see-steps"><source src="../assets/video/home/house_hearth.mp4" type="video/mp4"></video></div></figure>
   </div>
 </section>
 
@@ -76,7 +76,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
     <div class="grid2 rise">
       <div class="price"><h3 class="h">Free</h3><p class="amt">£0</p><p class="small">Always. No ads.</p></div>
-      <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year, for the whole household, every phone. 14 days to try it first.</p></div>
+      <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year: one price for the whole household. 14 days to try it first.</p></div>
     </div>
     <p style="margin-top:20px"><a href="free-and-hearth/">See everything in Free and Hearth</a></p><p class="small" style="margin-top:6px">Hearth goes on sale after testing. Free stays free.</p>
   </div>
@@ -104,6 +104,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../js/alongside.js?v=3"></script>
+<script src="../js/alongside.js?v=4"></script>
 </body>
 </html>

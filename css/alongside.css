@@ -1,6 +1,8 @@
 /* css/alongside.css
- * 29 Nov 2026 v3
+ * 2 Dec 2026 v4
  *
+ * v4 - The founder price card no longer picks up .founder's two-column grid
+ *   (it made Free and Hearth 8 px too wide at 1280).
  * v3 - Home's videos: .vid frames them like the phones.
  * v2 - Shorter pages on a phone (Graeme, 29 Nov: "very long pages. Too
  *   long"): tighter bands, a cropped hero, the situation screen straight
@@ -187,7 +189,7 @@ tbody th{font-weight:600;width:26%}
 .price.main{border:2px solid var(--accent)}
 .price .amt{font-family:Newsreader,serif;font-size:3rem;line-height:1}
 .price .amt span{font-family:Inter,sans-serif;font-size:1rem;color:var(--ink-2)}
-.price.founder{border:2px dashed var(--focus)}
+.price.founder{border:2px dashed var(--focus);grid-template-columns:minmax(0,1fr);gap:8px;align-items:normal}
 
 /* ---- Lines the app says ---- */
 .line-said{font-family:Newsreader,serif;font-size:clamp(1.375rem,2.6vw,1.75rem);line-height:1.3;padding:20px 24px;background:var(--surface);border-radius:20px 20px 20px 4px;border:1px solid var(--line)}

@@ -1,6 +1,9 @@
 # tools/home-videos/build_home_videos.py
-# 29 Nov 2026 v1
+# 2 Dec 2026 v2
 #
+# v2 - Remade for Home as it is on 2 Dec 2026 (planning by day from lists,
+#   the pool, Simple / Full detail, two trips, Upkeep's rooms and pace). The
+#   captions are video_spec.json; the screens come from seed.js's household.
 # v1 - The website's Alongside: Home videos (Graeme, 29 Nov: the Home pages
 #   "don't have the videos"). The same method as Move's
 #   (BNH-Files, Archive/website_free-videos_25nov2026): captioned slides of
@@ -20,7 +23,7 @@ W, H = 720, 1280
 BG, INK, INK2, GREEN, LINE, FRAME = (246, 244, 238), (28, 38, 32), (78, 90, 82), (43, 102, 73), (227, 224, 215), (28, 38, 32)
 serif = lambda s: ImageFont.truetype(os.path.join(FONTS, 'newsreader-latin-500-normal.ttf'), s)
 semi = lambda s: ImageFont.truetype(os.path.join(FONTS, 'inter-latin-600-normal.ttf'), s)
-VERSION = 'Alongside: Home  ·  29 Nov 2026 v1'
+VERSION = 'Alongside: Home  ·  2 Dec 2026 v2'
 
 def wrap(d, text, font, maxw):
     words, lines, cur = text.split(), [], ''
@@ -81,7 +84,7 @@ def build(v):
         out = f'[v{k}]'; fc.append(f'{prev}[{k}:v]xfade=transition=fade:duration={fade}:offset={off:.2f}{out}'); prev = out
     fc.append(f'{prev}format=yuv420p[out]')
     args += ['-filter_complex', ';'.join(fc), '-map', '[out]', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
-             '-movflags', '+faststart', '-metadata', 'title=Alongside: Home ' + name + ' 29 Nov 2026 v1', os.path.join(OUT, name + '.mp4')]
+             '-movflags', '+faststart', '-metadata', 'title=Alongside: Home ' + name + ' 2 Dec 2026 v2', os.path.join(OUT, name + '.mp4')]
     subprocess.run(args, check=True)
     Image.open(paths[0]).save(os.path.join(OUT, name + '_poster.webp'), quality=80)
     seconds = round(len(paths) * dur - (len(paths) - 1) * fade)

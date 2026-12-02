@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 29 Nov 2026 v2
+# 2 Dec 2026 v3
 #
+# v3 - Home as it is on 2 Dec 2026 (Home-OS main 89c7452; where the app and
+#   the old words disagreed, the app wins): planning by day from lists and
+#   the pool, Simple / Full detail, two trips, Upkeep's rooms and pace. New
+#   screens and videos, the six situations and the Free and Hearth table
+#   rewritten from the code, CSS v4 (the founder price card). Carries PR #9's
+#   Move line, so building no longer undoes it.
 # v2 - The Home pages show their videos (tools/home-videos/): each
 #   situation and Home's See it work, Free and Hearth; the written steps are
 #   the videos' captions, word for word.
@@ -16,8 +22,8 @@
 import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TODAY = "29 Nov 2026"
-CSS_V = "3"
+TODAY = "2 Dec 2026"
+CSS_V = "4"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -140,7 +146,7 @@ FAMILY = f"""
   <div class="duo rise" role="group" aria-label="Alongside: Move and Alongside: Home, side by side">
     <span class="disc" aria-hidden="true"></span>
     {phone("assets/screens/move/today.webp", "Alongside: Move’s Today screen: How are you today? Check in, or something gentler.", lazy=False)}
-    {phone("assets/screens/home/upkeep.webp", "Alongside: Home’s Upkeep screen: How’s today looking? Energy and time, then your 20 minutes, hygiene first.", lazy=False)}
+    {phone("assets/screens/home/upkeep.webp", "Alongside: Home’s Upkeep screen: today feels low and there are 20 minutes, so three kitchen jobs that take 17 minutes.", lazy=False)}
   </div>
 </section>
 
@@ -150,7 +156,7 @@ FAMILY = f"""
     <div class="grid2">
       <a class="appcard move rise" href="move/">
         <div class="shot">{phone("assets/screens/move/checkin.webp", "")}</div>
-        <div class="body"><p class="lockup">Alongside: <b>Move</b></p><p class="h">Exercise that fits the day you’re having.</p><p class="small">For bodies that change day to day, anyone carrying a niggle, and anyone the other apps left behind.</p><span class="go">See Alongside: Move</span></div>
+        <div class="body"><p class="lockup">Alongside: <b>Move</b></p><p class="h">Exercise that fits the day you’re having.</p><p class="small">For bodies that change day to day, anyone whose body feels different some days, and anyone the other apps left behind.</p><span class="go">See Alongside: Move</span></div>
       </a>
       <a class="appcard home rise" href="home/">
         <div class="shot">{phone("assets/screens/home/shop.webp", "")}</div>
@@ -199,8 +205,8 @@ HOME = f"""
   </div>
   <div class="duo rise" role="group" aria-label="Alongside: Home screens">
     <span class="disc" aria-hidden="true"></span>
-    {phone("../" + H + "recipe.webp", "A recipe: Mushroom and lentil cottage pie. You have 0 of 10. Add the 10 missing to the list.", lazy=False)}
-    {phone("../" + H + "shop.webp", "The shopping list, by where things go: carrots, mushrooms, onion, potatoes, lentils.", lazy=False)}
+    {phone("../" + H + "recipe.webp", "A recipe: Roast turkey crown with lemon and thyme. Serves 8, about 3 hours 5 minutes in all, with Add to plan and Add to a list.", lazy=False)}
+    {phone("../" + H + "shop.webp", "The shopping list from the plan, by where things go: chicken breasts, anchovy fillets and cod fillets, each with Have it.", lazy=False)}
   </div>
 </section>
 
@@ -208,7 +214,7 @@ HOME = f"""
   <div class="wrap grid2" style="align-items:center">
     <div class="rise"><h2 id="sf-h" class="display l">Sound familiar?</h2>
       <ul class="familiar-list"><li>Three rows of “1 lemon” on the shopping list.</li><li>Bought it again, and it was already in the cupboard.</li><li>A cleaning app that scores you for a bad week.</li></ul></div>
-    <p class="display m rise" style="color:var(--accent)">The app should do the remembering, not you.</p>
+    <p class="display m rise" style="color:var(--accent)">You decide. Home keeps track.</p>
   </div>
 </section>
 
@@ -234,7 +240,7 @@ HOME = f"""
     <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
     <div class="grid2 rise">
       <div class="price"><h3 class="h">Free</h3><p class="amt">£0</p><p class="small">Always. No ads.</p></div>
-      <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year, for the whole household, every phone. 14 days to try it first.</p></div>
+      <div class="price main"><h3 class="h">Hearth</h3><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year: one price for the whole household. 14 days to try it first.</p></div>
     </div>
     <p style="margin-top:20px"><a href="free-and-hearth/">See everything in Free and Hearth</a></p><p class="small" style="margin-top:6px">Hearth goes on sale after testing. Free stays free.</p>
   </div>
@@ -255,67 +261,43 @@ HOME = f"""
 </section>
 """
 write("home", page("home/index.html", title="Alongside: Home | Meals, shopping and the house, planned around your week",
-    description="Alongside: Home plans the meals, builds the shopping list from what you don't have, and fits the house jobs to your energy. Free to start.",
+    description="Alongside: Home helps you plan the meals, builds the shopping list from what you don't have, and fits the house jobs to how today feels. Free to start.",
     brand="home", area="home", sub="overview", body=HOME, note="Alongside: Home's overview (website concept v1, section 5)."))
 
 # ------------------------------------------------------------- situations
 SITS = [
-  dict(slug="tea", title="When I want to know what’s for tea", short="…want to know what’s for tea",
-       line="Free plans this week’s dinners. Hearth plans every meal, shaped around what’s on.",
-       intro="Free plans this week’s dinners and helps you choose. Hearth plans every meal, any week ahead, shaped around what’s on.",
-       free=("meal-coach", "Help me choose: what it’s for, how long you have, what you feel like.", "Help me choose narrows the recipes in a few taps.",
-             ["Tap Help me choose.", "Say what it’s for and how long you have.", "Say what you feel like, or skip it.", "Pick one and plan it for tonight."]),
-       hearth=("week-shaper", "Shape my week: the week so far, what’s on today, and ideas for dinner.", "Shape my week: the rules you set, and what’s on.",
-               ["Set your rules once: fish twice, meat once, veggie otherwise.", "Add what’s on: a match, the gym, guests.", "Get ideas each day from your recipes and the whole library.", "Or let Home choose from what’s in the pantry."]),
-       rows=[("Help me choose", True, True), ("Plan dinners this week", True, True), ("Breakfasts, lunches, snacks and drinks", False, True), ("Any week ahead, and repeat a week", False, True), ("Shape my week from your rules", False, True)]),
-  dict(slug="recipes", title="When I’ve found a recipe I like", short="…have found a recipe I like",
-       line="Both import from a link. Hearth also reads cookbook photos and Instagram.",
-       intro="Both bring a recipe in from a link or pasted text, and work out its nutrition. Hearth also reads cookbook photos and social posts, and keeps as many as you like.",
-       free=("recipe", "A recipe: what you have, what’s missing, and one tap to add it to the list.", "What you have, and what’s missing, in one place.",
-             ["Share a recipe page to Home, or paste its link.", "Check it and save it.", "Nutrition is worked out for you.", "Add what’s missing to the shopping list."]),
-       hearth=("import", "Import a recipe: a link, pasted text, or a photo of a cookbook page.", "A link, some text, or a photo of the page.",
-               ["Take a photo of a cookbook page or a recipe card.", "Or share an Instagram or TikTok post.", "The steps come back plain, one action each.", "Keep as many recipes as you like."]),
-       rows=[("Import from a link or pasted text", "3 a month", "As many as you like"), ("Photos, cookbook pages, Instagram and TikTok", False, True), ("Your own recipes", "Up to 10", "As many as you like"), ("Nutrition", "Calories", "Full macros, per person"), ("Community library", "10 recipes each month", "The whole library")]),
-  dict(slug="shop", title="When I’m doing the big shop", short="…am doing the big shop",
-       line="Both build the list minus the cupboard. Hearth splits it and shares it live.",
-       intro="Both build the list from the plan and take off what’s already in. Hearth splits it into three lists, remembers your regulars and shares it live.",
-       free=("shop", "The list, by where things go, with Have it on every row.", "One list, by where things go.",
-             ["Build the list from this week’s plan.", "What’s already in the cupboard comes off.", "The same thing twice becomes one row.", "Tick it into the basket as you go."]),
-       hearth=("shop-lists", "Groceries, Household and Toiletries, each its own list.", "Groceries, Household and Toiletries, kept apart.",
-               ["Groceries, Household and Toiletries, kept apart.", "Your regulars come back each week.", "The list is built for you from the plan.", "A tick on one phone shows on the others."]),
-       rows=[("Built from the plan, minus what’s in", True, True), ("Groceries, Household and Toiletries lists", False, True), ("Favourites and regulars", False, True), ("Shared live with the household", False, True)]),
-  dict(slug="cupboards", title="When I want to use what we have", short="…want to use what we have",
+  dict(slug="tea", title="When I want to know what’s for tea", short="…want to know what’s for tea", img="plan",
+       line="Free plans dinners a day at a time. Hearth plans every meal and fills the gaps.",
+       intro="Both keep lists of what you fancy and put them on days, one day at a time. Anything not on a day waits in the pool. Free plans dinners for the next seven days. Hearth plans every meal, adds up the day, and fills the open meals for you to choose from.",
+       rows=[("Dinners for the next seven days", True, True), ("Lists of meals you fancy", "Up to 3", "As many as you like"), ("The pool: anything not on a day yet", True, True), ("Help me choose", True, True), ("Breakfasts, lunches, snacks and drinks", False, True), ("Weeks ahead", False, True), ("Fill the open meals, and you choose", False, True), ("Before your meals: soak, marinate, defrost", False, True)]),
+  dict(slug="recipes", title="When I’ve found a recipe I like", short="…have found a recipe I like", img="recipe",
+       line="Both import from a link. Hearth also reads a cookbook photo.",
+       intro="Both bring a recipe in from a link or pasted text, and show every recipe Simple or in Full detail. Full detail is on more recipes each week. Hearth also reads a photo of a cookbook page or a messy caption, and opens the whole library.",
+       rows=[("Import from a link or pasted text", "3 a month", "As many as you like"), ("A photo of a cookbook page, or a messy caption", False, True), ("Your own recipes", "Up to 10", "As many as you like"), ("Simple or Full detail", True, True), ("Community library", "10 recipes each month", "The whole library"), ("Search by name or ingredient, and filters", True, True), ("Nutrition", "Per serving", "Per serving, and the whole day added up")]),
+  dict(slug="shop", title="When I’m doing the big shop", short="…am doing the big shop", img="shop",
+       line="Both build the list from the plan. Hearth keeps three lists and your usuals.",
+       intro="Both build the list from the plan, by where things go, and take off what you already have. Split it into a big shop and a top-up, or send it to someone. Hearth keeps Groceries, Household and Toiletries apart, and brings back your usuals each week.",
+       rows=[("Built from the plan, minus what you have", True, True), ("Two trips: a big shop and a top-up", True, True), ("Send to someone", True, True), ("Shared with the household", True, True), ("Groceries, Household and Toiletries lists", False, True), ("Favourites and usuals, back each week", False, True), ("Fresh things moved nearer the day", False, True)]),
+  dict(slug="cupboards", title="When I want to use what we have", short="…want to use what we have", img="tonight",
        line="Free keeps a short cupboard list. Hearth keeps everything, with dates.",
-       intro="Free keeps a short list of what’s in and finds what you can make. Hearth keeps everything, with dates, and fills it from your shopping.",
-       free=("tonight", "What can I make? Recipes that need the fewest things to buy.", "What can I make with what we have?",
-             ["Tick what you have.", "Ask What can I make?", "See what needs the fewest things to buy.", "Plan it, or add the missing bits to the list."]),
-       hearth=("pantry", "The pantry: quick start, find something, and what’s worth using up.", "The whole pantry, and what to use first.",
-               ["What you buy goes into the pantry.", "Use-by dates are kept for you.", "Worth using up shows what to cook first.", "What’s in comes off the shopping list."]),
-       rows=[("Pantry", "Up to 30 things", "Everything"), ("What can I make?", True, True), ("Use-by dates", False, True), ("Filled from your shopping", False, True), ("Worth using up", False, True)]),
-  dict(slug="house", title="When the house needs doing", short="…need the house doing",
-       line="Both fit today’s jobs to your energy. Hearth evens out the week and shares the jobs.",
-       intro="Both fit today’s jobs to your energy and time, hygiene first. Hearth evens out the whole week and shares the jobs around the house.",
-       free=("upkeep", "Upkeep on Free: low energy, 20 minutes, three jobs, hygiene first.", "Low energy, 20 minutes: hygiene comes first.",
-             ["Say how your energy is, and how long you have.", "Hygiene first: the bathroom comes to the top.", "Dusting can wait a few days.", "Do it with me: one step at a time.", "Stop when you need to. That still counts."]),
-       hearth=("upkeep-week", "Upkeep on Hearth: the week evened out, so no day gets heavy.", "The same jobs, spread so no day gets heavy.",
-               ["See the whole week, evened out.", "Make any day lighter.", "Share the jobs out in the house.", "Roast on Sunday? The oven clean follows.", "Running low on bin bags? They go on the list."]),
-       rows=[("Today’s jobs, by energy and time", True, True), ("Do it with me, step by step", True, True), ("An even week, with lighter days", False, True), ("Jobs shared in the household", False, True), ("Jobs that follow your cooking", False, True)]),
-  dict(slug="seasons", title="When the seasons change", short="…feel the seasons change",
-       line="Free shows what’s in season. Hearth spreads a season’s jobs over Saturdays.",
-       intro="Free shows what’s in season to cook. Hearth adds a season’s house jobs in one tap, spread over Saturdays, and a whole menu to your meals.",
-       free=("occasions", "Seasons and occasions: menus for autumn, Halloween, Christmas and birthdays.", "Menus for the time of year.",
-             ["Open Seasons and occasions.", "See what’s in season now.", "Open a menu, starter to pudding."]),
-       hearth=("seasons", "Ready for winter: tick the jobs, and see the time they take.", "Ready for winter, ticked and spread out.",
-               ["See the season’s jobs: radiators, alarms, the outside tap.", "Tick the ones you want.", "They are spread over Saturdays, so no weekend gets heavy.", "Add a whole menu to your meals in one tap."]),
-       rows=[("Seasons and occasions menus", True, True), ("A whole menu into your meals in one tap", False, True), ("Seasonal house jobs", False, True), ("Spread over Saturdays", False, True)]),
+       intro="Both tick off what you have and find what you can make with it. Cooked food waits in the pool with a best-by date. Hearth keeps the whole pantry with dates, fills it from your shopping, and offers food that needs using for a meal.",
+       rows=[("Pantry", "Up to 30 things", "Everything"), ("What can I make?", True, True), ("Cooked food in the pool, with a best-by date", True, True), ("Use-by dates", False, True), ("Filled from your shopping", False, True), ("Worth using up", False, True)]),
+  dict(slug="house", title="When the house needs doing", short="…need the house doing", img="upkeep",
+       line="Both fit today’s jobs to how today feels. Hearth evens out the week.",
+       intro="Both fit today’s jobs to how today feels and the minutes you have. Set how tidy you like each room and how often each job comes round. Hearth fits the whole week to your time, evens it out, and lets jobs take turns.",
+       rows=[("Today’s jobs, fitted to how today feels", True, True), ("Choose a job, and the board", True, True), ("How tidy each room, how often each job", True, True), ("Do it with me, step by step", True, True), ("The week evened out, fitted to your time", False, True), ("Taking turns", False, True), ("Jobs that follow your cooking", False, True)]),
+  dict(slug="seasons", title="When the seasons change", short="…feel the seasons change", img="occasions",
+       line="Free has menus for the time of year. Hearth plans the jobs ahead.",
+       intro="Both have menus for each season and occasion, starter to pudding, and the year’s jobs you add yourself. Hearth adds a season’s jobs in one tap, lays out the jobs before Christmas or guests weeks ahead, and suggests jobs for each time of year.",
+       rows=[("Seasons and occasions menus", True, True), ("Your own jobs for times of year", True, True), ("A whole menu into your meals in one tap", False, True), ("A season’s jobs, spread over Saturdays", False, True), ("Planning ahead for an occasion", False, True), ("Ideas for each time of year", False, True)]),
 ]
 
-cards = "".join(f'<a class="sit" href="{s["slug"]}/"><div class="t"><h3>{s["short"]}</h3><p>{s["line"]}</p><span class="go">See it on Free and Hearth</span></div><img src="../../{H}{s["free"][0]}.webp" alt="" loading="lazy"></a>' for s in SITS)
+cards = "".join(f'<a class="sit" href="{s["slug"]}/"><div class="t"><h3>{s["short"]}</h3><p>{s["line"]}</p><span class="go">See it on Free and Hearth</span></div><img src="../../{H}{s["img"]}.webp" alt="" loading="lazy"></a>' for s in SITS)
 HOW = f"""
 <div class="wrap page-top">
   <div class="head rise"><h1 class="display xl" tabindex="-1">How it works</h1><p class="lead">Pick the moment that sounds like you. Each one shows the app on Free and on Hearth.</p></div>
   <div class="grid2 rise" style="margin-bottom:56px">
-    <div class="frame free"><p class="display m">Free helps with today.</p><p class="small">Tonight’s tea, this week’s list, today’s jobs.</p></div>
+    <div class="frame free"><p class="display m">Free helps with today.</p><p class="small">This week’s dinners, the shopping list, today’s jobs.</p></div>
     <div class="frame hearth"><p class="display m">Hearth helps with the bigger picture.</p><p class="small">The whole week, the year ahead, and everyone in the house.</p></div>
   </div>
   <h2 class="display l rise" style="margin-bottom:24px">When I…</h2>
@@ -330,7 +312,6 @@ write("home/how-it-works", page("home/how-it-works/index.html", title="How it wo
 for i, s in enumerate(SITS):
     prev_ = SITS[i - 1] if i > 0 else None
     next_ = SITS[i + 1] if i < len(SITS) - 1 else None
-    fs, hs = s["free"], s["hearth"]
     pager = '<nav class="pager" aria-label="More situations">'
     if prev_: pager += f'<a href="../{prev_["slug"]}/"><small>Previous</small><strong>{prev_["title"]}</strong></a>'
     if next_: pager += f'<a class="next" href="../{next_["slug"]}/"><small>Next</small><strong>{next_["title"]}</strong></a>'
@@ -368,21 +349,23 @@ PLANS = f"""
 <div class="wrap page-top">
   <div class="head rise"><h1 class="display xl" tabindex="-1">Free and Hearth</h1><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
   <div class="grid3 rise" style="margin-bottom:40px">
-    <div class="price"><h2 class="h">Free</h2><p class="amt">£0</p><p class="small">Always. One phone, this week’s dinners, today’s jobs.</p></div>
-    <div class="price main"><h2 class="h">Hearth</h2><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year. The whole household, every phone. 14 days to try it first.</p></div>
+    <div class="price"><h2 class="h">Free</h2><p class="amt">£0</p><p class="small">Always. This week’s dinners, the shopping list, today’s jobs.</p></div>
+    <div class="price main"><h2 class="h">Hearth</h2><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year: one price for the whole household. 14 days to try it first.</p></div>
     <div class="price founder"><h2 class="h">Founder price</h2><p class="amt">£29.99 <span>a year</span></p><p class="small">For the first households, kept for as long as you stay. Dates to be announced.</p></div>
   </div>
   {table("What Free and Hearth include", [
-    ("Plan", "Dinners, this week", "All meals, any week ahead, repeat a week"),
-    ("Week Shaper", False, "Your rules and the week’s events: five ideas a day, or one from your pantry"),
-    ("Shopping list", "One list from the plan", "Groceries, Household and Toiletries; favourites and regulars; built each week; shared live"),
-    ("Pantry", "A simple list, up to 30 things", "Everything, with use-by dates, filled from your shopping"),
+    ("Plan", "Dinners for the next seven days, a day at a time; up to 3 lists; the pool", "Every meal, weeks ahead, as many lists as you like, hidden lists, Fill the open meals"),
+    ("Before your meals", False, "Soak, marinate and defrost on the right day"),
+    ("Shopping list", "From the plan, minus what you have; two trips; Send to someone", "Groceries, Household and Toiletries; favourites and usuals; fresh things moved nearer the day"),
+    ("Pantry", "Up to 30 things; What can I make?; cooked food with a best-by date", "Everything, with use-by dates, filled from your shopping; Worth using up"),
     ("Your recipes", "Up to 10", "As many as you like"),
-    ("Import", "3 a month, from a link or a caption", "As many as you like, plus Instagram, TikTok and cookbook photos"),
-    ("Community library", "10 recipes each month", "The whole library"),
-    ("Upkeep", "Today’s jobs, fitted to your energy and time; Do it with me", "Seasonal jobs spread over Saturdays, an even week with lighter days, jobs shared out, jobs that follow your cooking, cleaning supplies to your list"),
-    ("Nutrition", "Calories", "Full macros, daily amounts, per person"),
-    ("Household", "One phone", "The whole family, on every phone"),
+    ("Import", "3 a month, from a link or pasted text", "As many as you like, plus cookbook photos and messy captions"),
+    ("Recipes", "Simple or Full detail", "Simple or Full detail"),
+    ("Community library", "10 recipes each month; search and filters", "The whole library"),
+    ("Nutrition", "Per serving", "Per serving, and the whole day added up"),
+    ("Upkeep", "Today’s jobs fitted to how today feels and your minutes; Choose a job; the board; how tidy each room; how often each job; Do it with me; your own jobs for times of year", "The week fitted to your time and evened out; a season’s jobs in one tap; planning ahead for an occasion; ideas for each time of year; taking turns; jobs that follow your cooking"),
+    ("Seasons and occasions", "Menus, starter to pudding", "A whole menu into your meals in one tap"),
+    ("Household", "Sharing with everyone in the house", "Taking turns"),
     ("Cook mode", True, True),
     ("Text size, contrast and themes", True, True),
     ("Export and backup", True, True)])}
