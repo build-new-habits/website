@@ -1,11 +1,14 @@
 # tools/home-videos/capture_home_screens.py
+# 2 Dec 2026 v2 - the made-up household is seed.js (a family, a list of dinners
+#   on days and in the pool, a Christmas list, a freezer chilli), UK locale and
+#   time zone, and a shot with "keep": false sets something up without being used.
 # 29 Nov 2026 v1 - captures the screens for the Home videos (see build_home_videos.py).
 # Run: python3 capture_home_screens.py HOME-OS-FOLDER SHOTS capture_spec.json
 # Needs Chrome and Playwright. Hearth screens are taken by serving hearth.js with
 # Hearth switched on, for the capture only; the app itself is not changed.
 # Captures Home app screens for the website videos, in guest mode with a
 # made-up household. A shot: route, optional clicks, optional scroll-to-text.
-import asyncio, mimetypes, pathlib, sys, json
+import asyncio, mimetypes, os, pathlib, sys, json
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(sys.argv[1]); OUT = pathlib.Path(sys.argv[2]); SPEC = json.loads(pathlib.Path(sys.argv[3]).read_text())
@@ -24,17 +27,12 @@ async def serve(route):
     ctype = 'text/javascript' if f.suffix in ('.js', '.mjs') else (mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
     await route.fulfill(status=200, body=body, headers={'content-type': ctype})
 
-SEED = """async () => {
-  const up = await import('/js/data/upkeep.js');
-  const today = new Date().toISOString().slice(0,10);
-  await up.setUpHome({bedrooms:3, bathrooms:1, kids:true, pets:false, garden:true, binDay:2}, new Proxy({}, {get: () => 'while'}), today);
-  return 'seeded';
-}"""
+SEED = '\n'.join(l for l in (pathlib.Path(__file__).parent / 'seed.js').read_text().splitlines() if not l.startswith('//'))
 
 async def run(p, hearth, shots):
     HEARTH['on'] = hearth
-    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, service_workers='block', reduced_motion='reduce')
+    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--lang=en-GB'], env={**os.environ, 'LANG': 'en_GB.UTF-8', 'LANGUAGE': 'en_GB'})
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, locale='en-GB', timezone_id='Europe/London', service_workers='block', reduced_motion='reduce')
     await ctx.route('**/*', serve)
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: print('  pageerror', str(e)[:160]))
@@ -58,6 +56,7 @@ async def run(p, hearth, shots):
             await pg.evaluate('window.scrollTo(0,0)')
         await pg.evaluate('document.activeElement && document.activeElement.blur()')
         await pg.wait_for_timeout(400)
+        if s.get('keep') is False: continue
         await pg.screenshot(path=str(OUT / f"{s['out']}.png"))
         m = await pg.query_selector('main')
         print(s['out'], '->', (await pg.evaluate('location.hash')), ((await m.inner_text())[:90].replace('\n', ' | ') if m else ''))

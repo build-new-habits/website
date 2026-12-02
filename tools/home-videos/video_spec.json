@@ -1,55 +1,56 @@
 [
  {"name":"tea_free","tier":"free","slides":[
-  ["tea_f1.png","Help me choose: what is it for?"],
-  ["tea_f2.png","How long you have, and what you feel like."],
-  [null,"Free: this week’s dinners, chosen in a few taps."]]},
+  ["tea_f1.png","Plan this week’s dinners, a day at a time."],
+  ["tea_f2.png","Keep a list of the meals you fancy."],
+  ["tea_f3.png","Anything not on a day waits in the pool."],
+  [null,"Free: dinners for the next seven days, and up to three lists."]]},
  {"name":"tea_hearth","tier":"hearth","slides":[
-  ["tea_h1.png","Shape my week: your rules, and the week so far."],
-  ["tea_h2.png","Add what’s on: a match, the gym, guests."],
-  ["tea_h3.png","Ideas for each day, to plan in one tap."],
-  [null,"Hearth: the whole week, shaped around what’s on."]]},
+  ["tea_h1.png","Every meal, and the whole day added up."],
+  ["tea_h2.png","Fill the open dinners. You choose which to keep."],
+  [null,"Hearth: every meal, and the weeks ahead."]]},
  {"name":"recipes_free","tier":"free","slides":[
   ["rec_f1.png","Paste a recipe’s link, or its text."],
-  ["rec_f2.png","Check it, and save it."],
-  ["rec_f3.png","See what you have, and the nutrition."],
-  [null,"Free: three imports a month, up to ten recipes."]]},
+  ["rec_f2.png","Simple, or Full detail: how each step should look."],
+  ["rec_f3.png","Search the library by name or ingredient."],
+  [null,"Free: three imports a month, and ten library recipes each month."]]},
  {"name":"recipes_hearth","tier":"hearth","slides":[
-  ["rec_h1.png","Hearth reads a photo of a cookbook page."],
-  ["rec_h2.png","Full macros, for every serving."],
+  ["rec_h1.png","Read a photo of a cookbook page."],
+  ["rec_h2.png","The whole library, every month."],
   [null,"Hearth: as many recipes as you like."]]},
  {"name":"shop_free","tier":"free","slides":[
-  ["shop_f1.png","Missing something? Add it to the list."],
-  ["shop_f3.png","One list, by where things go."],
-  ["shop_f4.png","Already have it? One tap takes it off."],
-  [null,"Free: the list from the plan, minus the cupboard."]]},
+  ["shop_f1.png","The list comes from the plan, by where things go."],
+  ["shop_f2.png","Two trips: a big shop and a top-up."],
+  ["shop_f3.png","Send it to someone: all of it, or some."],
+  [null,"Free: the list from the plan, minus what you have."]]},
  {"name":"shop_hearth","tier":"hearth","slides":[
-  ["shop_h2.png","Groceries, Household and Toiletries."],
-  ["shop_h3.png","Your regulars: add them once, back each week."],
-  [null,"Hearth: three lists, shared live."]]},
+  ["shop_h1.png","Groceries, Household and Toiletries, kept apart."],
+  ["shop_h2.png","Star your usuals and favourites."],
+  [null,"Hearth: three lists, and your usuals every week."]]},
  {"name":"cupboards_free","tier":"free","slides":[
   ["cup_f1.png","Tick what you already have."],
   ["cup_f2.png","What can I make? The fewest things to buy."],
+  ["cup_f3.png","Cooked food waits in the pool, with a best-by date."],
   [null,"Free: up to 30 things in the cupboard."]]},
  {"name":"cupboards_hearth","tier":"hearth","slides":[
-  ["cup_h2.png","Tick the whole cupboard in one go."],
-  ["cup_h1.png","Worth using up shows what to cook first."],
+  ["cup_h1.png","Everything that’s in, by kind."],
+  ["cup_h2.png","The freezer chilli, offered for lunch."],
   [null,"Hearth: everything, with dates, filled from your shopping."]]},
  {"name":"house_free","tier":"free","slides":[
-  ["house_f1.png","Say how your energy is, and your time."],
-  ["house_f2.png","Your 20 minutes: hygiene first."],
-  ["house_f3.png","Do it with me: one step at a time."],
+  ["house_f1.png","How does today feel, and how long have you got?"],
+  ["house_f2.png","How tidy you like each room."],
+  ["house_f3.png","How often each job comes round."],
   [null,"Free: today’s jobs, fitted to you."]]},
  {"name":"house_hearth","tier":"hearth","slides":[
   ["house_h1.png","The whole week, evened out."],
-  ["house_h2.png","Any day can be made lighter."],
-  ["house_h3.png","Every room, at a glance."],
+  ["house_h2.png","Give each day the time you have."],
   [null,"Hearth: no day gets heavy."]]},
  {"name":"seasons_free","tier":"free","slides":[
   ["sea_f1.png","Seasons and occasions."],
-  ["sea_f2.png","Whole menus, starter to pudding."],
-  [null,"Free: what’s in season to cook."]]},
+  ["sea_f2.png","Christmas menus, starter to pudding."],
+  [null,"Free: menus for the time of year."]]},
  {"name":"seasons_hearth","tier":"hearth","slides":[
   ["sea_h1.png","Ready for winter: tick the jobs."],
-  ["sea_h2.png","Spread over Saturdays, so no weekend gets heavy."],
-  [null,"Hearth: a season’s jobs, in one tap."]]}
+  ["sea_h2.png","Christmas: the jobs before it, weeks ahead."],
+  ["sea_h3.png","Ideas for each time of year."],
+  [null,"Hearth: the year ahead, a job at a time."]]}
 ]

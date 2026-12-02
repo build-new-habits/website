@@ -1,14 +1,14 @@
 {
- "tea_free": 11,
- "tea_hearth": 14,
+ "tea_free": 14,
+ "tea_hearth": 11,
  "recipes_free": 14,
  "recipes_hearth": 11,
  "shop_free": 14,
  "shop_hearth": 11,
- "cupboards_free": 11,
+ "cupboards_free": 14,
  "cupboards_hearth": 11,
  "house_free": 14,
- "house_hearth": 14,
+ "house_hearth": 11,
  "seasons_free": 11,
- "seasons_hearth": 11
+ "seasons_hearth": 14
 }

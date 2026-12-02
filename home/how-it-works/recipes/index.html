@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   home/how-it-works/recipes/index.html
-  29 Nov 2026 v1 (written by tools/build-pages.py; edit the words there)
+  2 Dec 2026 v1 (written by tools/build-pages.py; edit the words there)
   Home: situation 2 of 6 (website concept v1).
 -->
 <html lang="en-GB">
@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When I’ve found a recipe I like | Alongside: Home</title>
-<meta name="description" content="Both bring a recipe in from a link or pasted text, and work out its nutrition. Hearth also reads cookbook photos and social posts, and keeps as many as you like.">
+<meta name="description" content="Both bring a recipe in from a link or pasted text, and show every recipe Simple or in Full detail. Full detail is on more recipes each week. Hearth also reads a photo of a cookbook page or a messy caption, and opens the whole library.">
 <link rel="icon" href="../../../assets/brand/bnh-mark-teal.svg" type="image/svg+xml">
 <script>
 (function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('alongside-display')||'{}')||{};}catch(e){}
@@ -18,7 +18,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 </script>
 <link rel="preload" href="../../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/alongside.css?v=3">
+<link rel="stylesheet" href="../../../css/alongside.css?v=4">
 </head>
 <body data-brand="home">
 <a class="skip" href="#main">Skip to main content</a>
@@ -34,7 +34,7 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
 
 <div class="wrap" style="padding-block:40px 96px">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">How it works</a> / <span aria-current="page">2 of 6</span></nav>
-  <div class="head rise"><h1 class="display l" tabindex="-1">When I’ve found a recipe I like</h1><p class="lead">Both bring a recipe in from a link or pasted text, and work out its nutrition. Hearth also reads cookbook photos and social posts, and keeps as many as you like.</p></div>
+  <div class="head rise"><h1 class="display l" tabindex="-1">When I’ve found a recipe I like</h1><p class="lead">Both bring a recipe in from a link or pasted text, and show every recipe Simple or in Full detail. Full detail is on more recipes each week. Hearth also reads a photo of a cookbook page or a messy caption, and opens the whole library.</p></div>
   <div class="sitlay" data-tier-scope>
     <div class="ctrl">
       <div class="switch" role="group" aria-label="Show the app on"><button type="button" aria-pressed="true" data-tier="free">Free</button><button type="button" aria-pressed="false" data-tier="hearth">Hearth</button></div>
@@ -44,13 +44,13 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <figure class="screen" data-for="hearth"><div class="vid"><video controls muted playsinline preload="none" poster="../../../assets/video/home/recipes_hearth_poster.webp" width="720" height="1280" aria-label="Hearth: an 11-second video with captions and no sound" aria-describedby="steps-recipes"><source src="../../../assets/video/home/recipes_hearth.mp4" type="video/mp4"></video></div></figure>
     <div class="more">
       <details class="steps"><summary id="steps-recipes">What the video shows</summary>
-        <ol data-for="free"><li>Paste a recipe’s link, or its text.</li><li>Check it, and save it.</li><li>See what you have, and the nutrition.</li><li>Free: three imports a month, up to ten recipes.</li></ol>
-        <ol data-for="hearth"><li>Hearth reads a photo of a cookbook page.</li><li>Full macros, for every serving.</li><li>Hearth: as many recipes as you like.</li></ol>
+        <ol data-for="free"><li>Paste a recipe’s link, or its text.</li><li>Simple, or Full detail: how each step should look.</li><li>Search the library by name or ingredient.</li><li>Free: three imports a month, and ten library recipes each month.</li></ol>
+        <ol data-for="hearth"><li>Read a photo of a cookbook page.</li><li>The whole library, every month.</li><li>Hearth: as many recipes as you like.</li></ol>
       </details>
       <div class="scroll rise" tabindex="0" role="region" aria-label="What each one does: scrolls sideways on a small screen">
 <table class="narrow"><caption>What each one does</caption>
 <thead><tr><th scope="col">What it does</th><th scope="col">Free</th><th scope="col">Hearth</th></tr></thead>
-<tbody><tr><th scope="row">Import from a link or pasted text</th><td>3 a month</td><td>As many as you like</td></tr><tr><th scope="row">Photos, cookbook pages, Instagram and TikTok</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Your own recipes</th><td>Up to 10</td><td>As many as you like</td></tr><tr><th scope="row">Nutrition</th><td>Calories</td><td>Full macros, per person</td></tr><tr><th scope="row">Community library</th><td>10 recipes each month</td><td>The whole library</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">Import from a link or pasted text</th><td>3 a month</td><td>As many as you like</td></tr><tr><th scope="row">A photo of a cookbook page, or a messy caption</th><td>No</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Your own recipes</th><td>Up to 10</td><td>As many as you like</td></tr><tr><th scope="row">Simple or Full detail</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Community library</th><td>10 recipes each month</td><td>The whole library</td></tr><tr><th scope="row">Search by name or ingredient, and filters</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Nutrition</th><td>Per serving</td><td>Per serving, and the whole day added up</td></tr></tbody></table></div>
       <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
   </div>
@@ -66,6 +66,6 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
-<script src="../../../js/alongside.js?v=3"></script>
+<script src="../../../js/alongside.js?v=4"></script>
 </body>
 </html>
