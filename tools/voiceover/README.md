@@ -1,5 +1,7 @@
 # tools/voiceover
-03 Dec 2026 v1
+03 Dec 2026 v2
+
+v2 - Voice now Chloe (ElevenLabs library voice KXlCX4WPwUZLtxuuZWcu, Multilingual v2, stability 0.7, similarity 0.75, style 0, speed 0.95), for Move and Home (Graeme, 3 Dec).
 
 How the website videos get their voice-over (Alongside coach voice, ElevenLabs Multilingual v2, stability 0.8, similarity 0.75, style 0, speed 0.9; one take per video, lines joined with 1 s breaks).
 

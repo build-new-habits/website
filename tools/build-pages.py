@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 3 Dec 2026 v9
+# 3 Dec 2026 v10
+#
+# v10 - Home's voice-over now in Chloe's voice (ElevenLabs library voice
+#   KXlCX4WPwUZLtxuuZWcu; Graeme, 3 Dec); lengths.json updated.
 #
 # v9 - The videos were voiced again in the Alongside coach voice, with the
 #   coach explaining in full and the captions as the short version (Graeme,
