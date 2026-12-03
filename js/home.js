@@ -1,6 +1,8 @@
 /* home.js
- * 29 Nov 2026 v4
+ * 3 Dec 2026 v5
  *
+ * v5 - The videos now have a voice-over; the spoken label says so, with
+ *   "an" before 8, 11 and 18.
  * v4 - Move's home page moved to /move/ (the front page is now the Alongside
  *   family page), so its videos are one level up: ../assets/video/.
  *
@@ -8,7 +10,7 @@
  *   button are gone. Home's See it work has one switch, Free or the Plan:
  *   it swaps the video (and its poster and spoken label), the written steps,
  *   the hint line, and highlights that column in Free, or the Plan.
- *   Nothing plays until the person taps play (videos have no sound).
+ *   Nothing plays until the person taps play (the videos have a voice-over).
  * v2 — 14 Jul 2026. Rotator pause button (archived in BNH-Files).
  */
 (function () {
@@ -28,7 +30,7 @@
     vid.poster = "../assets/video/" + name + "_poster.webp";
     src.src = "../assets/video/" + name + ".mp4";
     vid.load();
-    vid.setAttribute("aria-label", (tier === "free" ? "Free" : "The Plan") + ": a " + vid.dataset[tier + "Secs"] + "-second video with captions and no sound");
+    vid.setAttribute("aria-label", (tier === "free" ? "Free" : "The Plan") + ": " + (/^(8|11|18)/.test(vid.dataset[tier + "Secs"]) ? "an " : "a ") + vid.dataset[tier + "Secs"] + "-second video with a voice-over and captions");
     document.getElementById("steps-free").hidden = tier !== "free";
     document.getElementById("steps-plan").hidden = tier !== "plan";
     var cf = document.getElementById("col-free"), cp = document.getElementById("col-plan");
