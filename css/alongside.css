@@ -1,5 +1,10 @@
 /* css/alongside.css
- * 2 Dec 2026 v5
+ * 3 Dec 2026 v6
+ *
+ * v6 - The "When I…" list (Graeme, 3 Dec: "Compare … in six situations"
+ *   felt hidden in plain sight): six rows in the reader's words, each a whole
+ *   link, one column on a phone, two from 700 px, three from 1000 px.
+ *
  *
  * v5 - Use the width on a laptop (Graeme, 2 Dec: "a hell of a lot of gaps
  *   on the right-hand side"): leads and headings take a full reading
@@ -305,3 +310,13 @@ button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);
 .vid{width:min(300px,70vw);aspect-ratio:720/1280;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(15,23,42,.35)}
 .vid video{width:100%;height:100%;display:block;object-fit:cover}
 @media (max-width:700px){.vid{width:min(260px,68vw)}}
+
+/* The "When I…" list: six situations as whole-row links */
+.when{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:700px){.when{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.when{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.when a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;height:100%;padding:16px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:Newsreader,Georgia,serif;font-size:1.25rem;line-height:1.25;transition:border-color .2s,transform .25s}
+.when a::after{content:"\2192";font-family:Inter,sans-serif;font-size:1.25rem;color:var(--accent);flex:none}
+.when a:hover{border-color:var(--accent)}
+:root.anim .when a:hover{transform:translateY(-2px)}
+:root[data-font=easy] .when a{font-family:Atkinson,Inter,sans-serif}

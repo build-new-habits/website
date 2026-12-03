@@ -1,5 +1,9 @@
 /* how-it-works.js
- * 29 Nov 2026 v3
+ * 3 Dec 2026 v4
+ *
+ * v4 - Arriving from Move's "When I…" list (how-it-works/#b-low and so on)
+ *   opens that situation, scrolls to it and puts focus on its button, so
+ *   the reader lands where they asked to go. The rest still start closed.
  *
  * v3 - Move's How it works moved to /move/how-it-works/, so its videos are
  *   two levels up: ../../assets/video/.
@@ -54,4 +58,13 @@
     item.querySelector(".opener").setAttribute("aria-expanded", "false");
     item.querySelector(".panel").hidden = true;
   });
+  // Arriving with #b-<key> (from the overview's "When I…" list): open that one.
+  function fromHash() {
+    var m = /^#b-([a-z]+)$/.exec(window.location.hash), b = m && document.getElementById("b-" + m[1]);
+    if (!b) return;
+    open(m[1], true);
+    b.focus({ preventScroll: true });
+  }
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 })();

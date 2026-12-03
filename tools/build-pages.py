@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 2 Dec 2026 v5
+# 3 Dec 2026 v6
 #
+# v6 - "When I…" (Graeme, 3 Dec: "Compare Free and Hearth in six situations"
+#   was hiding in plain sight): Home's overview has its own band of the six
+#   situations in the reader's words, each a whole link to its page, in place
+#   of the line of text under See it work.
 # v5 - The videos speak (Graeme, 2 Dec): each has the coach's words as
 #   burned-in captions, a caption track and a transcript to download, and
 #   "What the coach says" lists those words. Home's See it work shows meal
@@ -30,7 +34,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "2 Dec 2026"
-CSS_V = "5"
+CSS_V = "6"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -211,6 +215,11 @@ write("", page("index.html", title="Alongside: everyday apps that fit the day yo
 
 # ===================================================================== Home
 H = "assets/screens/home/"
+WHEN = "".join(f'<li><a href="how-it-works/{slug}/">{title}</a></li>' for slug, title in [
+    ("tea", "When I want to know what’s for tea"), ("shop", "When I’m doing the big shop"),
+    ("recipes", "When I’ve found a recipe I like"), ("cupboards", "When I want to use what we have"),
+    ("house", "When the house needs doing"), ("seasons", "When the seasons change")])
+
 HOME = f"""
 <section class="wrap hero">
   <div class="stack rise">
@@ -244,10 +253,16 @@ HOME = f"""
         {said("../", "tea_free", "free")}
         {said("../", "tea_hearth", "hearth")}
       </details>
-      <a href="how-it-works/">Compare Free and Hearth in six situations</a>
     </div>
     {video("../", "tea_free", "free", "see-steps")}
     {video("../", "tea_hearth", "hearth", "see-steps")}
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="when-h">
+  <div class="wrap">
+    <div class="head rise"><h2 id="when-h" class="display l">Where would Home help most?</h2><p class="lead">Pick the part of your week. You’ll see it on Free and on Hearth.</p></div>
+    <ul class="when rise">{WHEN}</ul>
   </div>
 </section>
 
@@ -316,6 +331,9 @@ SITS = [
        intro="Both have menus for each season and occasion, starter to pudding, and the year’s jobs you add yourself. Hearth adds a season’s jobs in one tap, lays out the jobs before Christmas or guests weeks ahead, and suggests jobs for each time of year.",
        rows=[("Seasons and occasions menus", True, True), ("Your own jobs for times of year", True, True), ("A whole menu into your meals in one tap", False, True), ("A season’s jobs, spread over Saturdays", False, True), ("Planning ahead for an occasion", False, True), ("Ideas for each time of year", False, True)]),
 ]
+
+# Home's "When I…" band (WHEN, above) must name the situations exactly as their pages do.
+assert WHEN == "".join(f'<li><a href="how-it-works/{x["slug"]}/">{x["title"]}</a></li>' for x in sorted(SITS, key=lambda x: ["tea","shop","recipes","cupboards","house","seasons"].index(x["slug"]))), "WHEN and SITS disagree"
 
 cards = "".join(f'<a class="sit" href="{s["slug"]}/"><div class="t"><h3>{s["short"]}</h3><p>{s["line"]}</p><span class="go">See it on Free and Hearth</span></div><img src="../../{H}{s["img"]}.webp" alt="" loading="lazy"></a>' for s in SITS)
 HOW = f"""
