@@ -1,0 +1,770 @@
+{
+ "arc_free": {
+  "path": "assets/video/arc_free.mp4",
+  "dur": 11.0,
+  "cues": [
+   [
+    0.0,
+    3.667,
+    "Free gives you a coach for today."
+   ],
+   [
+    3.667,
+    7.333,
+    "Working towards something is part of the Plan."
+   ],
+   [
+    7.333,
+    11.0,
+    "Free: each session meets you where you are today."
+   ]
+  ],
+  "prompt": "Free gives you a coach for today. <break time=\"1.2s\" /> Working towards something is part of the Plan. <break time=\"1.2s\" /> Free: each session meets you where you are today."
+ },
+ "arc_plan": {
+  "path": "assets/video/arc_plan.mp4",
+  "dur": 32.0,
+  "cues": [
+   [
+    0.0,
+    3.556,
+    "Tell the coach what you want to be able to do."
+   ],
+   [
+    3.556,
+    7.111,
+    "Pick up to three things that feed it."
+   ],
+   [
+    7.111,
+    10.667,
+    "Say how you'd know, in your own words."
+   ],
+   [
+    10.667,
+    14.222,
+    "No dates. Nothing to keep up with."
+   ],
+   [
+    14.222,
+    17.778,
+    "It sits at the top of Home, week by week."
+   ],
+   [
+    17.778,
+    21.333,
+    "Today's plan is built towards it."
+   ],
+   [
+    21.333,
+    24.889,
+    "See when each part last came up."
+   ],
+   [
+    24.889,
+    28.444,
+    "Progress reads it back to you."
+   ],
+   [
+    28.444,
+    32.0,
+    "The Plan: a coach who knows where you're going."
+   ]
+  ],
+  "prompt": "Tell the coach what you want to be able to do. <break time=\"1.2s\" /> Pick up to three things that feed it. <break time=\"1.2s\" /> Say how you'd know, in your own words. <break time=\"1.2s\" /> No dates. Nothing to keep up with. <break time=\"1.2s\" /> It sits at the top of Home, week by week. <break time=\"1.2s\" /> Today's plan is built towards it. <break time=\"1.2s\" /> See when each part last came up. <break time=\"1.2s\" /> Progress reads it back to you. <break time=\"1.2s\" /> The Plan: a coach who knows where you're going."
+ },
+ "coach_free": {
+  "path": "assets/video/coach_free.mp4",
+  "dur": 18.0,
+  "cues": [
+   [
+    0.0,
+    3.6,
+    "Tell the coach how your energy is."
+   ],
+   [
+    3.6,
+    7.2,
+    "Then your mood, and anything sore."
+   ],
+   [
+    7.2,
+    10.8,
+    "Low energy? A shorter, gentler session."
+   ],
+   [
+    10.8,
+    14.4,
+    "One screen per move."
+   ],
+   [
+    14.4,
+    18.0,
+    "Free: one session, shaped to today."
+   ]
+  ],
+  "prompt": "Tell the coach how your energy is. <break time=\"1.2s\" /> Then your mood, and anything sore. <break time=\"1.2s\" /> Low energy? A shorter, gentler session. <break time=\"1.2s\" /> One screen per move. <break time=\"1.2s\" /> Free: one session, shaped to today."
+ },
+ "coach_plan": {
+  "path": "assets/video/coach_plan.mp4",
+  "dur": 18.0,
+  "cues": [
+   [
+    0.0,
+    3.6,
+    "The same three quick questions."
+   ],
+   [
+    3.6,
+    7.2,
+    "It shows what it changed, and why."
+   ],
+   [
+    7.2,
+    10.8,
+    "Swap any exercise you don't fancy."
+   ],
+   [
+    10.8,
+    14.4,
+    "Do one later, or see what's left."
+   ],
+   [
+    14.4,
+    18.0,
+    "The Plan: today's session, your way."
+   ]
+  ],
+  "prompt": "The same three quick questions. <break time=\"1.2s\" /> It shows what it changed, and why. <break time=\"1.2s\" /> Swap any exercise you don't fancy. <break time=\"1.2s\" /> Do one later, or see what's left. <break time=\"1.2s\" /> The Plan: today's session, your way."
+ },
+ "know_free": {
+  "path": "assets/video/know_free.mp4",
+  "dur": 18.0,
+  "cues": [
+   [
+    0.0,
+    3.6,
+    "Ready-made sessions, from Home."
+   ],
+   [
+    3.6,
+    7.2,
+    "Six sessions, or a run."
+   ],
+   [
+    7.2,
+    10.8,
+    "Pick one, and start."
+   ],
+   [
+    10.8,
+    14.4,
+    "Choosing the kind is part of the Plan."
+   ],
+   [
+    14.4,
+    18.0,
+    "Free: six ready-made sessions, or a run."
+   ]
+  ],
+  "prompt": "Ready-made sessions, from Home. <break time=\"1.2s\" /> Six sessions, or a run. <break time=\"1.2s\" /> Pick one, and start. <break time=\"1.2s\" /> Choosing the kind is part of the Plan. <break time=\"1.2s\" /> Free: six ready-made sessions, or a run."
+ },
+ "know_plan": {
+  "path": "assets/video/know_plan.mp4",
+  "dur": 21.533333,
+  "cues": [
+   [
+    0.0,
+    3.589,
+    "Start with where you are."
+   ],
+   [
+    3.589,
+    7.178,
+    "Then which part of you."
+   ],
+   [
+    7.178,
+    10.767,
+    "Five ways to build it, including trends."
+   ],
+   [
+    10.767,
+    14.356,
+    "Build your own, part by part."
+   ],
+   [
+    14.356,
+    17.944,
+    "Ask the coach to help fill a part."
+   ],
+   [
+    17.944,
+    21.533,
+    "The Plan: build it, save it, start it again."
+   ]
+  ],
+  "prompt": "Start with where you are. <break time=\"1.2s\" /> Then which part of you. <break time=\"1.2s\" /> Five ways to build it, including trends. <break time=\"1.2s\" /> Build your own, part by part. <break time=\"1.2s\" /> Ask the coach to help fill a part. <break time=\"1.2s\" /> The Plan: build it, save it, start it again."
+ },
+ "low_free": {
+  "path": "assets/video/low_free.mp4",
+  "dur": 11.0,
+  "cues": [
+   [
+    0.0,
+    3.667,
+    "Running on empty? Say so."
+   ],
+   [
+    3.667,
+    7.333,
+    "A shorter session, or something gentler."
+   ],
+   [
+    7.333,
+    11.0,
+    "Free: gentler on low days."
+   ]
+  ],
+  "prompt": "Running on empty? Say so. <break time=\"1.2s\" /> A shorter session, or something gentler. <break time=\"1.2s\" /> Free: gentler on low days."
+ },
+ "low_plan": {
+  "path": "assets/video/low_plan.mp4",
+  "dur": 11.0,
+  "cues": [
+   [
+    0.0,
+    3.667,
+    "Running on empty? Say so."
+   ],
+   [
+    3.667,
+    7.333,
+    "Very gentle, short, and no countdown timers."
+   ],
+   [
+    7.333,
+    11.0,
+    "The Plan: a session made for a low day."
+   ]
+  ],
+  "prompt": "Running on empty? Say so. <break time=\"1.2s\" /> Very gentle, short, and no countdown timers. <break time=\"1.2s\" /> The Plan: a session made for a low day."
+ },
+ "calm_free": {
+  "path": "assets/video/calm_free.mp4",
+  "dur": 7.533333,
+  "cues": [
+   [
+    0.0,
+    3.767,
+    "Breathing, mindful awareness and the journal."
+   ],
+   [
+    3.767,
+    7.533,
+    "Free: all of Wellbeing, always."
+   ]
+  ],
+  "prompt": "Breathing, mindful awareness and the journal. <break time=\"1.2s\" /> Free: all of Wellbeing, always."
+ },
+ "calm_plan": {
+  "path": "assets/video/calm_plan.mp4",
+  "dur": 14.533333,
+  "cues": [
+   [
+    0.0,
+    3.633,
+    "Move to feel better: how are you feeling?"
+   ],
+   [
+    3.633,
+    7.267,
+    "Tai chi, qigong, yoga and gentle movement."
+   ],
+   [
+    7.267,
+    10.9,
+    "And all of Wellbeing, the same as Free."
+   ],
+   [
+    10.9,
+    14.533,
+    "The Plan: movement for your mood."
+   ]
+  ],
+  "prompt": "Move to feel better: how are you feeling? <break time=\"1.2s\" /> Tai chi, qigong, yoga and gentle movement. <break time=\"1.2s\" /> And all of Wellbeing, the same as Free. <break time=\"1.2s\" /> The Plan: movement for your mood."
+ },
+ "progress_free": {
+  "path": "assets/video/progress_free.mp4",
+  "dur": 7.533333,
+  "cues": [
+   [
+    0.0,
+    3.767,
+    "Your last 7, 14 or 30 days."
+   ],
+   [
+    3.767,
+    7.533,
+    "Free: see what you've done."
+   ]
+  ],
+  "prompt": "Your last 7, 14 or 30 days. <break time=\"1.2s\" /> Free: see what you've done."
+ },
+ "progress_plan": {
+  "path": "assets/video/progress_plan.mp4",
+  "dur": 14.533333,
+  "cues": [
+   [
+    0.0,
+    3.633,
+    "Up to 90 days."
+   ],
+   [
+    3.633,
+    7.267,
+    "How you felt before and after moving."
+   ],
+   [
+    7.267,
+    10.9,
+    "And your arc, read back to you."
+   ],
+   [
+    10.9,
+    14.533,
+    "The Plan: see what's working for you."
+   ]
+  ],
+  "prompt": "Up to 90 days. <break time=\"1.2s\" /> How you felt before and after moving. <break time=\"1.2s\" /> And your arc, read back to you. <break time=\"1.2s\" /> The Plan: see what's working for you."
+ },
+ "cupboards_free": {
+  "path": "assets/video/home/cupboards_free.mp4",
+  "dur": 31.066667,
+  "cues": [
+   [
+    0.0,
+    3.733,
+    "Start by ticking what\u2019s already in your cupboards."
+   ],
+   [
+    3.733,
+    6.2,
+    "No counting, no weighing."
+   ],
+   [
+    6.2,
+    9.1,
+    "Then ask, what can I make?"
+   ],
+   [
+    9.1,
+    16.15,
+    "You\u2019ll see meals that use what you\u2019ve got, with the fewest things left to buy."
+   ],
+   [
+    16.15,
+    17.8,
+    "Made too much?"
+   ],
+   [
+    17.8,
+    25.683,
+    "Cooked food waits in the pool with a best-by date, like this beef chilli in the freezer."
+   ],
+   [
+    25.683,
+    31.05,
+    "On Free, keep up to thirty things in the cupboard."
+   ]
+  ],
+  "prompt": "Start by ticking what\u2019s already in your cupboards. <break time=\"1.2s\" /> No counting, no weighing. <break time=\"1.2s\" /> Then ask, what can I make? <break time=\"1.2s\" /> You\u2019ll see meals that use what you\u2019ve got, with the fewest things left to buy. <break time=\"1.2s\" /> Made too much? <break time=\"1.2s\" /> Cooked food waits in the pool with a best-by date, like this beef chilli in the freezer. <break time=\"1.2s\" /> On Free, keep up to thirty things in the cupboard."
+ },
+ "cupboards_hearth": {
+  "path": "assets/video/home/cupboards_hearth.mp4",
+  "dur": 26.533333,
+  "cues": [
+   [
+    0.0,
+    5.817,
+    "On Hearth, the whole pantry is here, sorted by kind, with use-by dates."
+   ],
+   [
+    5.817,
+    11.2,
+    "It fills up from your shopping as you tick it off."
+   ],
+   [
+    11.2,
+    15.35,
+    "When something needs eating, it\u2019s offered for a meal."
+   ],
+   [
+    15.35,
+    20.317,
+    "Here, the chilli from the freezer turns up for lunch."
+   ],
+   [
+    20.317,
+    26.517,
+    "Hearth keeps track of everything, with dates, so less goes to waste."
+   ]
+  ],
+  "prompt": "On Hearth, the whole pantry is here, sorted by kind, with use-by dates. <break time=\"1.2s\" /> It fills up from your shopping as you tick it off. <break time=\"1.2s\" /> When something needs eating, it\u2019s offered for a meal. <break time=\"1.2s\" /> Here, the chilli from the freezer turns up for lunch. <break time=\"1.2s\" /> Hearth keeps track of everything, with dates, so less goes to waste."
+ },
+ "house_free": {
+  "path": "assets/video/home/house_free.mp4",
+  "dur": 33.566667,
+  "cues": [
+   [
+    0.0,
+    4.567,
+    "How does today feel, and how long have you got?"
+   ],
+   [
+    4.567,
+    12.033,
+    "Today feels low, there are twenty minutes, so here are three short kitchen jobs that fit."
+   ],
+   [
+    12.033,
+    15.35,
+    "Not every room needs the same care."
+   ],
+   [
+    15.35,
+    20.733,
+    "Set how tidy you like each one, and the jobs follow."
+   ],
+   [
+    20.733,
+    27.767,
+    "Open a room, like the bathroom, and set how often each job comes round."
+   ],
+   [
+    27.767,
+    33.55,
+    "On Free, today\u2019s jobs fit you, not the other way round."
+   ]
+  ],
+  "prompt": "How does today feel, and how long have you got? <break time=\"1.2s\" /> Today feels low, there are twenty minutes, so here are three short kitchen jobs that fit. <break time=\"1.2s\" /> Not every room needs the same care. <break time=\"1.2s\" /> Set how tidy you like each one, and the jobs follow. <break time=\"1.2s\" /> Open a room, like the bathroom, and set how often each job comes round. <break time=\"1.2s\" /> On Free, today\u2019s jobs fit you, not the other way round."
+ },
+ "house_hearth": {
+  "path": "assets/video/home/house_hearth.mp4",
+  "dur": 22.366667,
+  "cues": [
+   [
+    0.0,
+    7.867,
+    "On Hearth, the whole week\u2019s jobs are spread out evenly, so no one day gets heavy."
+   ],
+   [
+    7.867,
+    12.017,
+    "Tell it how much time you have each day."
+   ],
+   [
+    12.017,
+    16.983,
+    "A busy weekday gets less, a quieter day gets more."
+   ],
+   [
+    16.983,
+    22.35,
+    "Hearth fits the week to the time you really have."
+   ]
+  ],
+  "prompt": "On Hearth, the whole week\u2019s jobs are spread out evenly, so no one day gets heavy. <break time=\"1.2s\" /> Tell it how much time you have each day. <break time=\"1.2s\" /> A busy weekday gets less, a quieter day gets more. <break time=\"1.2s\" /> Hearth fits the week to the time you really have."
+ },
+ "recipes_free": {
+  "path": "assets/video/home/recipes_free.mp4",
+  "dur": 40.233333,
+  "cues": [
+   [
+    0.0,
+    2.067,
+    "Found a recipe online?"
+   ],
+   [
+    2.067,
+    9.533,
+    "Paste its link, or the words themselves, and it becomes a recipe you can cook from."
+   ],
+   [
+    9.533,
+    12.017,
+    "Here\u2019s a roast turkey crown."
+   ],
+   [
+    12.017,
+    14.1,
+    "Simple keeps the steps short."
+   ],
+   [
+    14.1,
+    22.817,
+    "Full detail tells you what each stage should look like, which helps when a dish is new to you."
+   ],
+   [
+    22.817,
+    25.3,
+    "Or look through the library."
+   ],
+   [
+    25.3,
+    33.6,
+    "Search by name, or by something you\u2019ve got in, then narrow it down by time, budget or season."
+   ],
+   [
+    33.6,
+    40.217,
+    "On Free, that\u2019s three imports a month, and ten library recipes each month."
+   ]
+  ],
+  "prompt": "Found a recipe online? <break time=\"1.2s\" /> Paste its link, or the words themselves, and it becomes a recipe you can cook from. <break time=\"1.2s\" /> Here\u2019s a roast turkey crown. <break time=\"1.2s\" /> Simple keeps the steps short. <break time=\"1.2s\" /> Full detail tells you what each stage should look like, which helps when a dish is new to you. <break time=\"1.2s\" /> Or look through the library. <break time=\"1.2s\" /> Search by name, or by something you\u2019ve got in, then narrow it down by time, budget or season. <break time=\"1.2s\" /> On Free, that\u2019s three imports a month, and ten library recipes each month."
+ },
+ "recipes_hearth": {
+  "path": "assets/video/home/recipes_hearth.mp4",
+  "dur": 19.033333,
+  "cues": [
+   [
+    0.0,
+    7.867,
+    "On Hearth, take a photo of a cookbook page, and it\u2019s read straight into a recipe."
+   ],
+   [
+    7.867,
+    14.067,
+    "And the whole library is open, every month, with all its filters."
+   ],
+   [
+    14.067,
+    19.017,
+    "With Hearth, keep as many recipes as you like."
+   ]
+  ],
+  "prompt": "On Hearth, take a photo of a cookbook page, and it\u2019s read straight into a recipe. <break time=\"1.2s\" /> And the whole library is open, every month, with all its filters. <break time=\"1.2s\" /> With Hearth, keep as many recipes as you like."
+ },
+ "seasons_free": {
+  "path": "assets/video/home/seasons_free.mp4",
+  "dur": 20.666667,
+  "cues": [
+   [
+    0.0,
+    8.7,
+    "As the year turns, there are meals to match: for each season, and for the days you celebrate."
+   ],
+   [
+    8.7,
+    15.317,
+    "Here are the Christmas menus, from starter to pudding, ready to plan from."
+   ],
+   [
+    15.317,
+    20.683,
+    "On Free, there are menus for every time of year."
+   ]
+  ],
+  "prompt": "As the year turns, there are meals to match: for each season, and for the days you celebrate. <break time=\"1.2s\" /> Here are the Christmas menus, from starter to pudding, ready to plan from. <break time=\"1.2s\" /> On Free, there are menus for every time of year."
+ },
+ "seasons_hearth": {
+  "path": "assets/video/home/seasons_hearth.mp4",
+  "dur": 30.633333,
+  "cues": [
+   [
+    0.0,
+    3.733,
+    "Hearth helps get the house ready for winter."
+   ],
+   [
+    3.733,
+    9.117,
+    "Pick the jobs that matter, and they\u2019re spread over your Saturdays."
+   ],
+   [
+    9.117,
+    10.35,
+    "Christmas coming?"
+   ],
+   [
+    10.35,
+    17.817,
+    "The jobs before it are laid out weeks ahead, so the last few days stay calm."
+   ],
+   [
+    17.817,
+    25.267,
+    "And for each time of year, there are ideas for the house and the garden."
+   ],
+   [
+    25.267,
+    30.633,
+    "Hearth takes the year ahead one job at a time."
+   ]
+  ],
+  "prompt": "Hearth helps get the house ready for winter. <break time=\"1.2s\" /> Pick the jobs that matter, and they\u2019re spread over your Saturdays. <break time=\"1.2s\" /> Christmas coming? <break time=\"1.2s\" /> The jobs before it are laid out weeks ahead, so the last few days stay calm. <break time=\"1.2s\" /> And for each time of year, there are ideas for the house and the garden. <break time=\"1.2s\" /> Hearth takes the year ahead one job at a time."
+ },
+ "shop_free": {
+  "path": "assets/video/home/shop_free.mp4",
+  "dur": 36.866667,
+  "cues": [
+   [
+    0.0,
+    6.65,
+    "Your shopping list comes from the plan, sorted by where things sit in the shop."
+   ],
+   [
+    6.65,
+    7.9,
+    "Already got something?"
+   ],
+   [
+    7.9,
+    11.617,
+    "Tap Have it, and it comes off."
+   ],
+   [
+    11.617,
+    14.517,
+    "Shop more than once a week?"
+   ],
+   [
+    14.517,
+    21.567,
+    "Split it into two trips: a big shop, and a top-up later in the week."
+   ],
+   [
+    21.567,
+    24.05,
+    "Someone else doing the shop?"
+   ],
+   [
+    24.05,
+    30.683,
+    "Send them the list, all of it or only the bits they\u2019re picking up."
+   ],
+   [
+    30.683,
+    36.883,
+    "Free builds the list from your plan, minus what you already have."
+   ]
+  ],
+  "prompt": "Your shopping list comes from the plan, sorted by where things sit in the shop. <break time=\"1.2s\" /> Already got something? <break time=\"1.2s\" /> Tap Have it, and it comes off. <break time=\"1.2s\" /> Shop more than once a week? <break time=\"1.2s\" /> Split it into two trips: a big shop, and a top-up later in the week. <break time=\"1.2s\" /> Someone else doing the shop? <break time=\"1.2s\" /> Send them the list, all of it or only the bits they\u2019re picking up. <break time=\"1.2s\" /> Free builds the list from your plan, minus what you already have."
+ },
+ "shop_hearth": {
+  "path": "assets/video/home/shop_hearth.mp4",
+  "dur": 22.366667,
+  "cues": [
+   [
+    0.0,
+    3.733,
+    "Hearth keeps three lists: groceries, household and toiletries."
+   ],
+   [
+    3.733,
+    8.7,
+    "So the loo roll doesn\u2019t get lost among the vegetables."
+   ],
+   [
+    8.7,
+    12.017,
+    "Star the things you buy every week."
+   ],
+   [
+    12.017,
+    18.233,
+    "Your usuals come back on the list each week, ready to tick off."
+   ],
+   [
+    18.233,
+    22.35,
+    "Three lists, and your usuals, every week."
+   ]
+  ],
+  "prompt": "Hearth keeps three lists: groceries, household and toiletries. <break time=\"1.2s\" /> So the loo roll doesn\u2019t get lost among the vegetables. <break time=\"1.2s\" /> Star the things you buy every week. <break time=\"1.2s\" /> Your usuals come back on the list each week, ready to tick off. <break time=\"1.2s\" /> Three lists, and your usuals, every week."
+ },
+ "tea_free": {
+  "path": "assets/video/home/tea_free.mp4",
+  "dur": 40.233333,
+  "cues": [
+   [
+    0.0,
+    2.067,
+    "This is your week."
+   ],
+   [
+    2.067,
+    7.9,
+    "Each day holds a dinner, and tonight it\u2019s the mushroom and lentil cottage pie."
+   ],
+   [
+    7.9,
+    13.283,
+    "You fill the days one at a time, as you decide."
+   ],
+   [
+    13.283,
+    18.683,
+    "Keep a list of the meals you fancy, with no dates attached."
+   ],
+   [
+    18.683,
+    22.817,
+    "When a day\u2019s free, pick one from here."
+   ],
+   [
+    22.817,
+    27.8,
+    "Anything you haven\u2019t put on a day waits in the pool."
+   ],
+   [
+    27.8,
+    32.35,
+    "Nothing goes off the list because you were busy."
+   ],
+   [
+    32.35,
+    40.217,
+    "On Free, you plan dinners for the next seven days, and keep up to three lists."
+   ]
+  ],
+  "prompt": "This is your week. <break time=\"1.2s\" /> Each day holds a dinner, and tonight it\u2019s the mushroom and lentil cottage pie. <break time=\"1.2s\" /> You fill the days one at a time, as you decide. <break time=\"1.2s\" /> Keep a list of the meals you fancy, with no dates attached. <break time=\"1.2s\" /> When a day\u2019s free, pick one from here. <break time=\"1.2s\" /> Anything you haven\u2019t put on a day waits in the pool. <break time=\"1.2s\" /> Nothing goes off the list because you were busy. <break time=\"1.2s\" /> On Free, you plan dinners for the next seven days, and keep up to three lists."
+ },
+ "tea_hearth": {
+  "path": "assets/video/home/tea_hearth.mp4",
+  "dur": 26.533333,
+  "cues": [
+   [
+    0.0,
+    5.817,
+    "On Hearth, the whole day has a place: breakfast, lunch, dinner and snacks."
+   ],
+   [
+    5.817,
+    12.45,
+    "And the day\u2019s nutrition is added up, so you can see how it\u2019s looking."
+   ],
+   [
+    12.45,
+    14.517,
+    "Some dinners still open?"
+   ],
+   [
+    14.517,
+    16.6,
+    "Fill suggests one for each."
+   ],
+   [
+    16.6,
+    21.567,
+    "You keep the ones you like, and leave the rest."
+   ],
+   [
+    21.567,
+    26.517,
+    "Hearth plans every meal, and the weeks ahead too."
+   ]
+  ],
+  "prompt": "On Hearth, the whole day has a place: breakfast, lunch, dinner and snacks. <break time=\"1.2s\" /> And the day\u2019s nutrition is added up, so you can see how it\u2019s looking. <break time=\"1.2s\" /> Some dinners still open? <break time=\"1.2s\" /> Fill suggests one for each. <break time=\"1.2s\" /> You keep the ones you like, and leave the rest. <break time=\"1.2s\" /> Hearth plans every meal, and the weeks ahead too."
+ }
+}

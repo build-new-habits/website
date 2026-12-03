@@ -1,0 +1,95 @@
+{
+ "tea_free": [
+  "Here's your week, laid out a day at a time.",
+  "Each day holds a dinner. Tonight, it's the mushroom and lentil cottage pie.",
+  "You don't have to plan it all at once. Fill the days one at a time, as you decide.",
+  "Keep a list of the meals you fancy, with no dates attached.",
+  "Then when a day's free, just pick one from the list.",
+  "Anything you haven't put on a day waits in the pool, ready for when you need it.",
+  "So nothing drops off the list just because the week got busy.",
+  "On Free, you plan dinners for the next seven days, and keep up to three lists."
+ ],
+ "tea_hearth": [
+  "On Hearth, the whole day has a place. Breakfast, lunch, dinner and snacks.",
+  "And the day's nutrition is added up for you, so you can see how it's looking at a glance.",
+  "Some dinners still open?",
+  "Tap Fill, and it suggests one for each.",
+  "Keep the ones you like, and leave the rest.",
+  "Hearth plans every meal, and the weeks ahead as well."
+ ],
+ "cupboards_free": [
+  "Start by ticking what's already in your cupboards.",
+  "There's no counting and no weighing. Just tick what you've got.",
+  "Then ask, what can I make?",
+  "You'll see meals that use what you've already got, with the fewest things left to buy.",
+  "Made too much?",
+  "Cooked food waits in the pool with a best-by date. Like this beef chilli, in the freezer.",
+  "On Free, you can keep up to thirty things in the cupboard."
+ ],
+ "cupboards_hearth": [
+  "On Hearth, the whole pantry is here, sorted by kind, with use-by dates.",
+  "And it fills up from your shopping, as you tick things off.",
+  "When something needs eating, it's offered to you for a meal.",
+  "Here, the chilli from the freezer turns up for lunch.",
+  "Hearth keeps track of everything, with dates, so less goes to waste."
+ ],
+ "house_free": [
+  "Housework starts with two questions. How does today feel, and how long have you got?",
+  "Today feels low, and there are twenty minutes. So here are three short kitchen jobs that fit.",
+  "Not every room needs the same care.",
+  "So you set how tidy you like each one, and the jobs follow from that.",
+  "Open a room, like the bathroom, and set how often each job comes round.",
+  "On Free, today's jobs fit around you, not the other way round."
+ ],
+ "house_hearth": [
+  "On Hearth, the whole week's jobs are spread out evenly, so no one day gets too heavy.",
+  "Tell it how much time you have each day.",
+  "A busy weekday gets less, and a quieter day gets more.",
+  "Hearth fits the week to the time you've really got."
+ ],
+ "recipes_free": [
+  "Found a recipe online?",
+  "Paste in its link, or the words themselves, and it becomes a recipe you can cook from.",
+  "Here's a roast turkey crown.",
+  "Simple keeps the steps short.",
+  "Full detail tells you what each stage should look like. That really helps when a dish is new to you.",
+  "Or you can look through the library.",
+  "Search by name, or by something you've got in, then narrow it down by time, budget or season.",
+  "On Free, that's three imports a month, and ten library recipes each month."
+ ],
+ "recipes_hearth": [
+  "On Hearth, take a photo of a cookbook page, and it's read straight into a recipe.",
+  "And the whole library is open, every month, with all its filters.",
+  "With Hearth, you can keep as many recipes as you like."
+ ],
+ "seasons_free": [
+  "As the year turns, there are meals to match. For each season, and for the days you celebrate.",
+  "Here are the Christmas menus, from starter to pudding, ready to plan from.",
+  "On Free, there are menus for every time of year."
+ ],
+ "seasons_hearth": [
+  "Hearth helps you get the house ready for winter.",
+  "Pick the jobs that matter to you, and they're spread out over your Saturdays.",
+  "Christmas coming?",
+  "The jobs before it are laid out weeks ahead, so the last few days stay calm.",
+  "And for each time of year, there are ideas for the house and the garden.",
+  "Hearth takes the year ahead, one job at a time."
+ ],
+ "shop_free": [
+  "Your shopping list comes straight from your plan, sorted by where things sit in the shop.",
+  "Already got something?",
+  "Tap Have it, and it comes off the list.",
+  "Shop more than once a week?",
+  "Split it into two trips. A big shop, and a top-up later in the week.",
+  "Someone else doing the shop?",
+  "Send them the list. All of it, or just the bits they're picking up.",
+  "Free builds the list from your plan, minus what you've already got."
+ ],
+ "shop_hearth": [
+  "Hearth keeps three lists. Groceries, household and toiletries.",
+  "So the loo roll doesn't get lost among the vegetables.",
+  "Star the things you buy every week.",
+  "Your usuals come back on the list each week, ready to tick off.",
+  "Three lists, and your usuals, every week."
+ ]
+}

@@ -1,6 +1,10 @@
 Alongside: Home, Free: what the coach says
 
-1. Your shopping list comes from the plan, sorted by where things sit in the shop. Already got something? Tap Have it, and it comes off.
-2. Shop more than once a week? Split it into two trips: a big shop, and a top-up later in the week.
-3. Someone else doing the shop? Send them the list, all of it or only the bits they’re picking up.
-4. Free builds the list from your plan, minus what you already have.
+1. Your shopping list comes straight from your plan, sorted by where things sit in the shop.
+2. Already got something?
+3. Tap Have it, and it comes off the list.
+4. Shop more than once a week?
+5. Split it into two trips. A big shop, and a top-up later in the week.
+6. Someone else doing the shop?
+7. Send them the list. All of it, or just the bits they're picking up.
+8. Free builds the list from your plan, minus what you've already got.

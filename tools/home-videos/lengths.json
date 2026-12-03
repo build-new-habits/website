@@ -1,14 +1,14 @@
 {
  "tea_free": {
-  "secs": 40,
+  "secs": 48,
   "sound": true
  },
  "tea_hearth": {
-  "secs": 27,
+  "secs": 30,
   "sound": true
  },
  "recipes_free": {
-  "secs": 40,
+  "secs": 44,
   "sound": true
  },
  "recipes_hearth": {
@@ -16,23 +16,23 @@
   "sound": true
  },
  "shop_free": {
-  "secs": 37,
+  "secs": 38,
   "sound": true
  },
  "shop_hearth": {
-  "secs": 22,
+  "secs": 26,
   "sound": true
  },
  "cupboards_free": {
-  "secs": 31,
+  "secs": 35,
   "sound": true
  },
  "cupboards_hearth": {
-  "secs": 27,
+  "secs": 28,
   "sound": true
  },
  "house_free": {
-  "secs": 34,
+  "secs": 37,
   "sound": true
  },
  "house_hearth": {
@@ -44,7 +44,7 @@
   "sound": true
  },
  "seasons_hearth": {
-  "secs": 31,
+  "secs": 32,
   "sound": true
  }
 }
