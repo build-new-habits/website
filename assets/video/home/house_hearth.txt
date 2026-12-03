@@ -1,5 +1,6 @@
 Alongside: Home, Hearth: what the coach says
 
-1. On Hearth, the whole week’s jobs are spread out evenly, so no one day gets heavy.
-2. Tell it how much time you have each day. A busy weekday gets less, a quieter day gets more.
-3. Hearth fits the week to the time you really have.
+1. On Hearth, the whole week's jobs are spread out evenly, so no one day gets too heavy.
+2. Tell it how much time you have each day.
+3. A busy weekday gets less, and a quieter day gets more.
+4. Hearth fits the week to the time you've really got.

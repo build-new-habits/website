@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 3 Dec 2026 v8
+# 3 Dec 2026 v9
+#
+# v9 - The videos were voiced again in the Alongside coach voice, with the
+#   coach explaining in full and the captions as the short version (Graeme,
+#   3 Dec). What the coach says now comes from tools/home-videos/voiceover.json
+#   (the steps under each video, the transcript and the caption track all
+#   carry every spoken word); lengths.json has the new lengths.
 #
 # v8 - Every video now has a voice-over (Graeme's coach voice, 3 Dec):
 #   lengths.json sound is true, so Home's videos are not muted, and the
@@ -121,9 +127,10 @@ def phone(src, alt, extra="", lazy=True):
 
 VSPEC = {v["name"]: v for v in __import__("json").loads((ROOT / "tools/home-videos/video_spec.json").read_text())}
 VLEN = __import__("json").loads((ROOT / "tools/home-videos/lengths.json").read_text())
+VOICE = __import__("json").loads((ROOT / "tools/home-videos/voiceover.json").read_text())
 
 def steps_of(name):
-    return [sl["say"] for sl in VSPEC[name]["slides"]]
+    return VOICE[name]
 
 def said(up, name, tier):
     """What the coach says in one video, and its transcript to download."""
@@ -508,7 +515,7 @@ A11Y = """
         <li>The Display button on every page sets the text size, light or dark, high contrast, an easier-to-read font, and less movement. Your choices are kept on your device only, and match the settings in the apps. Without JavaScript the pages follow your device’s own settings.</li>
         <li>Every page can be used with a keyboard alone, starts with a link to skip to the main content, and shows where the keyboard is.</li>
         <li>The Free and paid switches say which one is chosen, and the steps of every screen are written out underneath.</li>
-        <li>The videos have a voice-over and never play by themselves. Their captions are part of the picture, so they make sense with the sound off, and every video has its words written out underneath. Home’s videos also have a caption track you can switch on, and a transcript to download.</li>
+        <li>The videos have a voice-over and never play by themselves. Their captions are part of the picture, so they make sense with the sound off, and every video has its words written out underneath. Every video also has a caption track you can switch on with every word the coach says, and Home’s videos have a transcript to download.</li>
         <li>Text and background colours were checked for contrast in every theme, including high contrast.</li>
         <li>Tables have proper row and column headings.</li>
       </ul>

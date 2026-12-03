@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <!--
   move/index.html
-  3 Dec 2026 v26
+  3 Dec 2026 v27
+
+  v27 - Voiced again in the Alongside coach voice, the coach explaining in
+    full; a caption track; the steps list every spoken word.
 
   v26 - The videos now have a voice-over (Graeme's coach voice). Not muted;
     the label says so.
@@ -131,15 +134,16 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
           </div>
           <p class="small" id="tier-hint" aria-live="polite">Showing the app on Free.</p>
           <details class="steps">
-            <summary id="walk-steps-h">What the video shows</summary>
-            <ol id="steps-free"><li>Tell the coach how your energy is.</li><li>Then your mood, and anything sore.</li><li>Low energy? A shorter, gentler session.</li><li>One screen per move.</li><li>Free: one session, shaped to today.</li></ol>
-            <ol id="steps-plan" hidden><li>Tell the coach what you want to be able to do.</li><li>Pick up to three things that feed it.</li><li>Say how you&rsquo;d know, in your own words.</li><li>No dates. Nothing to keep up with.</li><li>It sits at the top of Home, week by week.</li><li>Today&rsquo;s plan is built towards it.</li><li>See when each part last came up.</li><li>Progress reads it back to you.</li><li>The Plan: a coach who knows where you&rsquo;re going.</li></ol>
+            <summary id="walk-steps-h">What the coach says</summary>
+            <ol id="steps-free"><li>Each day, the coach starts by asking how your energy is.</li><li>Then how you&rsquo;re feeling in yourself, and whether anything&rsquo;s sore today.</li><li>If your energy&rsquo;s low, it won&rsquo;t push you. You&rsquo;ll get a shorter, gentler session instead.</li><li>Once you start, it&rsquo;s one screen per move, so you only have to think about the one in front of you.</li><li>That&rsquo;s Free. One session, shaped around how you are today.</li></ol>
+            <ol id="steps-plan" hidden><li>On the Plan, you start by telling the coach what you&rsquo;d like to be able to do.</li><li>Then pick up to three things that would help get you there.</li><li>And say, in your own words, how you&rsquo;d know it&rsquo;s working.</li><li>There are no dates. Nothing to keep up with, and nothing to fall behind on.</li><li>Your aim sits at the top of Home, so you see it week by week.</li><li>And today&rsquo;s plan is built towards it, a little at a time.</li><li>You can see when each part last came up, so nothing gets forgotten.</li><li>Then Progress reads it all back to you, so you can see how it&rsquo;s going.</li><li>That&rsquo;s the Plan. A coach who knows where you&rsquo;re heading, and helps you get there.</li></ol>
           </details>
         </div>
         <figure class="screen"><div class="vid"><video id="walk" controls playsinline preload="none" poster="../assets/video/coach_free_poster.webp"
-          data-free="coach_free" data-plan="arc_plan" data-free-secs="18" data-plan-secs="32"
-          aria-label="Free: an 18-second video with a voice-over and captions" aria-describedby="walk-steps-h">
+          data-free="coach_free" data-plan="arc_plan" data-free-secs="31" data-plan-secs="51"
+          aria-label="Free: a 31-second video with a voice-over and captions" aria-describedby="walk-steps-h">
           <source src="../assets/video/coach_free.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/video/coach_free.vtt" srclang="en" label="English">
         </video></div></figure>
       </div>
     </section>

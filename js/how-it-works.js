@@ -1,6 +1,7 @@
 /* how-it-works.js
- * 3 Dec 2026 v5
+ * 3 Dec 2026 v6
  *
+ * v6 - The caption track (every spoken word) swaps with the video.
  * v5 - The videos now have a voice-over; the spoken label says so, with
  *   "an" before 8, 11 and 18.
  * v4 - Arriving from Move's "When I…" list (how-it-works/#b-low and so on)
@@ -31,7 +32,7 @@
     item.querySelectorAll(".steps, .yearly").forEach(function (el) { el.hidden = el.dataset.t !== t; });
     var v = item.querySelector("video"), name = v.dataset[t], file = "../../assets/video/" + name + ".mp4";
     if (v.querySelector("source").getAttribute("src") !== file) {
-      v.pause(); v.poster = "../../assets/video/" + name + "_poster.webp"; v.querySelector("source").src = file; v.load();
+      v.pause(); v.poster = "../../assets/video/" + name + "_poster.webp"; v.querySelector("source").src = file; var tr = v.querySelector("track"); if (tr) tr.src = "../../assets/video/" + name + ".vtt"; v.load();
     }
     v.setAttribute("aria-label", (t === "free" ? "Free" : "The Plan") + ": " + (/^(8|11|18)/.test(v.dataset[t + "Secs"]) ? "an " : "a ") + v.dataset[t + "Secs"] + "-second video with a voice-over and captions");
   }

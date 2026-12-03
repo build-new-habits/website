@@ -1,6 +1,7 @@
 /* home.js
- * 3 Dec 2026 v5
+ * 3 Dec 2026 v6
  *
+ * v6 - The caption track (every spoken word) swaps with the video.
  * v5 - The videos now have a voice-over; the spoken label says so, with
  *   "an" before 8, 11 and 18.
  * v4 - Move's home page moved to /move/ (the front page is now the Alongside
@@ -29,6 +30,8 @@
     vid.pause();
     vid.poster = "../assets/video/" + name + "_poster.webp";
     src.src = "../assets/video/" + name + ".mp4";
+    var tr = vid.querySelector("track");
+    if (tr) tr.src = "../assets/video/" + name + ".vtt";
     vid.load();
     vid.setAttribute("aria-label", (tier === "free" ? "Free" : "The Plan") + ": " + (/^(8|11|18)/.test(vid.dataset[tier + "Secs"]) ? "an " : "a ") + vid.dataset[tier + "Secs"] + "-second video with a voice-over and captions");
     document.getElementById("steps-free").hidden = tier !== "free";
