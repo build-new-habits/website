@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
   move/how-it-works/index.html
-  2 Dec 2026 v6
+  3 Dec 2026 v7
+
+  v7 - The videos now have a voice-over. Not muted; the labels say so.
 
   v6 - The family look (Graeme, 2 Dec): css/alongside.css (Move layer)
     with css/move.css, the family header, footer and Display button. On a
@@ -43,7 +45,7 @@
     time; Free and the Plan side by side with a switch, as on Home).
   Replaces Who it's for and Upgrade, which now send you here.
   Six scenarios, arc first. Each has a Free and a Plan video (real app
-    screens with example data, captions at the top, no sound, steps written
+    screens with example data, captions at the top, a voice-over, steps written
     out underneath), the price on the switch, and its own tick table.
   Checked by tools/verify-website.mjs v2 in the app repository: every table
     is tools/website-claims.mjs word for word, and every claim's proof is in
@@ -94,9 +96,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
         <button type="button" data-t="plan" aria-pressed="false"><span>The Plan</span><span class="p">&pound;7.99 a month</span></button>
       </div>
       <p class="yearly" data-t="plan" hidden>or &pound;59.99 a year</p>
-      <video controls muted playsinline preload="none" poster="../../assets/video/arc_free_poster.webp"
+      <video controls playsinline preload="none" poster="../../assets/video/arc_free_poster.webp"
         data-free="arc_free" data-plan="arc_plan" data-free-secs="11" data-plan-secs="32"
-        aria-label="Free: a 11-second video with captions and no sound">
+        aria-label="Free: an 11-second video with a voice-over and captions">
         <source src="../../assets/video/arc_free.mp4" type="video/mp4"></video>
       <details class="fold"><summary>What the video shows</summary><ol class="steps" data-t="free" ><li>Free gives you a coach for today.</li><li>Working towards something is part of the Plan.</li><li>Free: each session meets you where you are today.</li></ol><ol class="steps" data-t="plan" hidden><li>Tell the coach what you want to be able to do.</li><li>Pick up to three things that feed it.</li><li>Say how you&#x27;d know, in your own words.</li><li>No dates. Nothing to keep up with.</li><li>It sits at the top of Home, week by week.</li><li>Today&#x27;s plan is built towards it.</li><li>See when each part last came up.</li><li>Progress reads it back to you.</li><li>The Plan: a coach who knows where you&#x27;re going.</li></ol></details>
       <div class="table-wrap scroll"><table data-claims="arc">
@@ -114,9 +116,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
         <button type="button" data-t="plan" aria-pressed="false"><span>The Plan</span><span class="p">&pound;7.99 a month</span></button>
       </div>
       <p class="yearly" data-t="plan" hidden>or &pound;59.99 a year</p>
-      <video controls muted playsinline preload="none" poster="../../assets/video/coach_free_poster.webp"
+      <video controls playsinline preload="none" poster="../../assets/video/coach_free_poster.webp"
         data-free="coach_free" data-plan="coach_plan" data-free-secs="18" data-plan-secs="18"
-        aria-label="Free: a 18-second video with captions and no sound">
+        aria-label="Free: an 18-second video with a voice-over and captions">
         <source src="../../assets/video/coach_free.mp4" type="video/mp4"></video>
       <details class="fold"><summary>What the video shows</summary><ol class="steps" data-t="free" ><li>Tell the coach how your energy is.</li><li>Then your mood, and anything sore.</li><li>Low energy? A shorter, gentler session.</li><li>One screen per move.</li><li>Free: one session, shaped to today.</li></ol><ol class="steps" data-t="plan" hidden><li>The same three quick questions.</li><li>It shows what it changed, and why.</li><li>Swap any exercise you don&#x27;t fancy.</li><li>Do one later, or see what&#x27;s left.</li><li>The Plan: today&#x27;s session, your way.</li></ol></details>
       <div class="table-wrap scroll"><table data-claims="coach">
@@ -134,9 +136,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
         <button type="button" data-t="plan" aria-pressed="false"><span>The Plan</span><span class="p">&pound;7.99 a month</span></button>
       </div>
       <p class="yearly" data-t="plan" hidden>or &pound;59.99 a year</p>
-      <video controls muted playsinline preload="none" poster="../../assets/video/know_free_poster.webp"
+      <video controls playsinline preload="none" poster="../../assets/video/know_free_poster.webp"
         data-free="know_free" data-plan="know_plan" data-free-secs="18" data-plan-secs="22"
-        aria-label="Free: a 18-second video with captions and no sound">
+        aria-label="Free: an 18-second video with a voice-over and captions">
         <source src="../../assets/video/know_free.mp4" type="video/mp4"></video>
       <details class="fold"><summary>What the video shows</summary><ol class="steps" data-t="free" ><li>Ready-made sessions, from Home.</li><li>Six sessions, or a run.</li><li>Pick one, and start.</li><li>Choosing the kind is part of the Plan.</li><li>Free: six ready-made sessions, or a run.</li></ol><ol class="steps" data-t="plan" hidden><li>Start with where you are.</li><li>Then which part of you.</li><li>Five ways to build it, including trends.</li><li>Build your own, part by part.</li><li>Ask the coach to help fill a part.</li><li>The Plan: build it, save it, start it again.</li></ol></details>
       <div class="table-wrap scroll"><table data-claims="know">
@@ -154,9 +156,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
         <button type="button" data-t="plan" aria-pressed="false"><span>The Plan</span><span class="p">&pound;7.99 a month</span></button>
       </div>
       <p class="yearly" data-t="plan" hidden>or &pound;59.99 a year</p>
-      <video controls muted playsinline preload="none" poster="../../assets/video/low_free_poster.webp"
+      <video controls playsinline preload="none" poster="../../assets/video/low_free_poster.webp"
         data-free="low_free" data-plan="low_plan" data-free-secs="11" data-plan-secs="11"
-        aria-label="Free: a 11-second video with captions and no sound">
+        aria-label="Free: an 11-second video with a voice-over and captions">
         <source src="../../assets/video/low_free.mp4" type="video/mp4"></video>
       <details class="fold"><summary>What the video shows</summary><ol class="steps" data-t="free" ><li>Running on empty? Say so.</li><li>A shorter session, or something gentler.</li><li>Free: gentler on low days.</li></ol><ol class="steps" data-t="plan" hidden><li>Running on empty? Say so.</li><li>Very gentle, short, and no countdown timers.</li><li>The Plan: a session made for a low day.</li></ol></details>
       <div class="table-wrap scroll"><table data-claims="low">
@@ -174,9 +176,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
         <button type="button" data-t="plan" aria-pressed="false"><span>The Plan</span><span class="p">&pound;7.99 a month</span></button>
       </div>
       <p class="yearly" data-t="plan" hidden>or &pound;59.99 a year</p>
-      <video controls muted playsinline preload="none" poster="../../assets/video/calm_free_poster.webp"
+      <video controls playsinline preload="none" poster="../../assets/video/calm_free_poster.webp"
         data-free="calm_free" data-plan="calm_plan" data-free-secs="8" data-plan-secs="14"
-        aria-label="Free: a 8-second video with captions and no sound">
+        aria-label="Free: an 8-second video with a voice-over and captions">
         <source src="../../assets/video/calm_free.mp4" type="video/mp4"></video>
       <details class="fold"><summary>What the video shows</summary><ol class="steps" data-t="free" ><li>Breathing, mindful awareness and the journal.</li><li>Free: all of Wellbeing, always.</li></ol><ol class="steps" data-t="plan" hidden><li>Move to feel better: how are you feeling?</li><li>Tai chi, qigong, yoga and gentle movement.</li><li>And all of Wellbeing, the same as Free.</li><li>The Plan: movement for your mood.</li></ol></details>
       <div class="table-wrap scroll"><table data-claims="calm">
@@ -194,9 +196,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
         <button type="button" data-t="plan" aria-pressed="false"><span>The Plan</span><span class="p">&pound;7.99 a month</span></button>
       </div>
       <p class="yearly" data-t="plan" hidden>or &pound;59.99 a year</p>
-      <video controls muted playsinline preload="none" poster="../../assets/video/progress_free_poster.webp"
+      <video controls playsinline preload="none" poster="../../assets/video/progress_free_poster.webp"
         data-free="progress_free" data-plan="progress_plan" data-free-secs="8" data-plan-secs="14"
-        aria-label="Free: a 8-second video with captions and no sound">
+        aria-label="Free: an 8-second video with a voice-over and captions">
         <source src="../../assets/video/progress_free.mp4" type="video/mp4"></video>
       <details class="fold"><summary>What the video shows</summary><ol class="steps" data-t="free" ><li>Your last 7, 14 or 30 days.</li><li>Free: see what you&#x27;ve done.</li></ol><ol class="steps" data-t="plan" hidden><li>Up to 90 days.</li><li>How you felt before and after moving.</li><li>And your arc, read back to you.</li><li>The Plan: see what&#x27;s working for you.</li></ol></details>
       <div class="table-wrap scroll"><table data-claims="progress">

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 3 Dec 2026 v7
+# 3 Dec 2026 v8
+#
+# v8 - Every video now has a voice-over (Graeme's coach voice, 3 Dec):
+#   lengths.json sound is true, so Home's videos are not muted, and the
+#   Home pages and accessibility statement no longer say "no sound".
 #
 # v7 - Phone or laptop layout (Graeme, 3 Dec): the head script picks the
 #   layout for the device (<html data-layout>), and the header has a Layout
@@ -132,7 +136,7 @@ def video(up, name, tier, sid):
     label = "Free" if tier == "free" else "Hearth"
     secs, sound = VLEN[name]["secs"], VLEN[name]["sound"]
     art = "an" if str(secs).startswith(("8", "11", "18")) else "a"
-    what = "the coach speaking, with captions" if sound else "captions and no sound"
+    what = "a voice-over and captions" if sound else "captions and no sound"
     return (f'<figure class="screen" data-for="{tier}"><div class="vid"><video controls{"" if sound else " muted"} playsinline preload="none" '
             f'poster="{up}assets/video/home/{name}_poster.webp" width="720" height="1280" '
             f'aria-label="{label}: {art} {secs}-second video with {what}" aria-describedby="{sid}">'
@@ -389,7 +393,7 @@ for i, s in enumerate(SITS):
     </div>
   </div>
   {pager}
-  <p class="small" style="margin-top:24px">All screens are from the app, with example data. The videos have no sound and never play by themselves. Hearth goes on sale after testing. Free stays free.</p>
+  <p class="small" style="margin-top:24px">All screens are from the app, with example data. The videos have a voice-over and never play by themselves. Hearth goes on sale after testing. Free stays free.</p>
 </div>
 """
     write(f"home/how-it-works/{s['slug']}", page(f"home/how-it-works/{s['slug']}/index.html", title=f"{s['title']} | Alongside: Home",
@@ -504,7 +508,7 @@ A11Y = """
         <li>The Display button on every page sets the text size, light or dark, high contrast, an easier-to-read font, and less movement. Your choices are kept on your device only, and match the settings in the apps. Without JavaScript the pages follow your device’s own settings.</li>
         <li>Every page can be used with a keyboard alone, starts with a link to skip to the main content, and shows where the keyboard is.</li>
         <li>The Free and paid switches say which one is chosen, and the steps of every screen are written out underneath.</li>
-        <li>The videos have no sound and never play by themselves. Their captions are part of the picture, and every video has its words written out underneath. Home’s videos also have a caption track you can switch on, and a transcript to download.</li>
+        <li>The videos have a voice-over and never play by themselves. Their captions are part of the picture, so they make sense with the sound off, and every video has its words written out underneath. Home’s videos also have a caption track you can switch on, and a transcript to download.</li>
         <li>Text and background colours were checked for contrast in every theme, including high contrast.</li>
         <li>Tables have proper row and column headings.</li>
       </ul>

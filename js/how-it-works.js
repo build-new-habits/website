@@ -1,6 +1,8 @@
 /* how-it-works.js
- * 3 Dec 2026 v4
+ * 3 Dec 2026 v5
  *
+ * v5 - The videos now have a voice-over; the spoken label says so, with
+ *   "an" before 8, 11 and 18.
  * v4 - Arriving from Move's "When I…" list (how-it-works/#b-low and so on)
  *   opens that situation, scrolls to it and puts focus on its button, so
  *   the reader lands where they asked to go. The rest still start closed.
@@ -31,7 +33,7 @@
     if (v.querySelector("source").getAttribute("src") !== file) {
       v.pause(); v.poster = "../../assets/video/" + name + "_poster.webp"; v.querySelector("source").src = file; v.load();
     }
-    v.setAttribute("aria-label", (t === "free" ? "Free" : "The Plan") + ": a " + v.dataset[t + "Secs"] + "-second video with captions and no sound");
+    v.setAttribute("aria-label", (t === "free" ? "Free" : "The Plan") + ": " + (/^(8|11|18)/.test(v.dataset[t + "Secs"]) ? "an " : "a ") + v.dataset[t + "Secs"] + "-second video with a voice-over and captions");
   }
 
   function open(key, move) {
