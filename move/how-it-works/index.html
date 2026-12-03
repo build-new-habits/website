@@ -59,12 +59,15 @@
   <script>
 (function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('alongside-display')||'{}')||{};}catch(e){}
 d.dataset.text=p.text||'standard';d.dataset.look=p.look||'device';d.dataset.font=p.font||'standard';d.dataset.motion=p.motion||'device';
-d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)?'high':'standard');})();
+d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)?'high':'standard');
+d.dataset.view=p.view||'device';var q=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)');
+window.alongsideLayout=function(){var v=d.dataset.view,w=window.innerWidth;d.dataset.layout=v==='phone'?'narrow':v==='laptop'?'wide':(w>=760||(q&&q.matches&&w>=640))?'wide':'narrow';};
+alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
 </script>
   <link rel="preload" href="../../assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/alongside.css?v=6">
-  <link rel="stylesheet" href="../../css/move.css?v=1">
+  <link rel="stylesheet" href="../../css/alongside.css?v=7">
+  <link rel="stylesheet" href="../../css/move.css?v=2">
 </head>
 <body data-brand="move">
   <a class="skip" href="#main-content">Skip to main content</a>
@@ -217,8 +220,8 @@ d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contras
   </main>
 
   <div id="site-footer"></div>
-  <script src="../../js/site.js?v=14"></script>
-  <script src="../../js/alongside.js?v=5"></script>
+  <script src="../../js/site.js?v=15"></script>
+  <script src="../../js/alongside.js?v=6"></script>
   <script src="../../js/how-it-works.js?v=4"></script>
 </body>
 </html>
