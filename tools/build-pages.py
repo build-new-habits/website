@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 3 Dec 2026 v6
+# 3 Dec 2026 v7
 #
+# v7 - Phone or laptop layout (Graeme, 3 Dec): the head script picks the
+#   layout for the device (<html data-layout>), and the header has a Layout
+#   button beside Display that swaps it in one click.
 # v6 - "When I…" (Graeme, 3 Dec: "Compare Free and Hearth in six situations"
 #   was hiding in plain sight): Home's overview has its own band of the six
 #   situations in the reader's words, each a whole link to its page, in place
@@ -34,7 +37,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "2 Dec 2026"
-CSS_V = "6"
+CSS_V = "7"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -44,7 +47,10 @@ MARK = (ROOT / "assets/brand/bnh-mark.svg").read_text().replace(' role="img" ari
 HEAD_SCRIPT = """<script>
 (function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('alongside-display')||'{}')||{};}catch(e){}
 d.dataset.text=p.text||'standard';d.dataset.look=p.look||'device';d.dataset.font=p.font||'standard';d.dataset.motion=p.motion||'device';
-d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)?'high':'standard');})();
+d.dataset.contrast=p.contrast||((window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)?'high':'standard');
+d.dataset.view=p.view||'device';var q=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)');
+window.alongsideLayout=function(){var v=d.dataset.view,w=window.innerWidth;d.dataset.layout=v==='phone'?'narrow':v==='laptop'?'wide':(w>=760||(q&&q.matches&&w>=640))?'wide':'narrow';};
+alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
 </script>"""
 
 def esc(s): return html.escape(s, quote=True)
@@ -85,6 +91,7 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
   <div class="wrap bar">
     <a class="brand" href="{up or './'}"><span class="vh">Alongside, the family of apps: front page</span>{WORDMARK}</a>
     <nav class="main" aria-label="Main">{navhtml}</nav>
+    <button class="lbtn" type="button" data-layout-toggle hidden><span data-show="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="t">Laptop</span></span><span data-show="narrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="t">Phone</span></span></button>
     <button class="dbtn" type="button" data-open-display hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Display</button>
   </div>
   {appbar}

@@ -1,5 +1,10 @@
 /* js/alongside.js
- * 29 Nov 2026 v2
+ * 3 Dec 2026 v3
+ *
+ * v3 - Phone or laptop layout (Graeme, 3 Dec 2026). Display has a Layout
+ *   group (Match my device, Phone, Laptop), and the header's Layout button
+ *   swaps between phone and laptop in one click. Both are kept with the
+ *   other Display choices; the head script's alongsideLayout() applies them.
  *
  * v2 - The switch pauses the video it hides (Home's videos).
  * v1 - The Alongside family site. Three jobs, nothing else:
@@ -27,7 +32,8 @@
     { key: 'look', legend: 'Theme', options: [['device', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']] },
     { key: 'contrast', legend: 'Contrast', options: [['standard', 'Standard'], ['high', 'High']] },
     { key: 'font', legend: 'Font', options: [['standard', 'Standard'], ['easy', 'Easier to read']] },
-    { key: 'motion', legend: 'Movement', options: [['device', 'Match my device'], ['reduce', 'Reduce']] }
+    { key: 'motion', legend: 'Movement', options: [['device', 'Match my device'], ['reduce', 'Reduce']] },
+    { key: 'view', legend: 'Layout', options: [['device', 'Match my device'], ['phone', 'Phone'], ['laptop', 'Laptop']] }
   ];
   var dlg = document.createElement('dialog');
   dlg.className = 'dp';
@@ -64,7 +70,29 @@
     root.dataset[key] = t.value;
     var p = read(); p[key] = t.value; save(p);
     if (key === 'motion') setAnim();
+    if (key === 'view') applyLayout();
   });
+
+  /* ---- 1b. Layout: phone or laptop ---- */
+  var lbtns = document.querySelectorAll('[data-layout-toggle]');
+  function applyLayout() {
+    if (window.alongsideLayout) window.alongsideLayout();
+    var wide = root.dataset.layout === 'wide';
+    lbtns.forEach(function (b) {
+      b.setAttribute('aria-label', wide ? 'Laptop layout. Switch to phone layout' : 'Phone layout. Switch to laptop layout');
+    });
+  }
+  lbtns.forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var view = root.dataset.layout === 'wide' ? 'phone' : 'laptop';
+      root.dataset.view = view;
+      var p = read(); p.view = view; save(p);
+      applyLayout();
+    });
+  });
+  window.addEventListener('resize', applyLayout);
+  applyLayout();
 
   /* ---- 2. Free / Hearth switches ---- */
   document.querySelectorAll('[data-tier-scope]').forEach(function (scope) {

@@ -1,5 +1,8 @@
 /* site.js
- * 2 Dec 2026 v14
+ * 3 Dec 2026 v15
+ *
+ * v15 - The Layout button (phone or laptop) beside Display, as on the
+ *   family pages; js/alongside.js makes it work.
  *
  * v14 - Move's pages wear the family look (Graeme, 2 Dec 2026): the header
  *   is the family header (the Alongside: Move lockup, the same menu as
@@ -91,6 +94,7 @@
       '<header class="site"><div class="wrap bar">' +
         '<a class="brand mlock" href="' + BASE_PATH + '/move/"' + (isCurrent(BASE_PATH + "/move/") ? ' aria-current="page"' : "") + '><span>Alongside: <b>Move</b></span></a>' +
         '<nav class="main" aria-label="Main">' + links + "</nav>" +
+        '<button class="lbtn" type="button" data-layout-toggle hidden><span data-show="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="t">Laptop</span></span><span data-show="narrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="t">Phone</span></span></button>' +
         '<button class="dbtn" type="button" data-open-display hidden>' + DISPLAY_ICON + "Display</button>" +
       "</div></header>";
   }
