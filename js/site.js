@@ -1,5 +1,8 @@
 /* site.js
- * 3 Dec 2026 v15
+ * 04 Dec 2026 v16
+ *
+ * v16 - Comment only: the physio link's page is named in words, so a search
+ *   of this file for its address finds only a link (there is none).
  *
  * v15 - The Layout button (phone or laptop) beside Display, as on the
  *   family pages; js/alongside.js makes it work.
@@ -9,7 +12,7 @@
  *   before, and the Display button that js/alongside.js opens), and the
  *   footer is the family footer, with About beside Accessibility. Load this
  *   before js/alongside.js, so the Display button is there to be found.
- *   A page still on css/main.css (edit-plan) has no data-brand on its body
+ *   A page still on css/main.css (the physio link's page) has no data-brand on its body
  *   and keeps the old header and footer.
  *
  * v13 - The front page is now the Alongside family page; Move's pages moved
