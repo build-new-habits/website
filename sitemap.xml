@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   sitemap.xml
-  29 Nov 2026 v9
+  04 Dec 2026 v10
 
+  v10 — Comment only: the physio link's page is named in words here, so a
+    search of this file for its address finds only a listing (there is none).
   v9 — The Alongside family site (Graeme, 28-29 Nov 2026): the front page is
     the family page; Move's pages are under /move/; Alongside: Home's pages
-    under /home/. Retired pages and /edit-plan/ stay unlisted.
+    under /home/. Retired pages and the physio link's page stay unlisted.
   v8 — WEB-TRIM: Home, How it works, About and Accessibility.
   Earlier history: see v8's header in git.
 -->
