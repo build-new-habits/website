@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 3 Dec 2026 v10
+# 07 Dec 2026 v11
+#
+# v11 - The policies (Graeme, 7 Dec 2026: every policy on the website, with
+#   a branded PDF to download, linked from the website for Move and Home).
+#   Each policy's body comes from tools/build-policies.py (tools/policies/);
+#   this wraps it in the family page at /privacy/, /terms/, /safeguarding/
+#   (Move), /home/privacy/, /home/terms/ (Home; no safeguarding page, Graeme 7 Dec) and
+#   /complaints/ (both), and writes /policies/, which lists them all. Every
+#   footer links to Policies. CSS v8.
 #
 # v10 - Home's voice-over now in Chloe's voice (ElevenLabs library voice
 #   KXlCX4WPwUZLtxuuZWcu; Graeme, 3 Dec); lengths.json updated.
@@ -49,8 +57,8 @@
 import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TODAY = "2 Dec 2026"
-CSS_V = "7"
+TODAY = "07 Dec 2026"
+CSS_V = "8"
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -115,7 +123,7 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
 <footer class="site">
   <div class="wrap">
     <span class="c">{MARK}&copy; Build New Habits</span>
-    <a href="{up}about/">About</a><a href="{up}accessibility/">Accessibility</a>
+    <a href="{up}about/">About</a><a href="{up}accessibility/">Accessibility</a><a href="{up}policies/">Policies</a>
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
@@ -553,3 +561,68 @@ A11Y = """
 write("accessibility", page("accessibility/index.html", title="Accessibility | Alongside",
     description="How this website, Alongside: Move and Alongside: Home aim to meet WCAG 2.2 AA, what isn't right yet, and how to tell us.",
     brand="family", area="", body=A11Y, note="Accessibility statement, now covering the whole family (website concept v1)."))
+
+# ================================================================== Policies
+import json as _json
+POLICIES = _json.loads((ROOT / "tools/policies/built.json").read_text())
+APPS = {"move": "Alongside: Move", "home": "Alongside: Home", "family": "Alongside: Move and Alongside: Home"}
+
+def policy_body(p, up):
+    html_body = (ROOT / "tools/policies/html" / (p["src"][:-3] + ".html")).read_text()
+    toc = ""
+    if len(p["toc"]) >= 4:
+        items = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t in p["toc"])
+        toc = f'<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul>{items}</ul></nav>'
+    others = [q for q in POLICIES if q["app"] == p["app"] and q is not p] if p["app"] != "family" else []
+    other = ""
+    if others:
+        other = "Also for " + APPS[p["app"]] + ": " + ", ".join(f'<a href="{up}{q["slug"]}/">{esc(q["title"])}</a>' for q in others) + ". "
+    return f"""
+<div class="wrap page-top policy">
+  <article>
+    <div class="head">
+      <p class="small">{esc(APPS[p["app"]])}</p>
+      <h1 class="display xl" tabindex="-1">{esc(p["heading"])}</h1>
+      <p class="version">{esc(p["version"])}</p>
+      <div class="row"><a class="btn quiet" href="{up}{p["pdf"]}" download>Download as a PDF<span class="vh">: {esc(p["heading"])}</span> ({p["pdf_kb"]} KB)</a></div>
+    </div>
+    {toc}
+    <div class="prose">
+{html_body}
+    </div>
+    <p class="other small">{other}<a href="{up}policies/">All our policies</a>, and <a href="{up}complaints/">how to complain</a>.</p>
+  </article>
+</div>
+"""
+
+for p in POLICIES:
+    depth = p["slug"].count("/") + 1
+    up = "../" * depth
+    brand = p["app"] if p["app"] != "family" else "family"
+    area = p["app"] if p["app"] in ("move", "home") else ""
+    write(p["slug"], page(f'{p["slug"]}/index.html', title=f'{p["heading"]} | Alongside',
+        description=f'{p["heading"]}, {p["version"]}. Also as a PDF to download.',
+        brand=brand, area=area, body=policy_body(p, up),
+        note=f'{p["title"]}, {p["version"]}, from tools/policies/ (build-policies.py). Words are written in BNH-Files.'))
+
+def pol_card(app, heading, up="../"):
+    items = ""
+    for p in [q for q in POLICIES if q["app"] == app]:
+        items += f'<li><a class="doc" href="{up}{p["slug"]}/">{esc(p["title"])}</a><span class="small">{esc(p["version"])} · <a href="{up}{p["pdf"]}" download>PDF<span class="vh">: {esc(p["heading"])}</span>, {p["pdf_kb"]} KB</a></span></li>'
+    return f'<section class="pol-card" aria-labelledby="pol-{app}"><h2 id="pol-{app}">{heading}</h2><ul>{items}</ul></section>'
+
+POLICIES_PAGE = f"""
+<div class="wrap page-top">
+  <div class="head"><h1 class="display xl" tabindex="-1">Policies</h1>
+  <p class="lead">What each app keeps about you, the terms for using it, how we help keep you safe, and how to complain. Each one is a page to read here, and a PDF to download.</p></div>
+  <div class="pol-grid">
+    {pol_card("move", "Alongside: Move")}
+    {pol_card("home", "Alongside: Home")}
+    <section class="pol-card" aria-labelledby="pol-both"><h2 id="pol-both">Both apps</h2><ul>{"".join(f'<li><a class="doc" href="../{p["slug"]}/">{esc(p["title"])}</a><span class="small">{esc(p["version"])} · <a href="../{p["pdf"]}" download>PDF<span class="vh">: {esc(p["heading"])}</span>, {p["pdf_kb"]} KB</a></span></li>' for p in POLICIES if p["app"] == "family")}<li><a class="doc" href="../accessibility/">Accessibility</a><span class="small">This website and both apps</span></li></ul></section>
+  </div>
+  <p class="small" style="margin-top:40px">Need one in a different format? Email <span class="email">hello@buildnewhabits.co.uk</span>.</p>
+</div>
+"""
+write("policies", page("policies/index.html", title="Policies | Alongside",
+    description="Privacy, terms, keeping you safe and complaints, for Alongside: Move and Alongside: Home. Each as a page and a PDF.",
+    brand="family", area="", body=POLICIES_PAGE, note="Every policy for both apps, each with its PDF."))

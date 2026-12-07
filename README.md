@@ -1,6 +1,9 @@
 # buildnewhabits.co.uk
 
-29 Nov 2026 v1
+07 Dec 2026 v2
+
+v2: the policies (privacy, terms, keeping you safe, complaints) for both
+apps, each as a page and a branded PDF.
 
 The Alongside family website, served by GitHub Pages from `main` at
 buildnewhabits.co.uk (CNAME). **Anything merged to `main` goes live.**
@@ -11,6 +14,7 @@ buildnewhabits.co.uk (CNAME). **Anything merged to `main` goes live.**
 | `/home/…` | Alongside: Home: overview, How it works (six situations), Free and Hearth | `tools/build-pages.py` |
 | `/about/`, `/accessibility/` | The family's About and accessibility statement | `tools/build-pages.py` |
 | `/move/`, `/move/how-it-works/` | Alongside: Move's pages | Hand-written, `css/main.css`, `js/site.js` |
+| `/policies/`, `/privacy/`, `/terms/`, `/safeguarding/`, `/home/privacy/`, `/home/terms/`, `/complaints/` | Every policy for Move and Home, each with a PDF in `assets/policies/` | Words in BNH-Files; `tools/policies/sync.py`, then `tools/build-policies.py`, then `tools/build-pages.py` |
 | `/edit-plan/` | Move's physio link page (not in the menu) | Hand-written |
 | Retired pages (`/how-it-works/`, `/who-its-for/`, …) | Send old links on | Hand-written |
 
@@ -34,6 +38,22 @@ guest mode with a made-up household; Move: its recorded screens).
 
 Edit the words in `tools/build-pages.py`, run `python3 tools/build-pages.py`,
 and commit the pages it writes. Never edit the written pages by hand.
+
+## Changing a policy
+
+The words are written in BNH-Files (`Compliance (our own route)/2 Public
+documents/` for each app); `tools/policies/sources.json` says which file is
+which. To publish a new version: point `sources.json` at it, then run
+
+```
+python3 tools/policies/sync.py /path/to/BNH-Files   # copies, without the draft box
+pip install markdown weasyprint                      # once
+python3 tools/build-policies.py                      # page bodies and PDFs
+python3 tools/build-pages.py                         # the pages
+```
+
+The PDFs are tagged (PDF/UA-1) and not password-locked: locking can stop
+screen readers reading them.
 
 ## Checks
 

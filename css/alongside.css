@@ -1,4 +1,12 @@
 /* css/alongside.css
+ * 07 Dec 2026 v9
+ *
+ * v9 - A policy's boxed note is .policy-note (an aside), not a blockquote.
+ *
+ * v8 - The policies (Graeme, 7 Dec: every policy on the website, with a
+ *   branded PDF to download): .policy pages (contents list, version line,
+ *   quoted boxes, tables in the prose) and the Policies page's cards.
+ *
  * 3 Dec 2026 v7
  *
  * v7 - Phone or laptop layout (Graeme, 3 Dec: on a laptop the site
@@ -330,3 +338,25 @@ button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);
   :root[data-view=phone] .xl{font-size:2.5rem}
   :root[data-view=phone] .lbtn .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+
+/* ---- Policies (v8) ---- */
+.policy .prose{max-width:46rem}
+.policy .prose h3{font-weight:600;font-size:1.125rem;margin-top:8px}
+.policy .prose ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.policy .prose .policy-note{display:block;margin:0;padding:16px 20px;border-left:4px solid var(--accent);background:var(--tint);border-radius:0 12px 12px 0}
+.policy .prose .policy-note p{margin:0}
+.policy .prose .scroll table{min-width:520px}
+.policy .prose a{color:var(--accent)}
+.policy .version{font-weight:600;color:var(--ink-2)}
+.policy .toc{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 20px;max-width:46rem;margin-bottom:32px}
+.policy .toc h2{font:600 1rem Inter,sans-serif;margin:0 0 8px}
+.policy .toc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.policy .other{margin-top:48px;max-width:46rem}
+.pol-grid{display:grid;gap:24px}
+:root[data-layout=wide] .pol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:960px){:root:not([data-layout]) .pol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pol-card{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.pol-card h2{font-family:Newsreader,serif;font-weight:500;font-size:1.5rem;margin:0}
+.pol-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pol-card li a.doc{font-weight:600;color:var(--ink)}
+.pol-card li .small{display:block}
