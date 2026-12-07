@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   sitemap.xml
-  04 Dec 2026 v10
+  07 Dec 2026 v11
 
+  v11 — The policies: /policies/, and each policy page for Move, Home and
+    complaints.
   v10 — Comment only: the physio link's page is named in words here, so a
     search of this file for its address finds only a listing (there is none).
   v9 — The Alongside family site (Graeme, 28-29 Nov 2026): the front page is
@@ -26,4 +28,12 @@
   <url><loc>https://buildnewhabits.co.uk/home/free-and-hearth/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/about/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/accessibility/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/policies/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/privacy/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/terms/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/safeguarding/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/privacy/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/terms/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/home/safeguarding/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/complaints/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

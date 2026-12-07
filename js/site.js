@@ -1,4 +1,9 @@
 /* site.js
+ * 07 Dec 2026 v17
+ *
+ * v17 - The footer links to Policies (privacy, terms, keeping you safe,
+ *   complaints, for both apps), as on the family pages.
+ *
  * 04 Dec 2026 v16
  *
  * v16 - Comment only: the physio link's page is named in words, so a search
@@ -56,7 +61,8 @@
 
   var FOOTER_LINKS = [
     { label: "About", href: BASE_PATH + "/about/" },
-    { label: "Accessibility", href: BASE_PATH + "/accessibility/" }
+    { label: "Accessibility", href: BASE_PATH + "/accessibility/" },
+    { label: "Policies", href: BASE_PATH + "/policies/" }
   ];
 
   function norm(p) { return p.endsWith("/") ? p : p + "/"; }

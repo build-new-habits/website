@@ -1,0 +1,417 @@
+[
+ {
+  "slug": "privacy",
+  "app": "move",
+  "title": "Privacy Policy",
+  "src": "move_privacy.md",
+  "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_privacy_policy_06dec2026_v16.md",
+  "heading": "Privacy Policy — Alongside: Move",
+  "version": "06 Dec 2026 v16",
+  "toc": [
+   [
+    "the-short-version",
+    "The short version"
+   ],
+   [
+    "1-who-is-responsible-for-your-information",
+    "1. Who is responsible for your information"
+   ],
+   [
+    "2-what-stays-on-your-phone",
+    "2. What stays on your phone"
+   ],
+   [
+    "3-no-account-and-no-server-of-ours",
+    "3. No account, and no server of ours"
+   ],
+   [
+    "4-what-reaches-us-or-companies-that-run-the-app",
+    "4. What reaches us, or companies that run the app"
+   ],
+   [
+    "5-things-you-choose-to-share",
+    "5. Things you choose to share"
+   ],
+   [
+    "6-your-health-answers-and-your-choice",
+    "6. Your health answers, and your choice"
+   ],
+   [
+    "7-how-the-app-uses-what-you-tell-it",
+    "7. How the app uses what you tell it"
+   ],
+   [
+    "8-the-legal-reasons-we-rely-on",
+    "8. The legal reasons we rely on"
+   ],
+   [
+    "9-payments",
+    "9. Payments"
+   ],
+   [
+    "10-how-long-information-is-kept",
+    "10. How long information is kept"
+   ],
+   [
+    "11-your-rights-and-how-to-use-them",
+    "11. Your rights, and how to use them"
+   ],
+   [
+    "12-complaints",
+    "12. Complaints"
+   ],
+   [
+    "13-alongside-is-for-adults",
+    "13. Alongside is for adults"
+   ],
+   [
+    "14-storage-on-your-phone",
+    "14. Storage on your phone"
+   ],
+   [
+    "15-information-that-leaves-the-uk",
+    "15. Information that leaves the UK"
+   ],
+   [
+    "16-keeping-information-safe",
+    "16. Keeping information safe"
+   ],
+   [
+    "17-changes-to-this-policy",
+    "17. Changes to this policy"
+   ],
+   [
+    "what-changed",
+    "What changed"
+   ]
+  ],
+  "pdf": "assets/policies/privacy.pdf",
+  "pdf_kb": 117
+ },
+ {
+  "slug": "terms",
+  "app": "move",
+  "title": "Terms of Service",
+  "src": "move_terms.md",
+  "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_terms_of_service_06dec2026_v13.md",
+  "heading": "Terms of Service — Alongside: Move",
+  "version": "06 Dec 2026 v13",
+  "toc": [
+   [
+    "the-short-version",
+    "The short version"
+   ],
+   [
+    "1-who-we-are",
+    "1. Who we are"
+   ],
+   [
+    "2-what-alongside-is-and-isn-t",
+    "2. What Alongside is, and isn't"
+   ],
+   [
+    "3-who-can-use-alongside",
+    "3. Who can use Alongside"
+   ],
+   [
+    "4-looking-after-yourself",
+    "4. Looking after yourself"
+   ],
+   [
+    "5-your-information-and-your-content",
+    "5. Your information, and your content"
+   ],
+   [
+    "5a-what-you-need",
+    "5A. What you need"
+   ],
+   [
+    "6-free-and-trying-the-plan",
+    "6. Free, and trying the Plan"
+   ],
+   [
+    "7-buying-the-plan",
+    "7. Buying the Plan"
+   ],
+   [
+    "8-community-credits",
+    "8. Community credits"
+   ],
+   [
+    "9-our-content",
+    "9. Our content"
+   ],
+   [
+    "10-if-something-goes-wrong",
+    "10. If something goes wrong"
+   ],
+   [
+    "11-ending",
+    "11. Ending"
+   ],
+   [
+    "12-changes-to-these-terms",
+    "12. Changes to these terms"
+   ],
+   [
+    "13-complaints-and-the-law",
+    "13. Complaints, and the law"
+   ],
+   [
+    "what-changed",
+    "What changed"
+   ]
+  ],
+  "pdf": "assets/policies/terms.pdf",
+  "pdf_kb": 50
+ },
+ {
+  "slug": "safeguarding",
+  "app": "move",
+  "title": "Keeping you safe",
+  "src": "move_safeguarding.md",
+  "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_safeguarding_statement_07dec2026_v1.md",
+  "heading": "Keeping you safe — Alongside: Move",
+  "version": "07 Dec 2026 v1",
+  "toc": [
+   [
+    "if-you-need-help-now",
+    "If you need help now"
+   ],
+   [
+    "what-alongside-is-and-isn-t",
+    "What Alongside is, and isn't"
+   ],
+   [
+    "what-the-app-does-to-help-keep-you-safe",
+    "What the app does to help keep you safe"
+   ],
+   [
+    "what-the-app-deliberately-doesn-t-do",
+    "What the app deliberately doesn't do"
+   ],
+   [
+    "if-you-contact-us-worried-about-yourself-or-someone-else",
+    "If you contact us worried about yourself or someone else"
+   ],
+   [
+    "who-checks-this",
+    "Who checks this"
+   ],
+   [
+    "questions",
+    "Questions"
+   ]
+  ],
+  "pdf": "assets/policies/safeguarding.pdf",
+  "pdf_kb": 39
+ },
+ {
+  "slug": "home/privacy",
+  "app": "home",
+  "title": "Privacy Policy",
+  "src": "home_privacy.md",
+  "from": "Apps/Alongside Home/Compliance (our own route)/2 Public documents/alongside_home_privacy_policy_07dec2026_v1.md",
+  "heading": "Privacy Policy — Alongside: Home",
+  "version": "07 Dec 2026 v1",
+  "toc": [
+   [
+    "the-short-version",
+    "The short version"
+   ],
+   [
+    "1-who-we-are",
+    "1. Who we are"
+   ],
+   [
+    "2-two-ways-to-use-home",
+    "2. Two ways to use Home"
+   ],
+   [
+    "3-what-home-keeps-and-why",
+    "3. What Home keeps, and why"
+   ],
+   [
+    "4-our-lawful-basis",
+    "4. Our lawful basis"
+   ],
+   [
+    "5-who-else-handles-your-information",
+    "5. Who else handles your information"
+   ],
+   [
+    "6-who-in-your-household-sees-what",
+    "6. Who in your household sees what"
+   ],
+   [
+    "7-how-long-we-keep-it",
+    "7. How long we keep it"
+   ],
+   [
+    "8-your-rights",
+    "8. Your rights"
+   ],
+   [
+    "9-keeping-it-safe",
+    "9. Keeping it safe"
+   ],
+   [
+    "10-age",
+    "10. Age"
+   ],
+   [
+    "11-cookies-and-storage",
+    "11. Cookies and storage"
+   ],
+   [
+    "12-complaints",
+    "12. Complaints"
+   ],
+   [
+    "13-changes-to-this-policy",
+    "13. Changes to this policy"
+   ],
+   [
+    "what-changed",
+    "What changed"
+   ]
+  ],
+  "pdf": "assets/policies/home-privacy.pdf",
+  "pdf_kb": 62
+ },
+ {
+  "slug": "home/terms",
+  "app": "home",
+  "title": "Terms of Service",
+  "src": "home_terms.md",
+  "from": "Apps/Alongside Home/Compliance (our own route)/2 Public documents/alongside_home_terms_of_service_07dec2026_v1.md",
+  "heading": "Terms of Service — Alongside: Home",
+  "version": "07 Dec 2026 v1",
+  "toc": [
+   [
+    "the-short-version",
+    "The short version"
+   ],
+   [
+    "1-who-we-are",
+    "1. Who we are"
+   ],
+   [
+    "2-what-home-is-and-isn-t",
+    "2. What Home is, and isn't"
+   ],
+   [
+    "3-who-can-use-home",
+    "3. Who can use Home"
+   ],
+   [
+    "4-your-account-and-your-household",
+    "4. Your account and your household"
+   ],
+   [
+    "5-your-information-and-your-content",
+    "5. Your information, and your content"
+   ],
+   [
+    "5a-what-you-need",
+    "5A. What you need"
+   ],
+   [
+    "6-free-and-hearth",
+    "6. Free and Hearth"
+   ],
+   [
+    "7-using-home-fairly",
+    "7. Using Home fairly"
+   ],
+   [
+    "8-our-content",
+    "8. Our content"
+   ],
+   [
+    "9-if-something-goes-wrong",
+    "9. If something goes wrong"
+   ],
+   [
+    "10-ending",
+    "10. Ending"
+   ],
+   [
+    "11-changes-to-these-terms",
+    "11. Changes to these terms"
+   ],
+   [
+    "12-complaints-and-the-law",
+    "12. Complaints, and the law"
+   ],
+   [
+    "what-changed",
+    "What changed"
+   ]
+  ],
+  "pdf": "assets/policies/home-terms.pdf",
+  "pdf_kb": 46
+ },
+ {
+  "slug": "home/safeguarding",
+  "app": "home",
+  "title": "Keeping you safe",
+  "src": "home_safeguarding.md",
+  "from": "Apps/Alongside Home/Compliance (our own route)/2 Public documents/alongside_home_safeguarding_statement_07dec2026_v1.md",
+  "heading": "Keeping you safe — Alongside: Home",
+  "version": "07 Dec 2026 v1",
+  "toc": [
+   [
+    "if-you-need-help-now",
+    "If you need help now"
+   ],
+   [
+    "how-home-is-designed",
+    "How Home is designed"
+   ],
+   [
+    "if-you-contact-us-worried-about-yourself-or-someone-else",
+    "If you contact us worried about yourself or someone else"
+   ],
+   [
+    "questions",
+    "Questions"
+   ]
+  ],
+  "pdf": "assets/policies/home-safeguarding.pdf",
+  "pdf_kb": 35
+ },
+ {
+  "slug": "complaints",
+  "app": "family",
+  "title": "How to complain",
+  "src": "complaints.md",
+  "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/bnh_complaints_07dec2026_v1.md",
+  "heading": "How to complain — Build New Habits",
+  "version": "07 Dec 2026 v1",
+  "toc": [
+   [
+    "how-to-complain",
+    "How to complain"
+   ],
+   [
+    "what-happens-next",
+    "What happens next"
+   ],
+   [
+    "complaints-about-your-information",
+    "Complaints about your information"
+   ],
+   [
+    "what-we-keep",
+    "What we keep"
+   ],
+   [
+    "who-we-are",
+    "Who we are"
+   ]
+  ],
+  "pdf": "assets/policies/complaints.pdf",
+  "pdf_kb": 30
+ }
+]
