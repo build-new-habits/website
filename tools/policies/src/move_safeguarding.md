@@ -17,7 +17,7 @@ The same list is in the app at the foot of Wellbeing, on the journal screen and 
 
 ## What Alongside is, and isn't
 
-Alongside is an everyday fitness app. It plans round areas you tell it are sore, by leaving out movements that load them. It doesn't diagnose, treat or monitor any illness, injury or condition. If you have a medical condition, or anything is persisting, getting worse or hurting, stop and speak to a GP, physio or other medical professional.
+Alongside is an everyday fitness app. It plans round areas you tell it are sore, by leaving out movements that load them. It isn't a medical device: it won't tell you what's wrong, it doesn't treat any illness, injury or condition, and it doesn't keep watch over your health. If you have a medical condition, or anything is persisting, getting worse or hurting, stop and speak to a GP, physio or other medical professional.
 
 Alongside isn't a crisis service, and it doesn't pretend to be.
 
@@ -40,7 +40,7 @@ Because your journal stays private and nobody reads it, **the app can't notice i
 
 ## If you contact us worried about yourself or someone else
 
-You can email us at hello@buildnewhabits.co.uk. Graeme reads every email himself. We aim to reply within one working day, but we're not a monitored service, so please use the numbers at the top of this page if you need help now.
+You can email us at hello@buildnewhabits.co.uk. Graeme reads every email himself. We aim to reply within one working day, but nobody watches this inbox around the clock, so please use the numbers at the top of this page if you need help now.
 
 If you email us:
 

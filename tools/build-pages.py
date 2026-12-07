@@ -6,7 +6,7 @@
 #   a branded PDF to download, linked from the website for Move and Home).
 #   Each policy's body comes from tools/build-policies.py (tools/policies/);
 #   this wraps it in the family page at /privacy/, /terms/, /safeguarding/
-#   (Move), /home/privacy/, /home/terms/, /home/safeguarding/ (Home) and
+#   (Move), /home/privacy/, /home/terms/ (Home; no safeguarding page, Graeme 7 Dec) and
 #   /complaints/ (both), and writes /policies/, which lists them all. Every
 #   footer links to Policies. CSS v8.
 #

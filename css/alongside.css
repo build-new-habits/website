@@ -1,5 +1,7 @@
 /* css/alongside.css
- * 07 Dec 2026 v8
+ * 07 Dec 2026 v9
+ *
+ * v9 - A policy's boxed note is .policy-note (an aside), not a blockquote.
  *
  * v8 - The policies (Graeme, 7 Dec: every policy on the website, with a
  *   branded PDF to download): .policy pages (contents list, version line,
@@ -341,8 +343,8 @@ button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);
 .policy .prose{max-width:46rem}
 .policy .prose h3{font-weight:600;font-size:1.125rem;margin-top:8px}
 .policy .prose ol{margin:0;padding-left:22px;display:grid;gap:8px}
-.policy .prose blockquote{margin:0;padding:16px 20px;border-left:4px solid var(--accent);background:var(--tint);border-radius:0 12px 12px 0}
-.policy .prose blockquote p{margin:0}
+.policy .prose .policy-note{display:block;margin:0;padding:16px 20px;border-left:4px solid var(--accent);background:var(--tint);border-radius:0 12px 12px 0}
+.policy .prose .policy-note p{margin:0}
 .policy .prose .scroll table{min-width:520px}
 .policy .prose a{color:var(--accent)}
 .policy .version{font-weight:600;color:var(--ink-2)}

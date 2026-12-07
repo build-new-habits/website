@@ -14,7 +14,7 @@ buildnewhabits.co.uk (CNAME). **Anything merged to `main` goes live.**
 | `/home/…` | Alongside: Home: overview, How it works (six situations), Free and Hearth | `tools/build-pages.py` |
 | `/about/`, `/accessibility/` | The family's About and accessibility statement | `tools/build-pages.py` |
 | `/move/`, `/move/how-it-works/` | Alongside: Move's pages | Hand-written, `css/main.css`, `js/site.js` |
-| `/policies/`, `/privacy/`, `/terms/`, `/safeguarding/`, `/home/privacy/`, `/home/terms/`, `/home/safeguarding/`, `/complaints/` | Every policy for Move and Home, each with a PDF in `assets/policies/` | Words in BNH-Files; `tools/policies/sync.py`, then `tools/build-policies.py`, then `tools/build-pages.py` |
+| `/policies/`, `/privacy/`, `/terms/`, `/safeguarding/`, `/home/privacy/`, `/home/terms/`, `/complaints/` | Every policy for Move and Home, each with a PDF in `assets/policies/` | Words in BNH-Files; `tools/policies/sync.py`, then `tools/build-policies.py`, then `tools/build-pages.py` |
 | `/edit-plan/` | Move's physio link page (not in the menu) | Hand-written |
 | Retired pages (`/how-it-works/`, `/who-its-for/`, …) | Send old links on | Hand-written |
 

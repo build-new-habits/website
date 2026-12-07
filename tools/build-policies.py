@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # tools/build-policies.py
-# 07 Dec 2026 v1
+# 07 Dec 2026 v2
+#
+# v2 - Curly quotes (paired, so a short defined term reads as one), and
+#   boxed notes as <aside class="policy-note">, not <blockquote>, as the
+#   website check asks (verify-website, test 2). Home's safeguarding
+#   statement is not published (Graeme, 7 Dec: Home holds no health or
+#   safeguarding information).
 #
 # v1 - The policies, from tools/policies/src/ (copied from BNH-Files by
 #   tools/policies/sync.py), as two things each:
@@ -49,7 +55,14 @@ def split(md_text):
     return title, version, "\n".join(body).strip() + "\n"
 
 def to_html(body_md, for_pdf=False):
-    h = markdown.markdown(body_md, extensions=["tables", "sane_lists"], output_format="html")
+    # Curly quotes, paired as they open and close (smarty, quotes only), so a
+    # short defined term ("we", "Bad") reads as one; and a boxed note is an
+    # <aside class="policy-note">, never a <blockquote>: nothing on the site
+    # is presented as someone's words (verify-website, test 2).
+    h = markdown.markdown(body_md, extensions=["tables", "sane_lists", "smarty"],
+                          extension_configs={"smarty": {"smart_dashes": False, "smart_ellipses": False, "smart_angled_quotes": False}},
+                          output_format="html")
+    h = h.replace("<blockquote>", '<aside class="policy-note">').replace("</blockquote>", "</aside>")
     # Headings get ids for the contents list and links.
     toc, seen = [], set()
     def hid(m):
@@ -100,7 +113,7 @@ p,li{orphans:3;widows:3}
 ul,ol{padding-left:16pt}
 li{margin:2pt 0}
 a{color:%(accent)s}
-blockquote{margin:10pt 0;padding:8pt 12pt;border-left:3pt solid %(accent)s;background:%(tint)s}
+.policy-note{display:block;margin:10pt 0;padding:8pt 12pt;border-left:3pt solid %(accent)s;background:%(tint)s}
 table{border-collapse:collapse;width:100%%;margin:8pt 0;font-size:9.5pt}
 th,td{text-align:left;vertical-align:top;border:0.75pt solid #CBD5E1;padding:5pt 6pt}
 thead th{background:%(tint)s}

@@ -86,7 +86,7 @@
    ]
   ],
   "pdf": "assets/policies/privacy.pdf",
-  "pdf_kb": 117
+  "pdf_kb": 118
  },
  {
   "slug": "terms",
@@ -107,7 +107,7 @@
    ],
    [
     "2-what-alongside-is-and-isn-t",
-    "2. What Alongside is, and isn't"
+    "2. What Alongside is, and isn&rsquo;t"
    ],
    [
     "3-who-can-use-alongside",
@@ -180,7 +180,7 @@
    ],
    [
     "what-alongside-is-and-isn-t",
-    "What Alongside is, and isn't"
+    "What Alongside is, and isn&rsquo;t"
    ],
    [
     "what-the-app-does-to-help-keep-you-safe",
@@ -188,7 +188,7 @@
    ],
    [
     "what-the-app-deliberately-doesn-t-do",
-    "What the app deliberately doesn't do"
+    "What the app deliberately doesn&rsquo;t do"
    ],
    [
     "if-you-contact-us-worried-about-yourself-or-someone-else",
@@ -298,7 +298,7 @@
    ],
    [
     "2-what-home-is-and-isn-t",
-    "2. What Home is, and isn't"
+    "2. What Home is, and isn&rsquo;t"
    ],
    [
     "3-who-can-use-home",
@@ -351,35 +351,6 @@
   ],
   "pdf": "assets/policies/home-terms.pdf",
   "pdf_kb": 46
- },
- {
-  "slug": "home/safeguarding",
-  "app": "home",
-  "title": "Keeping you safe",
-  "src": "home_safeguarding.md",
-  "from": "Apps/Alongside Home/Compliance (our own route)/2 Public documents/alongside_home_safeguarding_statement_07dec2026_v1.md",
-  "heading": "Keeping you safe — Alongside: Home",
-  "version": "07 Dec 2026 v1",
-  "toc": [
-   [
-    "if-you-need-help-now",
-    "If you need help now"
-   ],
-   [
-    "how-home-is-designed",
-    "How Home is designed"
-   ],
-   [
-    "if-you-contact-us-worried-about-yourself-or-someone-else",
-    "If you contact us worried about yourself or someone else"
-   ],
-   [
-    "questions",
-    "Questions"
-   ]
-  ],
-  "pdf": "assets/policies/home-safeguarding.pdf",
-  "pdf_kb": 35
  },
  {
   "slug": "complaints",

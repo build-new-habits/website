@@ -29,7 +29,7 @@ Alongside: Move is an everyday fitness app. It suggests movement sessions and ad
 
 > **Alongside is for everyday fitness.** It plans round areas you tell it are sore, by leaving out movements that load them. It isn't designed around medical conditions. If you have a medical condition, or anything is persisting, getting worse or hurting, stop and speak to a GP, physio or other medical professional.
 
-Alongside isn't a medical service or a medical device. It doesn't diagnose, treat or monitor any illness, injury or condition, and its suggestions are general. It isn't a crisis service.
+Alongside isn't a medical service or a medical device. It won't tell you what's wrong, it doesn't treat any illness, injury or condition, and it doesn't keep watch over your health. Its suggestions are general. It isn't a crisis service.
 
 It isn't designed for conditions where a professional needs to judge what's right for you, including ME/CFS, long COVID, Ehlers-Danlos syndromes and hypermobility spectrum disorders, and pain that isn't under control. If that's you, please get guidance from a specialist team or an exercise professional.
 
