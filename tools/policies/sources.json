@@ -1,6 +1,6 @@
 [
-  {"slug": "privacy",           "app": "move", "title": "Privacy Policy",   "src": "move_privacy.md",      "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_privacy_policy_06dec2026_v16.md"},
-  {"slug": "terms",             "app": "move", "title": "Terms of Service", "src": "move_terms.md",        "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_terms_of_service_06dec2026_v13.md"},
+  {"slug": "privacy",           "app": "move", "title": "Privacy Policy",   "src": "move_privacy.md",      "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_privacy_policy_07dec2026_v1.md"},
+  {"slug": "terms",             "app": "move", "title": "Terms of Service", "src": "move_terms.md",        "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_terms_of_service_07dec2026_v1.md"},
   {"slug": "safeguarding",      "app": "move", "title": "Keeping you safe", "src": "move_safeguarding.md", "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_safeguarding_statement_07dec2026_v1.md"},
   {"slug": "home/privacy",      "app": "home", "title": "Privacy Policy",   "src": "home_privacy.md",      "from": "Apps/Alongside Home/Compliance (our own route)/2 Public documents/alongside_home_privacy_policy_07dec2026_v1.md"},
   {"slug": "home/terms",        "app": "home", "title": "Terms of Service", "src": "home_terms.md",        "from": "Apps/Alongside Home/Compliance (our own route)/2 Public documents/alongside_home_terms_of_service_07dec2026_v1.md"},

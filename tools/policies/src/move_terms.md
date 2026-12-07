@@ -1,6 +1,6 @@
 # Terms of Service — Alongside: Move
 
-**06 Dec 2026 v13**
+**07 Dec 2026 v1**
 
 These terms are the agreement between you and us for using Alongside: Move. Please read them with our Privacy Policy. Nothing in them takes away your legal rights as a consumer.
 
@@ -116,4 +116,4 @@ These terms are under the law of England and Wales. You can bring a claim in the
 
 ---
 
-*Build New Habits · Alongside: Move · Terms of Service · 06 Dec 2026 v13 · the "before accounts" version, from 29 Nov 2026 v12 (the launch version, kept for the one review)*
+*Build New Habits · Alongside: Move · Terms of Service · 07 Dec 2026 v1 (internal draft v13) · the "before accounts" version, from 29 Nov 2026 v12 (the launch version, kept for the one review)*

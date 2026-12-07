@@ -1,6 +1,6 @@
 # Privacy Policy — Alongside: Move
 
-**06 Dec 2026 v16**
+**07 Dec 2026 v1**
 
 | | |
 |---|---|
@@ -244,4 +244,4 @@ The app's "policy has changed" screen shows these, newest last.
 
 ---
 
-*Build New Habits · Alongside: Move · Privacy Policy · 06 Dec 2026 v16 · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
+*Build New Habits · Alongside: Move · Privacy Policy · 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
