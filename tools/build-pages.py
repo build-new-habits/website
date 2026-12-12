@@ -299,7 +299,7 @@ HOME = f"""
   <div class="wrap">
     <div class="head rise"><h2 id="price-h" class="display l">Free, or Hearth</h2><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
     {table("What each one includes", [
-      ("Price", "£0, always. No ads.", "£3.99 a month or £34.99 a year, for the whole household. Try it free for 14 days."),
+      ("Price", "£0, always. No ads.", "£3.99 a month or £29.99 a year, for the whole household. Your first month is free."),
       ("Plan dinners for the next seven days", True, True),
       ("Plan every meal, weeks ahead", False, True),
       ("A shopping list built from your plan, minus what you have", True, True),
@@ -407,7 +407,7 @@ for i, s in enumerate(SITS):
         {said("../../../", s["slug"] + "_hearth", "hearth")}
       </details>
       {table("What each one does", s["rows"], narrow=True, first="What it does")}
-      <p><strong>Hearth:</strong> £3.99 a month, or £34.99 a year for the whole household. <a href="../../free-and-hearth/">Compare everything</a></p>
+      <p><strong>Hearth:</strong> £3.99 a month, or £29.99 a year for the whole household. First month free. <a href="../../free-and-hearth/">Compare everything</a></p>
     </div>
   </div>
   {pager}
@@ -422,7 +422,7 @@ PLANS = f"""
   <div class="head rise"><h1 class="display xl" tabindex="-1">Free and Hearth</h1><p class="lead">Free helps with today. Hearth helps with the bigger picture: the whole week, the year ahead, and everyone in the house.</p></div>
   <div class="grid3 rise" style="margin-bottom:40px">
     <div class="price"><h2 class="h">Free</h2><p class="amt">£0</p><p class="small">Always. This week’s dinners, the shopping list, today’s jobs.</p></div>
-    <div class="price main"><h2 class="h">Hearth</h2><p class="amt">£3.99 <span>a month</span></p><p class="small">or £34.99 a year: one price for the whole household. 14 days to try it first.</p></div>
+    <div class="price main"><h2 class="h">Hearth</h2><p class="amt">£3.99 <span>a month</span></p><p class="small">or £29.99 a year: one price for the whole household. Your first month is free.</p></div>
     <div class="price founder"><h2 class="h">Founder price</h2><p class="amt">£29.99 <span>a year</span></p><p class="small">For the first households, kept for as long as you stay. Dates to be announced.</p></div>
   </div>
   {table("What Free and Hearth include", [
@@ -449,7 +449,7 @@ PLANS = f"""
 </div>
 """
 write("home/free-and-hearth", page("home/free-and-hearth/index.html", title="Free and Hearth | Alongside: Home",
-    description="What Alongside: Home's Free and Hearth include. Hearth is £3.99 a month or £34.99 a year for the whole household.",
+    description="What Alongside: Home's Free and Hearth include. Hearth is £3.99 a month or £29.99 a year for the whole household, first month free.",
     brand="home", area="home", sub="plans", body=PLANS, note="Home: Free and Hearth (website concept v1). Prices are js/data/hearth.js in Home-OS."))
 
 # ===================================================================== About
