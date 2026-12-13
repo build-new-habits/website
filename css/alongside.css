@@ -1,5 +1,7 @@
 /* css/alongside.css
- * 07 Dec 2026 v9
+ * 13 Dec 2026 v10
+ *
+ * v10 - Home help guides: steps with pictures, a print sheet.
  *
  * v9 - A policy's boxed note is .policy-note (an aside), not a blockquote.
  *
@@ -360,3 +362,21 @@ button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);
 .pol-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .pol-card li a.doc{font-weight:600;color:var(--ink)}
 .pol-card li .small{display:block}
+
+/* ---- v10: Home help guides (13 Dec 2026) ---- */
+.guide-steps { display: grid; gap: 32px; padding-left: 1.5rem; margin: 16px 0 32px; }
+.guide-step p { margin: 0 0 12px; }
+.guide-step .phone { max-width: 280px; }
+.guide-video { max-width: 320px; margin: 24px 0; }
+.guide-actions { margin: 24px 0; gap: 12px; flex-wrap: wrap; }
+.guide-cat { margin: 32px 0; }
+.guide-list li { margin: 8px 0; }
+@media print {
+  header, .appbar, footer, .guide-video, .guide-video-note, .guide-actions, .skip { display: none !important; }
+  body { background: #fff; color: #000; }
+  .guide-steps { gap: 16px; }
+  .guide-step { break-inside: avoid; }
+  .guide-step .phone { max-width: 180px; box-shadow: none; }
+  a { color: #000; }
+}
+.guide-back { margin-top: 24px; }

@@ -1,0 +1,87 @@
+{
+  "hard-day": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "start": {
+    "secs": 19,
+    "steps": 2,
+    "sound": false
+  },
+  "plan-week": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "plan-one": {
+    "secs": 34,
+    "steps": 5,
+    "sound": false
+  },
+  "cook-ahead": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "make-week": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "find-recipe": {
+    "secs": 29,
+    "steps": 4,
+    "sound": false
+  },
+  "write-recipe": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "shop-list": {
+    "secs": 37,
+    "steps": 3,
+    "sound": false
+  },
+  "have-it": {
+    "secs": 37,
+    "steps": 3,
+    "sound": false
+  },
+  "christmas-list": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "send-list": {
+    "secs": 19,
+    "steps": 2,
+    "sound": false
+  },
+  "upkeep-setup": {
+    "secs": 35,
+    "steps": 5,
+    "sound": false
+  },
+  "clean-room": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "move-job": {
+    "secs": 24,
+    "steps": 3,
+    "sound": false
+  },
+  "text-size": {
+    "secs": 19,
+    "steps": 2,
+    "sound": false
+  },
+  "household": {
+    "secs": 19,
+    "steps": 2,
+    "sound": false
+  }
+}
