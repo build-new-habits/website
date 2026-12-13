@@ -1,0 +1,298 @@
+{
+ "voice": "Digital Pedagogy Coach V3 (Graeme’s cloned voice, ElevenLabs wK1UNMiLpHHNSE1y5H2f)",
+ "model": "eleven_multilingual_v2",
+ "written": "2026-12-13",
+ "guides": {
+  "plan-week": {
+   "segments": [
+    "How do I plan this week’s dinners?",
+    "First, tap Plan at the bottom.",
+    "Next, tap Fill open dinners. You get an idea for each open dinner.",
+    "Last, change any idea you don’t fancy with Another. Then keep the rest.",
+    "That’s it. Every open dinner this week has an idea. Keep the ones you like; the shopping list fills itself."
+   ],
+   "starts": [
+    0,
+    2.043,
+    4.168,
+    8.882,
+    13.154
+   ],
+   "duration": 19.17
+  },
+  "hard-day": {
+   "segments": [
+    "How do I have a lighter day in Upkeep, when I’m having a hard day?",
+    "First, tap Upkeep, at the bottom of the screen.",
+    "Next, under “Today feels”, tap Low.",
+    "Then, under “Minutes”, tap fifteen. Today shrinks to fit.",
+    "That’s it. Today is smaller, and the cleaning that keeps you healthy still gets done. Stopping partway still counts."
+   ],
+   "starts": [
+    0,
+    3.286,
+    5.654,
+    7.941,
+    11.331
+   ],
+   "duration": 17.97
+  },
+  "start": {
+   "segments": [
+    "How do I start?",
+    "First, tap Today at the bottom.",
+    "Last, tap Show me how this works. It takes about a minute.",
+    "That’s it. You’ll have seen the four parts of the app, and you can come back to this any time."
+   ],
+   "starts": [
+    0,
+    1.265,
+    2.984,
+    6.327
+   ],
+   "duration": 10.71
+  },
+  "plan-one": {
+   "segments": [
+    "How do I put one dinner on a day?",
+    "First, tap Plan at the bottom.",
+    "Next, tap the day you want along the top, for example Monday.",
+    "Then, tap Add dinner.",
+    "After that, tap Meal from recipes.",
+    "Last, search or scroll, then tap the recipe you want. Back here, Next: tomorrow goes straight on to the next day.",
+    "That’s it. That dinner is on the day, and what it needs is on your shopping list."
+   ],
+   "starts": [
+    0,
+    1.683,
+    3.1,
+    6.397,
+    7.663,
+    9.659,
+    16.091
+   ],
+   "duration": 20.19
+  },
+  "cook-ahead": {
+   "segments": [
+    "How do I cook today and eat it another day?",
+    "First, open the recipe. You can find it in Kitchen, then Community library or Your meals.",
+    "Next, tap Make it.",
+    "Last, choose the day you make it. Then choose when you eat it: the same day, another day, or Making it, not eating it as a meal. Tap Save.",
+    "That’s it. It’s on “To make” for the day you cook, and on the plan as leftovers for the day you eat it."
+   ],
+   "starts": [
+    0,
+    2.717,
+    7.918,
+    9.543,
+    17.52
+   ],
+   "duration": 22.6
+  },
+  "make-week": {
+   "segments": [
+    "How do I make something this week, day not decided?",
+    "First, on the recipe, tap Make it.",
+    "Next, choose This week, not sure which day, then Save.",
+    "Last, when you know the day, open Plan and tap Choose a day beside it.",
+    "That’s it. It sits under “To make this week, no day yet” on the Plan until you choose a day."
+   ],
+   "starts": [
+    0,
+    2.543,
+    4.319,
+    7.279,
+    10.693
+   ],
+   "duration": 15.6
+  },
+  "find-recipe": {
+   "segments": [
+    "How do I find a recipe?",
+    "First, tap Kitchen at the bottom.",
+    "Next, tap Community library.",
+    "Then, choose a kind of food, for example Dinners or Baking and treats. Or type in the search box.",
+    "Last, choose a type to narrow it down, then open a recipe.",
+    "That’s it. Back from a recipe takes you to the same search, so you can pick another."
+   ],
+   "starts": [
+    0,
+    1.614,
+    3.738,
+    5.608,
+    11.633,
+    14.768
+   ],
+   "duration": 19.07
+  },
+  "write-recipe": {
+   "segments": [
+    "How do I add my own recipe?",
+    "First, tap Kitchen at the bottom.",
+    "Next, tap Your meals.",
+    "Last, tap Write your own. If it’s on a website, tap Import a recipe instead.",
+    "That’s it. Your recipe is in Your recipes, ready to plan."
+   ],
+   "starts": [
+    0,
+    1.66,
+    3.46,
+    5.155,
+    9.195
+   ],
+   "duration": 12.9
+  },
+  "shop-list": {
+   "segments": [
+    "Where’s my shopping list?",
+    "First, tap Shop at the bottom.",
+    "Now, this is To buy. Tick each thing as it goes in the basket.",
+    "Last, when you’re finished, tap Done shopping. What you bought goes into the pantry.",
+    "That’s it. Everything your plan needs is here, in packs you can buy. Tick things as they go in the basket."
+   ],
+   "starts": [
+    0,
+    1.718,
+    3.576,
+    7.558,
+    12.016
+   ],
+   "duration": 17.92
+  },
+  "have-it": {
+   "segments": [
+    "What if I already have something?",
+    "First, tap Shop at the bottom.",
+    "Next, tap I have some of these.",
+    "Last, tap Have it on anything you already have. Tap I have some of these again when you’re done.",
+    "That’s it. Things you have come off the list and stay in the pantry."
+   ],
+   "starts": [
+    0,
+    1.881,
+    3.622,
+    6.072,
+    10.925
+   ],
+   "duration": 14.24
+  },
+  "christmas-list": {
+   "segments": [
+    "How do I make a list for Christmas?",
+    "First, tap Plan at the bottom.",
+    "Next, tap Lists.",
+    "Last, tap New list, then Christmas, then Start the list.",
+    "That’s it. Type each dish on its own line. If it matches a recipe, you’ll be offered the recipe, so its shopping and nutrition come with it."
+   ],
+   "starts": [
+    0,
+    1.649,
+    3.46,
+    4.969,
+    8.673
+   ],
+   "duration": 16.3
+  },
+  "send-list": {
+   "segments": [
+    "How do I send a list to family?",
+    "First, open the list from Plan, then Lists.",
+    "Last, tap Send, beside the list’s name.",
+    "That’s it. Your phone’s share menu opens. Choose who to send it to. If your phone has no share menu, the list is copied, ready to paste."
+   ],
+   "starts": [
+    0,
+    2.229,
+    4.632,
+    7.001
+   ],
+   "duration": 14.16
+  },
+  "upkeep-setup": {
+   "segments": [
+    "How do I set up Upkeep?",
+    "First, tap Upkeep at the bottom.",
+    "Next, tap Set up my home.",
+    "Then, choose where you live: A house, A flat or A shared house. Then choose about how long a day.",
+    "After that, tap Next, when did you last.",
+    "Last, answer what you can. Not sure is fine. Then tap Set up my jobs.",
+    "That’s it. Your jobs are set up. Each day, Upkeep shows the ones that fit."
+   ],
+   "starts": [
+    0,
+    1.347,
+    2.926,
+    4.47,
+    9.659,
+    12.237,
+    16.243
+   ],
+   "duration": 19.91
+  },
+  "clean-room": {
+   "segments": [
+    "How do I clean one room?",
+    "First, tap Upkeep at the bottom.",
+    "Next, under Rooms, tap the room, for example Bathroom.",
+    "Last, choose a job. On Upkeep’s Today, a job’s name opens Do it with me: one step at a time.",
+    "That’s it. Every job in that room is listed, with how often it comes round. Do it with me shows one step at a time."
+   ],
+   "starts": [
+    0,
+    1.486,
+    3.297,
+    5.991,
+    11.54
+   ],
+   "duration": 17.87
+  },
+  "move-job": {
+   "segments": [
+    "How do I move a job to another day?",
+    "First, tap Upkeep at the bottom.",
+    "Next, tap The week.",
+    "Last, open a day, then tap Move to another day beside a job.",
+    "That’s it. The job is on the day you chose. On Hearth the week is spread for you, so no day is heavy."
+   ],
+   "starts": [
+    0,
+    2.171,
+    4.447,
+    5.817,
+    9.137
+   ],
+   "duration": 14.65
+  },
+  "text-size": {
+   "segments": [
+    "How do I make the text bigger?",
+    "First, tap Settings, at the top of the screen.",
+    "Last, at the top, under Text size, tap Large or Largest.",
+    "That’s it. Every screen uses your size. There’s also a theme, high contrast and an easier-to-read font."
+   ],
+   "starts": [
+    0,
+    1.579,
+    3.843,
+    7.396
+   ],
+   "duration": 13.56
+  },
+  "household": {
+   "segments": [
+    "How do I add someone who eats with us?",
+    "First, tap Settings, at the top of the screen.",
+    "Last, tap Add someone who eats with you.",
+    "That’s it. Meals and the shopping list now count them."
+   ],
+   "starts": [
+    0,
+    2.101,
+    4.737,
+    6.676
+   ],
+   "duration": 9.56
+  }
+ }
+}

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 13 Dec 2026 v12
+# 13 Dec 2026 v13
+#
+# v13 - Home help videos have a voice: Graeme's cloned voice reads each
+#   guide (tools/home-guides/narration/). When lengths.json says sound, the
+#   video isn't muted, its label says so, the "No sound yet" note goes, and
+#   what the voice says is under the video and as a transcript to download.
 #
 # v12 - Home help: How do I…? and one page per guide, with a picture per
 #   step, a captioned video and a print sheet (Move's how-to spec). Words
@@ -62,7 +67,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "07 Dec 2026"
-CSS_V = 9
+CSS_V = 10
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -481,13 +486,23 @@ def guide_page(g):
         steps += f'<li class="guide-step"><p>{bold(st["say"])}</p>{fig}</li>'
     vid = ""
     if g["id"] in HG_LEN:
-        secs = HG_LEN[g["id"]]["secs"]
-        vid = (f'<figure class="screen guide-video"><div class="vid"><video controls muted playsinline preload="none" '
-               f'poster="{up}assets/video/home/help/{g["id"]}_poster.webp" width="720" height="1558" '
-               f'aria-label="A {secs}-second video of these steps in the app, with captions and no sound" aria-describedby="guide-steps">'
-               f'<source src="{up}assets/video/home/help/{g["id"]}.mp4" type="video/mp4">'
-               f'<track kind="captions" src="{up}assets/video/home/help/{g["id"]}.vtt" srclang="en" label="English"></video></div>'
-               f'</figure><p class="small guide-video-note">No sound yet. The captions say each step.</p>')
+        L = HG_LEN[g["id"]]
+        secs, sound, said = L["secs"], L.get("sound", False), L.get("transcript") or []
+        src = f"{up}assets/video/home/help/{g['id']}"
+        what = "a voice reading each step, and captions" if sound else "captions and no sound"
+        vid = (f'<figure class="screen guide-video"><div class="vid"><video controls{"" if sound else " muted"} playsinline preload="none" '
+               f'poster="{src}_poster.webp" width="720" height="1558" '
+               f'aria-label="A {secs}-second video of these steps in the app, with {what}" aria-describedby="guide-steps">'
+               f'<source src="{src}.mp4" type="video/mp4">'
+               f'<track kind="captions" src="{src}.vtt" srclang="en" label="English"></video></div></figure>')
+        if sound and said:
+            (ROOT / f"assets/video/home/help/{g['id']}.txt").write_text(
+                f"{plain(g['title'])}\nWhat the voice says in the video, in order.\n\n" + "\n\n".join(said) + "\n", encoding="utf-8")
+            vid += ('<details class="steps guide-said"><summary>Read what the voice says</summary><div class="prose">'
+                    + "".join(f"<p>{esc(t)}</p>" for t in said)
+                    + f'<p class="small"><a href="{src}.txt" download>Download it (text)</a></p></div></details>')
+        elif not sound:
+            vid += '<p class="small guide-video-note">No sound yet. The captions say each step.</p>'
     others = "".join(f'<li><a href="../{o}/">{esc(HG_BY[o]["title"])}</a></li>' for o in g["notQuite"] if o in HG_BY)
     tier = '<p class="small">Part of Hearth.</p>' if g["hearth"] else ""
     body = f"""
