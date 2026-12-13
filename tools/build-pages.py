@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 07 Dec 2026 v11
+# 13 Dec 2026 v12
+#
+# v12 - Home help: How do I…? and one page per guide, with a picture per
+#   step, a captioned video and a print sheet (Move's how-to spec). Words
+#   from Home-OS js/data/guides.js via tools/home-guides/guides.json.
 #
 # v11 - The policies (Graeme, 7 Dec 2026: every policy on the website, with
 #   a branded PDF to download, linked from the website for Move and Home).
@@ -58,7 +62,7 @@ import os, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "07 Dec 2026"
-CSS_V = "8"
+CSS_V = 9
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
 
@@ -85,7 +89,7 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
     navhtml = "".join(f'<a href="{h}" class="{c}"{" aria-current=\"page\"" if area == k else ""}>{t}</a>' for k, h, t, c in nav)
     appbar = ""
     if brand == "home":
-        subs = [("overview", f"{up}home/", "Overview"), ("how", f"{up}home/how-it-works/", "How it works"), ("plans", f"{up}home/free-and-hearth/", "Free and Hearth")]
+        subs = [("overview", f"{up}home/", "Overview"), ("how", f"{up}home/how-it-works/", "How it works"), ("plans", f"{up}home/free-and-hearth/", "Free and Hearth"), ("help", f"{up}home/help/", "Help")]
         links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if sub == k else ""}>{t}</a>' for k, h, t in subs)
         appbar = f'<nav class="appbar" aria-label="Alongside: Home"><div class="wrap"><span class="name">Alongside: Home</span>{links}<a class="btn primary pill try" href="{HOME_APP}">Try the app</a></div></nav>'
     return f"""<!DOCTYPE html>
@@ -451,6 +455,79 @@ PLANS = f"""
 write("home/free-and-hearth", page("home/free-and-hearth/index.html", title="Free and Hearth | Alongside: Home",
     description="What Alongside: Home's Free and Hearth include. Hearth is £3.99 a month or £29.99 a year for the whole household, first month free.",
     brand="home", area="home", sub="plans", body=PLANS, note="Home: Free and Hearth (website concept v1). Prices are js/data/hearth.js in Home-OS."))
+
+# ================================================================ Home help
+# v12 (13 Dec 2026): how-to guides, as Move's spec (§2.4, §4, §5). The words
+# come from Home-OS js/data/guides.js through scripts/record_guides.mjs,
+# which also takes one picture per step and records each guide's video
+# from the real app. Edit guides there, then re-run that script and this.
+import re as _re
+HG = __import__("json").loads((ROOT / "tools/home-guides/guides.json").read_text())
+HG_LEN = __import__("json").loads((ROOT / "assets/video/home/help/lengths.json").read_text())
+HG_BY = {g["id"]: g for g in HG["guides"]}
+
+def bold(t):
+    return _re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
+
+def plain(t): return t.replace("**", "")
+
+def guide_page(g):
+    up = "../../../"
+    pics = sorted(p.name for p in (ROOT / "assets/img/home/help").glob(f"{g['id']}-*.webp"))
+    steps = ""
+    for n, st in enumerate(g["steps"], 1):
+        pic = f"{g['id']}-{n}.webp"
+        fig = phone(f"{up}assets/img/home/help/{pic}", f"Step {n}: {plain(st['say'])} The button is ringed on the screen.") if pic in pics else ""
+        steps += f'<li class="guide-step"><p>{bold(st["say"])}</p>{fig}</li>'
+    vid = ""
+    if g["id"] in HG_LEN:
+        secs = HG_LEN[g["id"]]["secs"]
+        vid = (f'<figure class="screen guide-video"><div class="vid"><video controls muted playsinline preload="none" '
+               f'poster="{up}assets/video/home/help/{g["id"]}_poster.webp" width="720" height="1558" '
+               f'aria-label="A {secs}-second video of these steps in the app, with captions and no sound" aria-describedby="guide-steps">'
+               f'<source src="{up}assets/video/home/help/{g["id"]}.mp4" type="video/mp4">'
+               f'<track kind="captions" src="{up}assets/video/home/help/{g["id"]}.vtt" srclang="en" label="English"></video></div>'
+               f'</figure><p class="small guide-video-note">No sound yet. The captions say each step.</p>')
+    others = "".join(f'<li><a href="../{o}/">{esc(HG_BY[o]["title"])}</a></li>' for o in g["notQuite"] if o in HG_BY)
+    tier = '<p class="small">Part of Hearth.</p>' if g["hearth"] else ""
+    body = f"""
+<div class="wrap narrow guide">
+  <p class="small guide-back"><a href="../">‹ How do I…?</a></p>
+  <h1 class="display l" tabindex="-1">{esc(g["title"])}</h1>
+  {tier}
+  <p class="lead"><b>You’ll end up with:</b> {esc(g["end"])}</p>
+  {vid}
+  {f'<h2 class="h">The {len(g["steps"])} {"step" if len(g["steps"]) == 1 else "steps"}</h2><ol class="guide-steps" id="guide-steps">{steps}</ol>' if g["steps"] else ""}
+  <div class="row guide-actions">
+    <a class="btn primary" href="{HOME_APP}#/help?g={g["id"]}">Do it in the app, with Guide me through it</a>
+    <button class="btn quiet guide-print" type="button" onclick="window.print()">Print or save this guide</button>
+  </div>
+  {f'<h2 class="h">Not quite what you need?</h2><ul class="plain">{others}</ul>' if others else ""}
+  <p class="small">Still stuck? Email <a href="mailto:hello@buildnewhabits.co.uk">hello@buildnewhabits.co.uk</a> and say what you were trying to do.</p>
+</div>
+"""
+    write(f"home/help/{g['id']}", page(f"home/help/{g['id']}/index.html", title=f"{plain(g['title'])} | Alongside: Home help",
+        description=f"{plain(g['title'])} A step-by-step guide to Alongside: Home, with pictures and a short video.",
+        brand="home", area="home", sub="help", body=body, note="Home help guide (from Home-OS js/data/guides.js)."))
+
+cats = ""
+for c in HG["categories"]:
+    gs = [g for g in HG["guides"] if g["category"] == c["key"]]
+    if not gs: continue
+    items = "".join(f'<li><a href="{g["id"]}/">{esc(g["title"])}</a>{" <span class=\"small\">(Hearth)</span>" if g["hearth"] else ""}</li>' for g in gs)
+    cats += f'<section class="guide-cat"><h2 class="h">{esc(c["label"])}</h2><ul class="plain guide-list">{items}</ul></section>'
+HELP = f"""
+<div class="wrap narrow">
+  <h1 class="display l" tabindex="-1">How do I…?</h1>
+  <p class="lead">Every guide is here, with a picture of each step and a short video. In the app, Help (top right on every screen) has the same guides, and Guide me through it shows each step over the real buttons.</p>
+  {cats}
+  <p class="small">Still stuck? Email <a href="mailto:hello@buildnewhabits.co.uk">hello@buildnewhabits.co.uk</a>. A real person reads it.</p>
+</div>
+"""
+write("home/help", page("home/help/index.html", title="How do I…? | Alongside: Home help",
+    description="Step-by-step guides to Alongside: Home: planning dinners, the shopping list, lists, Upkeep and settings.",
+    brand="home", area="home", sub="help", body=HELP, note="Home help index (from Home-OS js/data/guides.js)."))
+for _g in HG["guides"]: guide_page(_g)
 
 # ===================================================================== About
 ABOUT = """
