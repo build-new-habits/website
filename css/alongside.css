@@ -1,6 +1,7 @@
 /* css/alongside.css
- * 13 Dec 2026 v10
+ * 13 Dec 2026 v11
  *
+ * v11 - Home help: what the voice says, under each guide video.
  * v10 - Home help guides: steps with pictures, a print sheet.
  *
  * v9 - A policy's boxed note is .policy-note (an aside), not a blockquote.
@@ -368,11 +369,13 @@ button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent);
 .guide-step p { margin: 0 0 12px; }
 .guide-step .phone { max-width: 280px; }
 .guide-video { max-width: 320px; margin: 24px 0; }
+.guide-said { margin: 0 0 32px; max-width: 560px; }
+.guide-said .prose { margin-top: 12px; }
 .guide-actions { margin: 24px 0; gap: 12px; flex-wrap: wrap; }
 .guide-cat { margin: 32px 0; }
 .guide-list li { margin: 8px 0; }
 @media print {
-  header, .appbar, footer, .guide-video, .guide-video-note, .guide-actions, .skip { display: none !important; }
+  header, .appbar, footer, .guide-video, .guide-video-note, .guide-said, .guide-actions, .skip { display: none !important; }
   body { background: #fff; color: #000; }
   .guide-steps { gap: 16px; }
   .guide-step { break-inside: avoid; }

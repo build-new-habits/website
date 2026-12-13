@@ -1,87 +1,207 @@
 {
   "hard-day": {
-    "secs": 24,
+    "secs": 27,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I have a lighter day in Upkeep, when I’m having a hard day?",
+      "First, tap Upkeep, at the bottom of the screen.",
+      "Next, under “Today feels”, tap Low.",
+      "Then, under “Minutes”, tap fifteen. Today shrinks to fit.",
+      "That’s it. Today is smaller, and the cleaning that keeps you healthy still gets done. Stopping partway still counts."
+    ]
   },
   "start": {
-    "secs": 19,
+    "secs": 18,
     "steps": 2,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I start?",
+      "First, tap Today at the bottom.",
+      "Last, tap Show me how this works. It takes about a minute.",
+      "That’s it. You’ll have seen the four parts of the app, and you can come back to this any time."
+    ]
   },
   "plan-week": {
-    "secs": 24,
+    "secs": 29,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I plan this week’s dinners?",
+      "First, tap Plan at the bottom.",
+      "Next, tap Fill open dinners. You get an idea for each open dinner.",
+      "Last, change any idea you don’t fancy with Another. Then keep the rest.",
+      "That’s it. Every open dinner this week has an idea. Keep the ones you like; the shopping list fills itself."
+    ]
   },
   "plan-one": {
     "secs": 34,
     "steps": 5,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I put one dinner on a day?",
+      "First, tap Plan at the bottom.",
+      "Next, tap the day you want along the top, for example Monday.",
+      "Then, tap Add dinner.",
+      "After that, tap Meal from recipes.",
+      "Last, search or scroll, then tap the recipe you want. Back here, Next: tomorrow goes straight on to the next day.",
+      "That’s it. That dinner is on the day, and what it needs is on your shopping list."
+    ]
   },
   "cook-ahead": {
-    "secs": 24,
+    "secs": 32,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I cook today and eat it another day?",
+      "First, open the recipe. You can find it in Kitchen, then Community library or Your meals.",
+      "Next, tap Make it.",
+      "Last, choose the day you make it. Then choose when you eat it: the same day, another day, or Making it, not eating it as a meal. Tap Save.",
+      "That’s it. It’s on “To make” for the day you cook, and on the plan as leftovers for the day you eat it."
+    ]
   },
   "make-week": {
-    "secs": 24,
+    "secs": 25,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I make something this week, day not decided?",
+      "First, on the recipe, tap Make it.",
+      "Next, choose This week, not sure which day, then Save.",
+      "Last, when you know the day, open Plan and tap Choose a day beside it.",
+      "That’s it. It sits under “To make this week, no day yet” on the Plan until you choose a day."
+    ]
   },
   "find-recipe": {
-    "secs": 29,
+    "secs": 31,
     "steps": 4,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I find a recipe?",
+      "First, tap Kitchen at the bottom.",
+      "Next, tap Community library.",
+      "Then, choose a kind of food, for example Dinners or Baking and treats. Or type in the search box.",
+      "Last, choose a type to narrow it down, then open a recipe.",
+      "That’s it. Back from a recipe takes you to the same search, so you can pick another."
+    ]
   },
   "write-recipe": {
-    "secs": 24,
+    "secs": 22,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I add my own recipe?",
+      "First, tap Kitchen at the bottom.",
+      "Next, tap Your meals.",
+      "Last, tap Write your own. If it’s on a website, tap Import a recipe instead.",
+      "That’s it. Your recipe is in Your recipes, ready to plan."
+    ]
   },
   "shop-list": {
-    "secs": 37,
+    "secs": 27,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "Where’s my shopping list?",
+      "First, tap Shop at the bottom.",
+      "Now, this is To buy. Tick each thing as it goes in the basket.",
+      "Last, when you’re finished, tap Done shopping. What you bought goes into the pantry.",
+      "That’s it. Everything your plan needs is here, in packs you can buy. Tick things as they go in the basket."
+    ]
   },
   "have-it": {
-    "secs": 37,
+    "secs": 24,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "What if I already have something?",
+      "First, tap Shop at the bottom.",
+      "Next, tap I have some of these.",
+      "Last, tap Have it on anything you already have. Tap I have some of these again when you’re done.",
+      "That’s it. Things you have come off the list and stay in the pantry."
+    ]
   },
   "christmas-list": {
-    "secs": 24,
+    "secs": 26,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I make a list for Christmas?",
+      "First, tap Plan at the bottom.",
+      "Next, tap Lists.",
+      "Last, tap New list, then Christmas, then Start the list.",
+      "That’s it. Type each dish on its own line. If it matches a recipe, you’ll be offered the recipe, so its shopping and nutrition come with it."
+    ]
   },
   "send-list": {
-    "secs": 19,
+    "secs": 21,
     "steps": 2,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I send a list to family?",
+      "First, open the list from Plan, then Lists.",
+      "Last, tap Send, beside the list’s name.",
+      "That’s it. Your phone’s share menu opens. Choose who to send it to. If your phone has no share menu, the list is copied, ready to paste."
+    ]
   },
   "upkeep-setup": {
-    "secs": 35,
+    "secs": 34,
     "steps": 5,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I set up Upkeep?",
+      "First, tap Upkeep at the bottom.",
+      "Next, tap Set up my home.",
+      "Then, choose where you live: A house, A flat or A shared house. Then choose about how long a day.",
+      "After that, tap Next, when did you last.",
+      "Last, answer what you can. Not sure is fine. Then tap Set up my jobs.",
+      "That’s it. Your jobs are set up. Each day, Upkeep shows the ones that fit."
+    ]
   },
   "clean-room": {
-    "secs": 24,
+    "secs": 27,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I clean one room?",
+      "First, tap Upkeep at the bottom.",
+      "Next, under Rooms, tap the room, for example Bathroom.",
+      "Last, choose a job. On Upkeep’s Today, a job’s name opens Do it with me: one step at a time.",
+      "That’s it. Every job in that room is listed, with how often it comes round. Do it with me shows one step at a time."
+    ]
   },
   "move-job": {
     "secs": 24,
     "steps": 3,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I move a job to another day?",
+      "First, tap Upkeep at the bottom.",
+      "Next, tap The week.",
+      "Last, open a day, then tap Move to another day beside a job.",
+      "That’s it. The job is on the day you chose. On Hearth the week is spread for you, so no day is heavy."
+    ]
   },
   "text-size": {
-    "secs": 19,
+    "secs": 21,
     "steps": 2,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I make the text bigger?",
+      "First, tap Settings, at the top of the screen.",
+      "Last, at the top, under Text size, tap Large or Largest.",
+      "That’s it. Every screen uses your size. There’s also a theme, high contrast and an easier-to-read font."
+    ]
   },
   "household": {
-    "secs": 19,
+    "secs": 17,
     "steps": 2,
-    "sound": false
+    "sound": true,
+    "transcript": [
+      "How do I add someone who eats with us?",
+      "First, tap Settings, at the top of the screen.",
+      "Last, tap Add someone who eats with you.",
+      "That’s it. Meals and the shopping list now count them."
+    ]
   }
 }
