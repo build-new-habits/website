@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 13 Dec 2026 v13
+# 14 Dec 2026 v14
+#
+# v14 - A Home guide's words that name a screen's own heading in quotation
+#   marks (make-week: To make this week, no day yet) are shown as screen
+#   words, in bold, as every step already shows them, not as a quotation:
+#   on Move's site a quotation is a coach line (the app's gate
+#   verify-website 2b). The words are unchanged; the download (.txt) and
+#   the captions keep them as the voice says them.
 #
 # v13 - Home help videos have a voice: Graeme's cloned voice reads each
 #   guide (tools/home-guides/narration/). When lengths.json says sound, the
@@ -64,6 +71,8 @@
 # Run:  python3 tools/build-pages.py      (no packages needed)
 # Then commit the pages it writes. Edit words here, never in the output.
 import os, html, pathlib
+import re as _re_v14
+_re_sw = _re_v14.compile(r"“([^”]+)”")   # v14: a screen's own label in quotation marks
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "07 Dec 2026"
@@ -84,6 +93,9 @@ alongsideLayout();window.addEventListener('resize',alongsideLayout);})();
 </script>"""
 
 def esc(s): return html.escape(s, quote=True)
+def screen_words(s):
+    """v14: escape, then a screen's own label in “…” becomes bold screen words."""
+    return _re_sw.sub(r"<b>\1</b>", esc(s))
 
 def page(path, *, title, description, brand, area, sub=None, body, note):
     depth = path.count("/")
@@ -499,7 +511,7 @@ def guide_page(g):
             (ROOT / f"assets/video/home/help/{g['id']}.txt").write_text(
                 f"{plain(g['title'])}\nWhat the voice says in the video, in order.\n\n" + "\n\n".join(said) + "\n", encoding="utf-8")
             vid += ('<details class="steps guide-said"><summary>Read what the voice says</summary><div class="prose">'
-                    + "".join(f"<p>{esc(t)}</p>" for t in said)
+                    + "".join(f"<p>{screen_words(t)}</p>" for t in said)
                     + f'<p class="small"><a href="{src}.txt" download>Download it (text)</a></p></div></details>')
         elif not sound:
             vid += '<p class="small guide-video-note">No sound yet. The captions say each step.</p>'
@@ -510,7 +522,7 @@ def guide_page(g):
   <p class="small guide-back"><a href="../">‹ How do I…?</a></p>
   <h1 class="display l" tabindex="-1">{esc(g["title"])}</h1>
   {tier}
-  <p class="lead"><b>You’ll end up with:</b> {esc(g["end"])}</p>
+  <p class="lead"><b>You’ll end up with:</b> {screen_words(g["end"])}</p>
   {vid}
   {f'<h2 class="h">The {len(g["steps"])} {"step" if len(g["steps"]) == 1 else "steps"}</h2><ol class="guide-steps" id="guide-steps">{steps}</ol>' if g["steps"] else ""}
   <div class="row guide-actions">
