@@ -1,5 +1,10 @@
 /*
  * edit-plan/edit-plan.css
+ * 18 Dec 2026 v2
+ *
+ * v2 — N13: Their arc and Suggest an arc (.ep-arc, .ep-feeds), as the lists
+ * and exercises look.
+ *
  * 23 Nov 2026 v1
  *
  * v1 — P-44 S3: the physio's editing page. On main.css's colours; every
@@ -12,6 +17,12 @@
 .ep-ex { border: 1px solid var(--border); border-radius: 14px; padding: .85rem .9rem 1rem; margin: 0 0 .9rem; background: var(--bg); min-width: 0; }
 .ep-ex legend { font-weight: 700; padding: 0 .35rem; overflow-wrap: anywhere; }
 .ep-ex.is-out { opacity: .72; border-style: dashed; }
+.ep-arc { margin: 1.75rem 0 0; }
+.ep-arc h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.ep-arc summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.ep-feeds { border: 1px solid var(--border); border-radius: 14px; padding: .85rem .9rem 1rem; margin: .5rem 0 .9rem; background: var(--bg); min-width: 0; }
+.ep-feeds legend { font-weight: 700; padding: 0 .35rem; overflow-wrap: anywhere; }
+.ep-feeds label { display: flex; gap: .5rem; align-items: center; min-height: 44px; }
 .ep-ex.is-out legend::after { content: " (taken out)"; font-weight: 400; color: var(--text-2); }
 .ep-row { display: grid; gap: .3rem; margin-top: .6rem; }
 .ep-two { display: grid; grid-template-columns: minmax(5rem, 7rem) 1fr; gap: .75rem; }

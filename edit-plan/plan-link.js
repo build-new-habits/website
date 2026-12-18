@@ -1,5 +1,15 @@
 /**
  * data/plan-link.js
+ * 18 Dec 2026 v4
+ *
+ * v4 - N13 PHYSIO-ARC (spec BNH-Files Product/alongside_physio_arc_spec_17dec2026_v1.md;
+ *   Graeme, 18 Dec: yes, a fresh arc, off by default, say who). Out and back
+ *   may carry `arc: { a, s, m?, b? }`: an aim id, 1 to 3 strand ids, how
+ *   you'd know (120 characters), and (back) who suggested it (40). A wrong
+ *   arc is dropped and the rest of the link still works; the version stays
+ *   v1, and an older app ignores it. Whether the aim and strands exist is
+ *   checked where they are known (the app's aims, the page's copy of them).
+ *
  * 24 Nov 2026 v3
  *
  * v3 - outFromOwn never fails on one odd entry (Graeme, 24 Nov: the link
@@ -31,16 +41,29 @@
  *
  * The rules (spec section 4): at most 12 lists and 60 exercises; names 60
  * characters, reps 40, notes 200, list names 40, the professional's line
- * 300; sets a whole number 1 to 20; no < or >. The link is everything after
- * the #, so it is never sent to a server.
+ * 300; sets a whole number 1 to 20; no < or >. v4: an arc's marker 120,
+ * 1 to 3 strands. The link is everything after the #, so it is never sent
+ * to a server.
  */
 
-export const LIMITS = Object.freeze({ lists: 12, exercises: 60, name: 60, reps: 40, note: 200, group: 40, say: 300, by: 40, sets: 20 });
+export const LIMITS = Object.freeze({ lists: 12, exercises: 60, name: 60, reps: 40, note: 200, group: 40, say: 300, by: 40, sets: 20, marker: 120, strands: 3 });
 export const VERSION = "v1";
 export const NOT_COMPLETE = "This link is not complete. Ask for it to be sent again.";
 
 const clean = (v, max) => typeof v === "string" ? v.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : "";
 const isIso = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v) && Number.isFinite(Date.parse(v));
+
+/** v4. An arc made safe, or null (then it is left out; the link still works). */
+export function cleanArc(a) {
+  if (!a || typeof a !== "object" || Array.isArray(a)) return null;
+  if (typeof a.a !== "string" || !/^[a-z0-9-]{1,60}$/.test(a.a)) return null;
+  if (!Array.isArray(a.s) || !a.s.length || a.s.length > LIMITS.strands) return null;
+  if (!a.s.every(s => typeof s === "string" && /^[a-z0-9-]{1,40}$/.test(s)) || new Set(a.s).size !== a.s.length) return null;
+  const out = { a: a.a, s: [...a.s] };
+  const m = clean(a.m, LIMITS.marker); if (m) out.m = m;
+  const b = clean(a.b, LIMITS.by); if (b) out.b = b;
+  return out;
+}
 
 /** The plan cleaned to the rules, or null when it cannot be read. */
 export function checkPlan(p) {
@@ -72,6 +95,7 @@ export function checkPlan(p) {
   }
   const out = { t: p.t, at: p.at, lists };
   const by = clean(p.by, LIMITS.by); if (by) out.by = by;
+  const arc = cleanArc(p.arc); if (arc) out.arc = arc;   // v4
   if (p.t === "back") {
     if (!isIso(p.of)) return null;
     out.of = p.of;
@@ -131,7 +155,7 @@ export const linkFor = (base, code) => `${String(base).replace(/#.*$/, "")}#${co
  * list goes under "My exercises".
  */
 export const NO_GROUP = "My exercises";
-export function outFromOwn(own = [], { groups = null, notes = false, by = "", at = new Date().toISOString() } = {}) {
+export function outFromOwn(own = [], { groups = null, notes = false, by = "", at = new Date().toISOString(), arc = null } = {}) {
   const lists = [];
   for (const e of own) {
     if (!e || typeof e.name !== "string") continue;
@@ -151,6 +175,7 @@ export function outFromOwn(own = [], { groups = null, notes = false, by = "", at
   }
   const plan = { t: "out", at, lists };
   if (by) plan.by = by;
+  if (arc) plan.arc = arc;   // v4: only when the person switched Your arc on
   return checkPlan(plan);
 }
 
