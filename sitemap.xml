@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   sitemap.xml
-  07 Dec 2026 v11
+  22 Dec 2026 v12
+
+  v12 — Alongside: Home is hidden for now (Graeme, 22 Dec 2026), so its pages
+    are not listed. See SHOW_HOME in tools/build-pages.py.
 
   v11 — The policies: /policies/, and each policy page for Move, Home and
     complaints.
@@ -14,25 +17,14 @@
   Earlier history: see v8's header in git.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://buildnewhabits.co.uk/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/move/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/move/how-it-works/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/tea/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/recipes/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/shop/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/cupboards/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/house/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/how-it-works/seasons/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/free-and-hearth/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/about/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/accessibility/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/policies/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/about/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/accessibility/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/policies/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/privacy/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/terms/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://buildnewhabits.co.uk/safeguarding/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/privacy/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/home/terms/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://buildnewhabits.co.uk/complaints/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buildnewhabits.co.uk/complaints/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

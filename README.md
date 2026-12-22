@@ -1,6 +1,8 @@
 # buildnewhabits.co.uk
 
-07 Dec 2026 v2
+22 Dec 2026 v3
+
+v3: Alongside: Home is hidden until its own launch (see "Hiding and showing Home").
 
 v2: the policies (privacy, terms, keeping you safe, complaints) for both
 apps, each as a page and a branded PDF.
@@ -38,6 +40,20 @@ guest mode with a made-up household; Move: its recorded screens).
 
 Edit the words in `tools/build-pages.py`, run `python3 tools/build-pages.py`,
 and commit the pages it writes. Never edit the written pages by hand.
+
+## Hiding and showing Home
+
+Graeme, 22 Dec 2026: Alongside: Home is hidden for now, pencilled to return
+about September or October 2027. `SHOW_HOME = False` in `tools/build-pages.py`
+takes it out of the front page, menu, About, Accessibility and Policies.
+Home's own pages, policies and PDFs stay at their addresses, unlisted
+(`noindex`, not in `sitemap.xml`), because the Home app opens
+`/home/help/...` and `/home/free-and-hearth/`.
+
+To bring it back: set `SHOW_HOME = True`, run `python3 tools/build-pages.py`,
+put the `/home/` addresses back in `sitemap.xml` (see v11 in git), publish a
+complaints page that names Home again, and change test 12 in
+`alongside-app`'s `tools/verify-website.mjs`.
 
 ## Changing a policy
 

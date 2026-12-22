@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # tools/build-pages.py
-# 14 Dec 2026 v14
+# 22 Dec 2026 v15
+#
+# v15 - Alongside: Home is hidden until its own launch (Graeme, 22 Dec 2026):
+#   SHOW_HOME = False. The front page, About, Accessibility, Policies and the
+#   menu are about Move only; Home's own pages stay at their addresses (the
+#   Home app links to them) with noindex. Every Home word is still here.
 #
 # v14 - A Home guide's words that name a screen's own heading in quotation
 #   marks (make-week: To make this week, no day yet) are shown as screen
@@ -75,7 +80,14 @@ import re as _re_v14
 _re_sw = _re_v14.compile(r"“([^”]+)”")   # v14: a screen's own label in quotation marks
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TODAY = "07 Dec 2026"
+TODAY = "22 Dec 2026"
+# Alongside: Home is hidden until its own launch (Graeme, 17 and 22 Dec 2026;
+# pencilled for about September or October 2027). False: no family page, menu
+# or list mentions Home, and Home's own pages stay at their addresses but ask
+# search engines not to list them, because the Home app links to them (Help
+# and Hearth). To bring Home back: set this to True, run this file, put
+# Home's addresses back in sitemap.xml, and see README.md.
+SHOW_HOME = False
 CSS_V = 10
 HOME_APP = "https://build-new-habits.github.io/Home-OS/"
 MOVE_APP = "https://app.buildnewhabits.co.uk/"
@@ -103,6 +115,12 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
     nav = [("move", f"{up}move/", 'Alongside: <b>Move</b>', "lock move"),
            ("home", f"{up}home/", 'Alongside: <b>Home</b>', "lock home"),
            ("about", f"{up}about/", "About", "")]
+    if not SHOW_HOME: nav = [n for n in nav if n[0] != "home"]
+    hidden = brand == "home" and not SHOW_HOME
+    robots = '<meta name="robots" content="noindex">\n' if hidden else ""
+    brandname = "Alongside, the family of apps: front page" if SHOW_HOME else "Alongside: front page"
+    # The Policies page leaves Home out while it is hidden, so Home's own pages link to its two.
+    homepol = f'<a href="{up}home/privacy/">Home privacy</a><a href="{up}home/terms/">Home terms</a>' if hidden else ""
     navhtml = "".join(f'<a href="{h}" class="{c}"{" aria-current=\"page\"" if area == k else ""}>{t}</a>' for k, h, t, c in nav)
     appbar = ""
     if brand == "home":
@@ -121,7 +139,7 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="icon" href="{up}assets/brand/bnh-mark-teal.svg" type="image/svg+xml">
+{robots}<link rel="icon" href="{up}assets/brand/bnh-mark-teal.svg" type="image/svg+xml">
 {HEAD_SCRIPT}
 <link rel="preload" href="{up}assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -131,7 +149,7 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="{up or './'}"><span class="vh">Alongside, the family of apps: front page</span>{WORDMARK}</a>
+    <a class="brand" href="{up or './'}"><span class="vh">{brandname}</span>{WORDMARK}</a>
     <nav class="main" aria-label="Main">{navhtml}</nav>
     <button class="lbtn" type="button" data-layout-toggle hidden><span data-show="wide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span class="t">Laptop</span></span><span data-show="narrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span class="t">Phone</span></span></button>
     <button class="dbtn" type="button" data-open-display hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Display</button>
@@ -144,7 +162,7 @@ def page(path, *, title, description, brand, area, sub=None, body, note):
 <footer class="site">
   <div class="wrap">
     <span class="c">{MARK}&copy; Build New Habits</span>
-    <a href="{up}about/">About</a><a href="{up}accessibility/">Accessibility</a><a href="{up}policies/">Policies</a>
+    <a href="{up}about/">About</a><a href="{up}accessibility/">Accessibility</a><a href="{up}policies/">Policies</a>{homepol}
     <span class="small email">hello@buildnewhabits.co.uk</span>
   </div>
 </footer>
@@ -258,8 +276,33 @@ FAMILY = f"""
   </div>
 </section>
 """
-write("", page("index.html", title="Alongside: everyday apps that fit the day you’re having",
-    description="Alongside makes everyday apps for real life: Alongside: Move for exercise, Alongside: Home for meals, shopping and the house. No streaks, no shame.",
+FRONT_TITLE = "Alongside: everyday apps that fit the day you’re having"
+FRONT_DESC = "Alongside makes everyday apps for real life: Alongside: Move for exercise, Alongside: Home for meals, shopping and the house. No streaks, no shame."
+
+def swap(text, pairs):
+    """Change words while Home is hidden; each must be there exactly once."""
+    for old, new in pairs:
+        assert text.count(old) == 1, (text.count(old), old)
+        text = text.replace(old, new)
+    return text
+
+if not SHOW_HOME:
+    FRONT_TITLE = "Alongside: an everyday app that fits the day you’re having"
+    FRONT_DESC = "Alongside: Move is an exercise app that fits the day you’re having. No streaks, no shame."
+    a, b = FAMILY.index('<section class="band ruled" aria-labelledby="apps-h">'), FAMILY.index('<section class="band tint" aria-labelledby="promise-h">')
+    FAMILY = swap(FAMILY[:a] + FAMILY[b:], [
+        ("Everyday apps that fit the day you’re having.", "An everyday app that fits the day you’re having."),
+        ("Move fits exercise to your energy and anything sore. Home fits the house jobs to how today feels and the minutes you have.", "Alongside: Move fits exercise to your energy and anything sore."),
+        ('<a class="btn quiet" href="home/">Meet Alongside: Home</a>', ""),
+        ("Alongside: Move and Alongside: Home, side by side", "Alongside: Move screens"),
+        (phone("assets/screens/home/upkeep.webp", "Alongside: Home’s Upkeep screen: today feels low and there are 20 minutes, so three kitchen jobs that take 17 minutes.", lazy=False),
+         phone("assets/screens/move/checkin.webp", "The check-in: How’s your energy today? Running on empty, Low, Okay, Good or Full of it.", lazy=False)),
+        ("What every Alongside app promises", "What Alongside promises"),
+        ("building the apps he needed.", "building the app he needed."),
+        ("Why I built them", "Why I built it"),
+    ])
+write("", page("index.html", title=FRONT_TITLE,
+    description=FRONT_DESC,
     brand="family", area="", body=FAMILY,
     note="The Alongside family front page (website concept v1). Move's pages moved to /move/."))
 
@@ -608,8 +651,17 @@ ABOUT = """
   </section>
 </div>
 """
-write("about", page("about/index.html", title="Why I built them | Alongside",
-    description="Graeme, who makes Alongside: Move and Alongside: Home, on why he built them.",
+ABOUT_TITLE, ABOUT_DESC = "Why I built them | Alongside", "Graeme, who makes Alongside: Move and Alongside: Home, on why he built them."
+if not SHOW_HOME:
+    ABOUT_TITLE, ABOUT_DESC = "Why I built it | Alongside", "Graeme, who makes Alongside: Move, on why he built it."
+    ABOUT = swap(ABOUT, [
+        ("Why I built them", "Why I built it"),
+        ("    <p>Then I looked at the rest of the week: the meals, the shopping, the house. The apps for those wanted the same discipline, and scored the same bad weeks. So I built Alongside: Home, for my own family first.</p>\n", ""),
+        ("What I hope they do", "What I hope it does"),
+        ('<a class="btn quiet" href="../home/">Alongside: Home</a>', ""),
+    ])
+write("about", page("about/index.html", title=ABOUT_TITLE,
+    description=ABOUT_DESC,
     brand="family", area="about", body=ABOUT, note="About, now the family's (website concept v1). Move's story and recording kept word for word."))
 
 # ============================================================= Accessibility
@@ -662,14 +714,30 @@ A11Y = """
   </article>
 </div>
 """
+A11Y_DESC = "How this website, Alongside: Move and Alongside: Home aim to meet WCAG 2.2 AA, what isn't right yet, and how to tell us."
+if not SHOW_HOME:
+    A11Y_DESC = "How this website and Alongside: Move aim to meet WCAG 2.2 AA, what isn't right yet, and how to tell us."
+    A11Y = swap(A11Y, [
+        ("This website, Alongside: Move and Alongside: Home aim", "This website and Alongside: Move aim"),
+        ("covers this website, the Move app at app.buildnewhabits.co.uk, and the Home app at build-new-habits.github.io/Home-OS. Both apps are still being tested, so all three are changing week by week.", "covers this website and the Move app at app.buildnewhabits.co.uk. The app is still being tested, so both are changing week by week."),
+        ("match the settings in the apps.", "match the settings in the app."),
+        (" with every word the coach says, and Home’s videos have a transcript to download.", " with every word the coach says."),
+        ('<h2 id="a11y-app">The apps</h2>', '<h2 id="a11y-app">The app</h2>'),
+        ("Both apps have the same display settings as this website, on Free and on the paid tiers, always.", "The app has the same display settings as this website, on Free and on the Plan, always."),
+        ("        <li>Every screen of Alongside: Home is checked automatically on every change, including colour contrast in every theme and every button’s name.</li>\n", ""),
+        ("Both apps follow your phone’s", "The app follows your phone’s"),
+        ("Neither the website nor the apps have had", "Neither the website nor the app has had"),
+        ("before the apps are offered more widely", "before the app is offered more widely"),
+        ("on the website or in an app is hard", "on the website or in the app is hard"),
+    ])
 write("accessibility", page("accessibility/index.html", title="Accessibility | Alongside",
-    description="How this website, Alongside: Move and Alongside: Home aim to meet WCAG 2.2 AA, what isn't right yet, and how to tell us.",
+    description=A11Y_DESC,
     brand="family", area="", body=A11Y, note="Accessibility statement, now covering the whole family (website concept v1)."))
 
 # ================================================================== Policies
 import json as _json
 POLICIES = _json.loads((ROOT / "tools/policies/built.json").read_text())
-APPS = {"move": "Alongside: Move", "home": "Alongside: Home", "family": "Alongside: Move and Alongside: Home"}
+APPS = {"move": "Alongside: Move", "home": "Alongside: Home", "family": "Alongside: Move and Alongside: Home" if SHOW_HOME else "Build New Habits"}
 
 def policy_body(p, up):
     html_body = (ROOT / "tools/policies/html" / (p["src"][:-3] + ".html")).read_text()
@@ -727,6 +795,15 @@ POLICIES_PAGE = f"""
   <p class="small" style="margin-top:40px">Need one in a different format? Email <span class="email">hello@buildnewhabits.co.uk</span>.</p>
 </div>
 """
+POL_DESC = "Privacy, terms, keeping you safe and complaints, for Alongside: Move and Alongside: Home. Each as a page and a PDF."
+if not SHOW_HOME:
+    POL_DESC = "Privacy, terms, keeping you safe and complaints, for Alongside: Move. Each as a page and a PDF."
+    POLICIES_PAGE = swap(POLICIES_PAGE, [
+        ("What each app keeps about you", "What the app keeps about you"),
+        (pol_card("home", "Alongside: Home"), ""),
+        ('<h2 id="pol-both">Both apps</h2>', '<h2 id="pol-both">Complaints and accessibility</h2>'),
+        ("This website and both apps", "This website and the app"),
+    ])
 write("policies", page("policies/index.html", title="Policies | Alongside",
-    description="Privacy, terms, keeping you safe and complaints, for Alongside: Move and Alongside: Home. Each as a page and a PDF.",
-    brand="family", area="", body=POLICIES_PAGE, note="Every policy for both apps, each with its PDF."))
+    description=POL_DESC,
+    brand="family", area="", body=POLICIES_PAGE, note="Every policy, each with its PDF."))
