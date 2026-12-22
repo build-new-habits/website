@@ -1,14 +1,14 @@
 # How to complain — Build New Habits
 
-**07 Dec 2026 v1**
+**22 Dec 2026 v2**
 
-If something has gone wrong, we want to know. That includes anything about Alongside: Move, Alongside: Home or Build New Habits, and anything about how we handle your information.
+If something has gone wrong, we want to know. That includes anything about Alongside: Move or Build New Habits, and anything about how we handle your information.
 
 ## How to complain
 
 Email **hello@buildnewhabits.co.uk**.
 
-There's no form and you don't need to use any special words. Just tell us what happened and, if you can, what you'd like us to do. If it's about one of the apps, say which one.
+There's no form and you don't need to use any special words. Just tell us what happened and, if you can, what you'd like us to do. If it's about an app, say which one.
 
 ## What happens next
 
@@ -29,7 +29,7 @@ You can also complain to the regulator, the **Information Commission** (until 30
 
 ## What we keep
 
-We keep your emails and a short record of each complaint for two years after we last hear from you, unless a legal claim needs them for longer. Our privacy policy for each app says more.
+We keep your emails and a short record of each complaint for two years after we last hear from you, unless a legal claim needs them for longer. Our privacy policy says more.
 
 ## Who we are
 
@@ -37,4 +37,4 @@ Graeme Wright, trading as Build New Habits.
 
 Build New Habits, 3 Princess Road, Taunton, TA1 4SY
 
-*Build New Habits · How to complain · 07 Dec 2026 v1*
+*Build New Habits · How to complain · 22 Dec 2026 v2*
