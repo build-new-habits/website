@@ -1,6 +1,6 @@
 # Privacy Policy — Alongside: Home
 
-**07 Dec 2026 v1**
+**23 Dec 2026 v2**
 
 This policy explains what Alongside: Home keeps about you, where it's kept, who else sees it, and your rights. We've tried to write it so you can read it in one go.
 
@@ -23,7 +23,7 @@ Alongside: Home is provided by **Graeme Wright, trading as Build New Habits**, a
 | Who we are | Graeme Wright, trading as Build New Habits |
 | Business address | Build New Habits, 3 Princess Road, Taunton, TA1 4SY |
 | Email | hello@buildnewhabits.co.uk |
-| Registered with the regulator | **TO CONFIRM:** the same data protection fee registration number as Move (one fee covers the business) |
+| Registered with the regulator | Data protection fee registration number ZC335413 |
 
 ## 2. Two ways to use Home
 
@@ -131,4 +131,4 @@ If we change how we use your information, we'll update this page and change the 
 
 ---
 
-*Build New Habits · Alongside: Home · Privacy Policy · 07 Dec 2026 v1*
+*Build New Habits · Alongside: Home · Privacy Policy · 23 Dec 2026 v2*
