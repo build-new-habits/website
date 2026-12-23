@@ -1,6 +1,6 @@
 # Privacy Policy — Alongside: Move
 
-**23 Dec 2026 v3**
+**23 Dec 2026 v5**
 
 | | |
 |---|---|
@@ -78,7 +78,7 @@ Only these ever reach us or a company that helps run Alongside.
 | What | Why | Who | Where |
 |---|---|---|---|
 | **Error reports,** sent only when something in the app breaks. Each one holds: the error and which part of the app's code was running; the name of the screen; your browser, operating system, type of device and their versions; the page's web address; and the time. Your device's IP address reaches Sentry with it, and we've set Sentry not to store it (**TO CONFIRM:** set). We've set reports up so they don't hold anything you've entered, the screens you visited before, or links: a web address goes without anything after a "?", and without anything after a "#" unless it's only a screen's name. Words quoted in an error's message are taken out too | To find and fix faults | Functional Software, Inc. (Sentry) | Frankfurt, Germany |
-| **Sentry's error-reporting code.** Each time the app opens, it loads this code from Sentry's EU servers, starting at js-de.sentry-cdn.com (**TO CONFIRM** in N3c: every address it loads from). The server that answers receives your device's IP address and browser type, as any website's servers do. Nothing about you is sent with the request | So faults can be reported | Sentry, through its content delivery network | The server nearest you, which may be outside the UK |
+| **Sentry's error-reporting code.** Each time the app opens, it loads this code from js-de.sentry-cdn.com and, when it needs the rest of it, from browser.sentry-cdn.com. Both are Sentry's. The server that answers receives your device's IP address and browser type, as any website's servers do. Nothing about you is sent with the request | So faults can be reported | Sentry, through its content delivery network | The server nearest you, which may be outside the UK |
 | **Your device's IP address and browser type,** which any website's servers receive. This happens when the app loads or updates, when it fetches the list of messages, when it fetches the list of the coach's recordings (each time the app opens or comes back to the screen), and when it fetches a recording, including ones fetched ahead so they play without waiting. Everybody fetches the same files, and nothing about you is sent with the request | To deliver the app, messages and recordings to your phone | GitHub, Inc. (GitHub Pages), which hosts the app | United States |
 | **Emails you send us,** and our replies | To answer you, and deal with any request or complaint | Zoho (Zoho Mail), our email provider | Zoho's EU data centres (the Netherlands and Ireland) |
 
@@ -219,8 +219,8 @@ The UK recognises some countries, and some certified US companies, as protecting
 
 | Company | What | Where, and the protection |
 |---|---|---|
-| Sentry | Error reports, and your IP address when its code loads | Reports are stored in Germany, which the UK recognises as protecting information properly. Sentry is a US company. It says it's certified under the UK-US data bridge (**TO CONFIRM** on the official list), and its data processing agreement adds the UK Addendum (**TO CONFIRM:** accepted) |
-| GitHub | Your IP address and browser type when the app or website loads | The United States. GitHub says it's certified under the UK-US data bridge (**TO CONFIRM** on the official list) |
+| Sentry | Error reports, and your IP address when its code loads | Reports are stored in Germany, which the UK recognises as protecting information properly. Sentry is a US company, certified under the UK-US data bridge (we checked the official list on 23 Dec 2026), and its data processing agreement adds the UK Addendum (**TO CONFIRM:** accepted) |
+| GitHub | Your IP address and browser type when the app or website loads | The United States. GitHub is certified under the UK-US data bridge (we checked the official list on 23 Dec 2026) |
 | Zoho | Emails you send us, and our replies | Zoho's EU data centres, in the Netherlands and Ireland, which the UK recognises as protecting information properly (**TO CONFIRM:** Zoho's data processing agreement accepted) |
 
 You can ask us for a copy of the protections.
@@ -244,4 +244,4 @@ The app's "policy has changed" screen shows these, newest last.
 
 ---
 
-*Build New Habits · Alongside: Move · Privacy Policy · 23 Dec 2026 v3, from 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
+*Build New Habits · Alongside: Move · Privacy Policy · 23 Dec 2026 v5, from 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
