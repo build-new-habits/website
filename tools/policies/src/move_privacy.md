@@ -1,13 +1,13 @@
 # Privacy Policy — Alongside: Move
 
-**07 Dec 2026 v1**
+**23 Dec 2026 v3**
 
 | | |
 |---|---|
 | Who we are | Graeme Wright, trading as Build New Habits. A sole trader in England |
 | Business address | Build New Habits, 3 Princess Road, Taunton, TA1 4SY |
 | Email | hello@buildnewhabits.co.uk |
-| Registered with the regulator | **TO CONFIRM:** our data protection fee registration number |
+| Registered with the regulator | Data protection fee registration number ZC335413 |
 | This version | **TO SET** (the day it's published). If it changes in a way that matters, the app asks you to agree again |
 
 ## The short version
@@ -244,4 +244,4 @@ The app's "policy has changed" screen shows these, newest last.
 
 ---
 
-*Build New Habits · Alongside: Move · Privacy Policy · 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
+*Build New Habits · Alongside: Move · Privacy Policy · 23 Dec 2026 v3, from 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
