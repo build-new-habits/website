@@ -1,6 +1,6 @@
 # Privacy Policy — Alongside: Move
 
-**23 Dec 2026 v5**
+**24 Dec 2026 v7**
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | Business address | Build New Habits, 3 Princess Road, Taunton, TA1 4SY |
 | Email | hello@buildnewhabits.co.uk |
 | Registered with the regulator | Data protection fee registration number ZC335413 |
-| This version | **TO SET** (the day it's published). If it changes in a way that matters, the app asks you to agree again |
+| This version | 24 Dec 2026. If it changes in a way that matters, the app asks you to agree again |
 
 ## The short version
 
@@ -240,8 +240,8 @@ The current version is at buildnewhabits.co.uk/privacy/. If we change it in a wa
 The app's "policy has changed" screen shows these, newest last.
 
 - **1 Oct 2026.** Your health answers have their own consent, and Settings › Delete my health answers removes them. Alongside is for adults: it asks when you were born, and keeps only whether you're 18 or over. Error reports to Sentry carry what broke, never what you told the app. The privacy summary in the app says exactly what's kept on your phone and how to delete it.
-- **TO SET (the day this version is published).** This policy and the Terms are now on our website, where you can read them in full. Who we are, with our business address. Error reports never carry a link or words you typed, and are deleted after 30 days. Which companies help run the app, and where. "It's a hard day" now counts as a health answer: it's kept only with your yes, and Delete my health answers removes it. Your right to object is set out on its own.
+- **24 Dec 2026.** This policy and the Terms are now on our website, where you can read them in full. Who we are, with our business address. Error reports never carry a link or words you typed, and are deleted after 30 days. Which companies help run the app, and where. "It's a hard day" now counts as a health answer: it's kept only with your yes, and Delete my health answers removes it. Your right to object is set out on its own.
 
 ---
 
-*Build New Habits · Alongside: Move · Privacy Policy · 23 Dec 2026 v5, from 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
+*Build New Habits · Alongside: Move · Privacy Policy · 24 Dec 2026 v7, from 07 Dec 2026 v1 (internal draft v16) · the "before accounts" version, from 29 Nov 2026 v15 (the launch version, kept for the one review)*
