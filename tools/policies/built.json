@@ -4,9 +4,9 @@
   "app": "move",
   "title": "Privacy Policy",
   "src": "move_privacy.md",
-  "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_privacy_policy_23dec2026_v5.md",
+  "from": "Apps/Alongside Move/Compliance (our own route)/2 Public documents/alongside_privacy_policy_24dec2026_v7.md",
   "heading": "Privacy Policy — Alongside: Move",
-  "version": "23 Dec 2026 v5",
+  "version": "24 Dec 2026 v7",
   "toc": [
    [
     "the-short-version",
@@ -86,7 +86,7 @@
    ]
   ],
   "pdf": "assets/policies/privacy.pdf",
-  "pdf_kb": 117
+  "pdf_kb": 116
  },
  {
   "slug": "terms",
